@@ -27,7 +27,7 @@ func (s *Store) membership(ctx context.Context, userID string) (Membership, bool
 }
 
 func (s *Store) memberships(ctx context.Context, userID string) ([]Group, error) {
-	rows, err := s.db.QueryContext(ctx, `SELECT g.id, g.name, g.created_at
+	rows, err := s.db.QueryContext(ctx, `SELECT g.id, g.name, g.created_at, g.color, g.theme, g.avatar
 		FROM group_members m JOIN groups g ON g.id = m.group_id
 		WHERE m.user_id = ? ORDER BY m.joined_at, g.id`, userID)
 	if err != nil {
@@ -38,7 +38,7 @@ func (s *Store) memberships(ctx context.Context, userID string) ([]Group, error)
 	for rows.Next() {
 		var g Group
 		var created int64
-		if err := rows.Scan(&g.ID, &g.Name, &created); err != nil {
+		if err := rows.Scan(&g.ID, &g.Name, &created, &g.Color, &g.Theme, &g.Avatar); err != nil {
 			return nil, err
 		}
 		g.CreatedAt = platform.FromUnix(created)

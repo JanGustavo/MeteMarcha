@@ -25,6 +25,7 @@ func (h *Handler) Register(mux *http.ServeMux, require func(http.HandlerFunc) ht
 	}))
 	mux.HandleFunc("POST /v1/stories", require(h.publish))
 	mux.HandleFunc("GET /v1/feed", require(h.feed))
+	mux.HandleFunc("DELETE /v1/stories/{id}", require(h.deleteStory))
 	mux.HandleFunc("PUT /v1/stories/{id}/reaction", require(h.react))
 	mux.HandleFunc("DELETE /v1/stories/{id}/reaction", require(h.unreact))
 }
@@ -147,6 +148,14 @@ func (h *Handler) unreact(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	platform.WriteJSON(w, http.StatusOK, map[string]any{"reactions": sum})
+}
+
+func (h *Handler) deleteStory(w http.ResponseWriter, r *http.Request) {
+	if err := h.svc.Delete(r.Context(), auth.UserFrom(r.Context()).ID, r.PathValue("id")); err != nil {
+		platform.WriteError(w, r, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
 }
 
 func optionalInt(raw, field string) (*int64, error) {

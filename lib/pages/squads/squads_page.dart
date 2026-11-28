@@ -1,3 +1,4 @@
+import '../account/account_gate.dart';
 import '../consistency/cloud_rewards_card.dart';
 import '../../core/media/photo_capture.dart';
 import '../../core/media/video_cover.dart';
@@ -27,10 +28,10 @@ class SquadsPage extends StatefulWidget {
 class _SquadsPageState extends State<SquadsPage> {
   final api = SquadService();
   Map<String, dynamic>? group;
-  List<dynamic> members = [], stories = [];
+  List<dynamic> groups = [], members = [], stories = [];
   Map<String, String> headers = {};
   String? error, cursor;
-  bool loading = true, busy = false, canEdit = false;
+  bool loading = true, busy = false, canEdit = false, unauthenticated = false;
   @override
   void initState() {
     super.initState();
@@ -84,13 +85,31 @@ class _SquadsPageState extends State<SquadsPage> {
           .showSnackBar(SnackBar(content: Text(e.toString())));
   }
 
+  String _initial(String? text) {
+    final trimmed = (text ?? '').trim();
+    if (trimmed.isEmpty) return '?';
+    return String.fromCharCode(trimmed.runes.first).toUpperCase();
+  }
+
+  Color _groupColor(Map<String, dynamic>? g) {
+    final raw = (g?['color'] as String?) ?? '';
+    if (raw.length == 7 && raw.startsWith('#')) {
+      final parsed = int.tryParse(raw.substring(1), radix: 16);
+      if (parsed != null) return Color(parsed | 0xff000000);
+    }
+    return const Color(0xff7C6EF6);
+  }
+
   Future<void> load() async {
     setState(() {
       loading = true;
       error = null;
+      unauthenticated = false;
     });
     try {
       headers = await api.headers();
+      final listResult = await api.request('GET', '/v1/groups');
+      groups = listResult['groups'] ?? [];
       final result = await api.request('GET', '/v1/groups/me');
       group = result['group'];
       canEdit = result['can_edit'] == true;
@@ -101,14 +120,78 @@ class _SquadsPageState extends State<SquadsPage> {
     } on AccountException catch (e) {
       if (e.code == 'not_in_group') {
         group = null;
+        groups = [];
         stories = [];
       } else {
+        unauthenticated = e.code == 'unauthorized' ||
+            e.message.contains('Entre na sua conta');
         error = e.message;
       }
     } catch (_) {
       error = 'Não foi possível carregar os squads. Tente novamente.';
     }
     if (mounted) setState(() => loading = false);
+  }
+
+  Future<void> switchSquad(String groupId) => action(() async {
+        await api.request('PUT', '/v1/groups/active', {'group_id': groupId});
+        await load();
+      });
+
+  Future<void> showSquadSwitcher() async {
+    await showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (sheetContext) => SafeArea(
+            child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+                child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text('Meus squads',
+                          style: Theme.of(sheetContext).textTheme.headlineSmall),
+                      const SizedBox(height: 12),
+                      for (final g in groups)
+                        ListTile(
+                            leading: CircleAvatar(
+                                backgroundColor: _groupColor(
+                                    Map<String, dynamic>.from(g)),
+                                backgroundImage: (g['avatar'] ?? '').isEmpty
+                                    ? null
+                                    : MemoryImage(base64Decode(g['avatar'])),
+                                child: (g['avatar'] ?? '').isEmpty
+                                    ? Text(_initial(g['name']),
+                                        style: const TextStyle(
+                                            color: Colors.white))
+                                    : null),
+                            title: Text(g['name']),
+                            trailing: g['id'] == group?['id']
+                                ? const Icon(Icons.check_circle)
+                                : null,
+                            onTap: () {
+                              Navigator.pop(sheetContext);
+                              if (g['id'] != group?['id']) {
+                                switchSquad(g['id']);
+                              }
+                            }),
+                      const Divider(),
+                      ListTile(
+                          leading: const Icon(Icons.add_circle_outline),
+                          title: const Text('Criar novo squad'),
+                          onTap: () {
+                            Navigator.pop(sheetContext);
+                            enter(true);
+                          }),
+                      ListTile(
+                          leading: const Icon(Icons.group_add_outlined),
+                          title: const Text('Entrar com convite'),
+                          onTap: () {
+                            Navigator.pop(sheetContext);
+                            enter(false);
+                          }),
+                    ]))));
   }
 
   Future<void> action(Future<void> Function() task) async {
@@ -142,13 +225,12 @@ class _SquadsPageState extends State<SquadsPage> {
     final value = await showDialog<String>(
         context: context,
         builder: (context) => AlertDialog(
-              title: Text(create ? 'Criar squad' : 'Entrar por convite'),
+              title: const Text('Entrar por convite'),
               content: TextField(
                   controller: controller,
                   maxLength: 300,
-                  decoration: InputDecoration(
-                      labelText:
-                          create ? 'Nome do squad' : 'Código do convite')),
+                  decoration:
+                      const InputDecoration(labelText: 'Código do convite')),
               actions: [
                 TextButton(
                     onPressed: () => Navigator.pop(context),
@@ -163,10 +245,8 @@ class _SquadsPageState extends State<SquadsPage> {
             ));
     if (value == null) return;
     await action(() async {
-      await api.request('POST', create ? '/v1/groups' : '/v1/groups/join', {
-        create ? 'name' : 'code':
-            Uri.tryParse(value)?.queryParameters['code'] ?? value
-      });
+      await api.request('POST', '/v1/groups/join',
+          {'code': Uri.tryParse(value)?.queryParameters['code'] ?? value});
       await load();
     });
   }
@@ -191,6 +271,11 @@ class _SquadsPageState extends State<SquadsPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('Squads'), actions: [
+          if (group != null && !loading)
+            IconButton(
+                onPressed: busy ? null : showSquadSwitcher,
+                tooltip: 'Trocar ou adicionar squad',
+                icon: const Icon(Icons.swap_horiz)),
           IconButton(
               onPressed: loading ? null : load,
               tooltip: 'Atualizar',
@@ -208,8 +293,20 @@ class _SquadsPageState extends State<SquadsPage> {
                 ? Center(
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
                     Padding(
-                        padding: const EdgeInsets.all(24), child: Text(error!)),
-                    FilledButton(
+                        padding: const EdgeInsets.all(24),
+                        child: Text(error!, textAlign: TextAlign.center)),
+                    if (unauthenticated) ...[
+                      FilledButton(
+                          onPressed: () => Navigator.of(context,
+                                  rootNavigator: true)
+                              .pushAndRemoveUntil(
+                                  MaterialPageRoute(
+                                      builder: (_) => const AccountGate()),
+                                  (_) => false),
+                          child: const Text('Entrar ou criar conta')),
+                      const SizedBox(height: 8),
+                    ],
+                    TextButton(
                         onPressed: load, child: const Text('Tentar novamente'))
                   ]))
                 : group == null
@@ -242,17 +339,12 @@ class _SquadsPageState extends State<SquadsPage> {
                               Container(
                                   padding: const EdgeInsets.all(20),
                                   decoration: BoxDecoration(
-                                      color: Color(int.parse(
-                                                  (group!['color'] ?? '#7C6EF6')
-                                                      .substring(1),
-                                                  radix: 16) |
-                                              0xff000000)
-                                          .withValues(
-                                              alpha: group!['theme'] == 'energy'
-                                                  ? .32
-                                                  : group!['theme'] == 'calm'
-                                                      ? .08
-                                                      : .16),
+                                      color: _groupColor(group).withValues(
+                                          alpha: group!['theme'] == 'energy'
+                                              ? .32
+                                              : group!['theme'] == 'calm'
+                                                  ? .08
+                                                  : .16),
                                       borderRadius: BorderRadius.circular(24)),
                                   child: Column(children: [
                                     CircleAvatar(
@@ -264,10 +356,7 @@ class _SquadsPageState extends State<SquadsPage> {
                                             : MemoryImage(
                                                 base64Decode(group!['avatar'])),
                                         child: (group!['avatar'] ?? '').isEmpty
-                                            ? Text(
-                                                (group!['name'] as String)
-                                                    .substring(0, 1)
-                                                    .toUpperCase(),
+                                            ? Text(_initial(group!['name']),
                                                 style: const TextStyle(
                                                     fontSize: 32))
                                             : null),
@@ -318,9 +407,8 @@ class _SquadsPageState extends State<SquadsPage> {
                                                                         m[
                                                                             'display_name']),
                                                                     leading: CircleAvatar(
-                                                                        child: Text((m['display_name'] as String).substring(
-                                                                            0,
-                                                                            1))),
+                                                                        child: Text(_initial(
+                                                                            m['display_name']))),
                                                                     title: Text(m[
                                                                         'display_name']),
                                                                     subtitle: Text(m['role'] ==
@@ -426,7 +514,9 @@ class _SquadsPageState extends State<SquadsPage> {
                                                                         id)
                                                                     .toList(),
                                                                 headers:
-                                                                    headers))),
+                                                                    headers,
+                                                                onDeleted:
+                                                                    load))),
                                                     child: Column(children: [
                                                       CircleAvatar(
                                                           radius: 28,
@@ -463,7 +553,8 @@ class _SquadsPageState extends State<SquadsPage> {
                                     key: ValueKey(story['id']),
                                     api: api,
                                     story: story,
-                                    headers: headers),
+                                    headers: headers,
+                                    onDeleted: load),
                               if (cursor != null)
                                 TextButton(
                                     onPressed: busy
@@ -491,11 +582,13 @@ class _StoryCard extends StatefulWidget {
       required this.api,
       required this.story,
       required this.headers,
-      this.active = false});
+      this.active = false,
+      this.onDeleted});
   final SquadService api;
   final dynamic story;
   final bool active;
   final Map<String, String> headers;
+  final VoidCallback? onDeleted;
   @override
   State<_StoryCard> createState() => _StoryCardState();
 }
@@ -553,7 +646,38 @@ class _StoryCardState extends State<_StoryCard> {
             builder: (_) => StoryViewer(
                 api: widget.api,
                 stories: [widget.story],
-                headers: widget.headers)));
+                headers: widget.headers,
+                onDeleted: widget.onDeleted)));
+  }
+
+  Future<void> confirmDelete() async {
+    final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+                title: const Text('Apagar story?'),
+                content: const Text(
+                    'Esta publicação será removida do squad para todos os membros.'),
+                actions: [
+                  TextButton(
+                      onPressed: () => Navigator.pop(context, false),
+                      child: const Text('Cancelar')),
+                  FilledButton(
+                      onPressed: () => Navigator.pop(context, true),
+                      child: const Text('Apagar'))
+                ]));
+    if (confirmed != true || !mounted) return;
+    setState(() => busy = true);
+    try {
+      await widget.api
+          .request('DELETE', '/v1/stories/${widget.story['id']}');
+      widget.onDeleted?.call();
+    } catch (e) {
+      if (mounted)
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
   }
 
   Future<void> openReport() async {
@@ -597,7 +721,13 @@ class _StoryCardState extends State<_StoryCard> {
               contentPadding: EdgeInsets.zero,
               title: Text(s['author']['display_name']),
               subtitle: Text(
-                  'Até ${DateTime.parse(s['visible_until']).toLocal().toString().substring(0, 16)}')),
+                  'Até ${DateTime.parse(s['visible_until']).toLocal().toString().substring(0, 16)}'),
+              trailing: s['mine'] == true
+                  ? IconButton(
+                      tooltip: 'Apagar story',
+                      onPressed: busy ? null : confirmDelete,
+                      icon: const Icon(Icons.delete_outline))
+                  : null),
           if (s['video_url'] != null && s['video_url'] != '')
             SocialVideoCard(
                 url: s['video_url'],
@@ -693,16 +823,19 @@ class StoryViewer extends StatefulWidget {
       {super.key,
       required this.api,
       required this.stories,
-      required this.headers});
+      required this.headers,
+      this.onDeleted});
   final SquadService api;
   final List<dynamic> stories;
   final Map<String, String> headers;
+  final VoidCallback? onDeleted;
   @override
   State<StoryViewer> createState() => _StoryViewerState();
 }
 
 class _StoryViewerState extends State<StoryViewer> {
   final controller = PageController();
+  late final List<dynamic> stories = List<dynamic>.from(widget.stories);
   int index = 0;
   @override
   void dispose() {
@@ -713,7 +846,7 @@ class _StoryViewerState extends State<StoryViewer> {
   @override
   Widget build(BuildContext context) => Scaffold(
       appBar: AppBar(
-          title: Text('Publicação ${index + 1} de ${widget.stories.length}')),
+          title: Text('Publicação ${index + 1} de ${stories.length}')),
       body: Column(children: [
         Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -728,12 +861,12 @@ class _StoryViewerState extends State<StoryViewer> {
                   icon: const Icon(Icons.chevron_left)),
               Expanded(
                   child: LinearProgressIndicator(
-                      value: widget.stories.isEmpty
+                      value: stories.isEmpty
                           ? 0
-                          : (index + 1) / widget.stories.length)),
+                          : (index + 1) / stories.length)),
               IconButton(
                   tooltip: 'Próxima publicação',
-                  onPressed: index + 1 >= widget.stories.length
+                  onPressed: index + 1 >= stories.length
                       ? null
                       : () => controller.nextPage(
                           duration: const Duration(milliseconds: 200),
@@ -743,16 +876,29 @@ class _StoryViewerState extends State<StoryViewer> {
         Expanded(
             child: PageView.builder(
                 controller: controller,
-                itemCount: widget.stories.length,
+                itemCount: stories.length,
                 onPageChanged: (value) => setState(() => index = value),
                 itemBuilder: (context, i) => SingleChildScrollView(
                     padding: const EdgeInsets.all(16),
                     child: _StoryCard(
-                        key: ValueKey(widget.stories[i]['id']),
+                        key: ValueKey(stories[i]['id']),
                         active: i == index,
                         api: widget.api,
-                        story: widget.stories[i],
-                        headers: widget.headers)))),
+                        story: stories[i],
+                        headers: widget.headers,
+                        onDeleted: () {
+                          widget.onDeleted?.call();
+                          if (stories.length <= 1) {
+                            if (mounted) Navigator.pop(context);
+                            return;
+                          }
+                          setState(() {
+                            stories.removeAt(i);
+                            if (index >= stories.length) {
+                              index = stories.length - 1;
+                            }
+                          });
+                        })))),
       ]));
 }
 

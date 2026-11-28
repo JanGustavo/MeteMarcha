@@ -183,3 +183,25 @@ func (s *Store) deleteReaction(ctx context.Context, storyID, userID string) erro
 	_, err := s.db.ExecContext(ctx, `DELETE FROM reactions WHERE story_id = ? AND user_id = ?`, storyID, userID)
 	return err
 }
+
+func (s *Store) deleteByAuthor(ctx context.Context, storyID, authorID string) (string, bool, error) {
+	var mediaID string
+	err := s.db.QueryRowContext(ctx,
+		`SELECT photo_media_id FROM stories WHERE id = ? AND author_id = ?`, storyID, authorID).Scan(&mediaID)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", false, nil
+	}
+	if err != nil {
+		return "", false, err
+	}
+	res, err := s.db.ExecContext(ctx,
+		`DELETE FROM stories WHERE id = ? AND author_id = ?`, storyID, authorID)
+	if err != nil {
+		return "", false, err
+	}
+	n, err := res.RowsAffected()
+	if err != nil {
+		return "", false, err
+	}
+	return mediaID, n > 0, nil
+}

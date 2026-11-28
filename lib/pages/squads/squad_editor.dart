@@ -11,8 +11,14 @@ class SquadEditor extends StatefulWidget {
 
 class _SquadEditorState extends State<SquadEditor> {
   late final name = TextEditingController(text: widget.group?['name'] ?? '');
-  late String color = widget.group?['color'] ?? '#7C6EF6';
-  late String theme = widget.group?['theme'] ?? 'classic';
+  late String color =
+      (widget.group?['color'] as String?)?.isNotEmpty == true
+          ? widget.group!['color'] as String
+          : '#7C6EF6';
+  late String theme =
+      (widget.group?['theme'] as String?)?.isNotEmpty == true
+          ? widget.group!['theme'] as String
+          : 'classic';
   late String avatar = widget.group?['avatar'] ?? '';
   final form = GlobalKey<FormState>();
   @override

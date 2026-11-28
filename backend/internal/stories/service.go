@@ -331,6 +331,19 @@ func (s *Service) Unreact(ctx context.Context, userID, storyID string) (Reaction
 	return s.summary(ctx, storyID, userID)
 }
 
+// Delete remove um story publicado pelo próprio autor e descarta a foto associada.
+func (s *Service) Delete(ctx context.Context, userID, storyID string) error {
+	mediaID, deleted, err := s.store.deleteByAuthor(ctx, storyID, userID)
+	if err != nil {
+		return err
+	}
+	if !deleted {
+		return ErrStoryNotFound
+	}
+	s.media.DiscardPhoto(ctx, mediaID)
+	return nil
+}
+
 func (s *Service) requireVisibleInFeed(ctx context.Context, userID, storyID string) error {
 	row, found, err := s.store.byID(ctx, storyID)
 	if err != nil {
