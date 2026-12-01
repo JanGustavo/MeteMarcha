@@ -17,7 +17,7 @@ void main() {
     expect(result.getPixel(3, 10).b, greaterThan(200));
     expect(result.getPixel(36, 10).r, greaterThan(200));
   });
-  testWidgets('prévia deixa escolher o espelhamento antes de salvar',
+  testWidgets('prévia mantém a orientação original e permite espelhar',
       (tester) async {
     bool? result;
     await tester.pumpWidget(MaterialApp(
@@ -33,11 +33,13 @@ void main() {
     await tester.tap(find.text('Abrir'));
     await tester.pumpAndSettle();
     expect(tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-        isTrue);
+        isFalse);
     await tester.tap(find.text('Espelhar foto'));
     await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+        isTrue);
     await tester.tap(find.text('Usar esta foto'));
     await tester.pumpAndSettle();
-    expect(result, isFalse);
+    expect(result, isTrue);
   });
 }

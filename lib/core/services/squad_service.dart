@@ -32,7 +32,8 @@ class SquadService {
       request.headers['Content-Type'] = 'application/json';
       request.body = jsonEncode(body);
     }
-    final timeout = Duration(seconds: path == '/v1/ai/workouts' ? 90 : 30);
+    final timeout = Duration(
+        seconds: path == '/v1/ai/workouts' || path == '/v1/tracks' ? 90 : 30);
     return decode(await http.Response.fromStream(
             await client.send(request).timeout(timeout))
         .timeout(timeout));

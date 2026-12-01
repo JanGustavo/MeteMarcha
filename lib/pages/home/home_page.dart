@@ -27,6 +27,8 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/week_utils.dart';
 import '../../core/utils/premium_page_route.dart';
 import '../../core/services/audio_service.dart';
+import '../../core/services/squad_service.dart';
+import '../../core/media/photo_capture.dart';
 import '../../widgets/weekly_weight_banner.dart';
 import '../../widgets/weekly_schedule_banner.dart';
 import '../../core/widgets/streak_badge.dart';
@@ -51,7 +53,21 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final recoveredPhoto = StoryPhotoCaptureRecovery.takeRecoveredPhoto();
+      if (recoveredPhoto != null && mounted) {
+        await Navigator.of(context).push(
+            MaterialPageRoute(
+                builder: (_) => StoryComposer(
+                    api: SquadService(), initialPhoto: recoveredPhoto)));
+      } else {
+        final recoveryError = StoryPhotoCaptureRecovery.takeRecoveryError();
+        if (recoveryError != null && mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+              content: Text('Não foi possível recuperar a foto da câmera.')));
+        }
+      }
+      if (!mounted) return;
       OtaUpdateService().checkForUpdates(context);
       AutoBackupService.checkAndRun();
     });

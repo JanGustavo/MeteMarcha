@@ -576,6 +576,40 @@ class _SquadsPageState extends State<SquadsPage> {
       );
 }
 
+class _StoryPhoto extends StatefulWidget {
+  const _StoryPhoto({
+    required this.api,
+    required this.path,
+    required this.headers,
+  });
+
+  final SquadService api;
+  final String path;
+  final Map<String, String> headers;
+
+  @override
+  State<_StoryPhoto> createState() => _StoryPhotoState();
+}
+
+class _StoryPhotoState extends State<_StoryPhoto> {
+  int _attempt = 0;
+
+  @override
+  Widget build(BuildContext context) => Image.network(
+      widget.api.url(widget.path).toString(),
+      key: ValueKey(_attempt),
+      headers: widget.headers,
+      fit: BoxFit.cover,
+      loadingBuilder: (context, child, progress) => progress == null
+          ? child
+          : const Center(child: CircularProgressIndicator()),
+      errorBuilder: (_, __, ___) => Center(
+          child: TextButton.icon(
+              onPressed: () => setState(() => _attempt++),
+              icon: const Icon(Icons.refresh),
+              label: const Text('Tentar carregar a foto'))));
+}
+
 class _StoryCard extends StatefulWidget {
   const _StoryCard(
       {super.key,
@@ -620,7 +654,7 @@ class _StoryCardState extends State<_StoryCard> {
         loadBytes: () async {
           final response = await widget.api.client
               .get(widget.api.url(track['audio_url']), headers: widget.headers)
-              .timeout(const Duration(seconds: 30));
+              .timeout(const Duration(seconds: 90));
           if (response.statusCode != 200) throw Exception('audio');
           return response.bodyBytes;
         },
@@ -742,12 +776,10 @@ class _StoryCardState extends State<_StoryCard> {
                     borderRadius: BorderRadius.circular(16),
                     child: AspectRatio(
                         aspectRatio: 1,
-                        child: Image.network(
-                            widget.api.url(s['photo_url']).toString(),
-                            headers: widget.headers,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => const Center(
-                                child: Text('Foto indisponível')))))),
+                        child: _StoryPhoto(
+                            api: widget.api,
+                            path: s['photo_url'],
+                            headers: widget.headers)))),
           if (s['workout_report'] != null)
             TextButton.icon(
                 onPressed: openReport,
@@ -926,6 +958,7 @@ class StoryComposerState extends State<StoryComposer> {
   List<dynamic> tracks = [];
   Map<String, dynamic>? track;
   bool busy = false;
+  bool loadingTracks = true;
   String? catalogError;
   @override
   void initState() {
@@ -936,6 +969,7 @@ class StoryComposerState extends State<StoryComposer> {
   }
 
   Future<void> catalog() async {
+    if (mounted) setState(() => loadingTracks = true);
     try {
       final result = await widget.api.request('GET', '/v1/tracks');
       if (mounted)
@@ -946,6 +980,8 @@ class StoryComposerState extends State<StoryComposer> {
     } catch (_) {
       if (mounted)
         setState(() => catalogError = 'Não foi possível carregar o catálogo.');
+    } finally {
+      if (mounted) setState(() => loadingTracks = false);
     }
   }
 
@@ -957,13 +993,17 @@ class StoryComposerState extends State<StoryComposer> {
   }
 
   Future<void> pick(ImageSource source) async {
+    final isCamera = source == ImageSource.camera;
     try {
+      if (isCamera) await StoryPhotoCaptureRecovery.markPending();
       final selected = await pickAppPhoto(context, source: source);
       if (selected != null && mounted) setState(() => photo = selected);
     } catch (_) {
       if (mounted)
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
             content: Text('Não foi possível abrir a câmera ou galeria.')));
+    } finally {
+      if (isCamera) await StoryPhotoCaptureRecovery.clearPending();
     }
   }
 
@@ -1127,12 +1167,23 @@ class StoryComposerState extends State<StoryComposer> {
                     ? 'Catálogo aberto ou áudios já enviados'
                     : track!['artist']),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: busy ? null : chooseMusic),
+                onTap: busy || loadingTracks ? null : chooseMusic),
             OutlinedButton.icon(
                 onPressed: busy ? null : localAudio,
                 icon: const Icon(Icons.audio_file_outlined),
                 label: const Text('Escolher áudio do celular')),
-            if (tracks.isEmpty && catalogError == null)
+            if (loadingTracks)
+              const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 8),
+                  child: Row(children: [
+                    SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2)),
+                    SizedBox(width: 10),
+                    Text('Carregando músicas…'),
+                  ]))
+            else if (tracks.isEmpty && catalogError == null)
               const Text('O catálogo ainda não tem músicas disponíveis.'),
             if (catalogError != null)
               TextButton(
@@ -1189,7 +1240,7 @@ class _MusicPickerState extends State<_MusicPicker> {
       final response = await widget.api.client
           .get(widget.api.url(track['audio_url']),
               headers: await widget.api.headers())
-          .timeout(const Duration(seconds: 30));
+          .timeout(const Duration(seconds: 90));
       if (!mounted || current != sequence) return;
       if (response.statusCode != 200) throw Exception('Áudio indisponível');
       await player.setAudioContext(mediaAudioContext());

@@ -1,8 +1,58 @@
 import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img;
 import 'package:image_picker/image_picker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class StoryPhotoCaptureRecovery {
+  static const _pendingKey = 'mm.story.camera_capture_pending';
+  static XFile? _recoveredPhoto;
+  static Object? _recoveryError;
+
+  static Future<void> markPending() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_pendingKey, true);
+  }
+
+  static Future<void> clearPending() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_pendingKey);
+  }
+
+  static Future<void> restoreLostPhoto() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(_pendingKey) != true) return;
+
+    try {
+      final response = await ImagePicker().retrieveLostData();
+      if (response.files?.isNotEmpty == true) {
+        _recoveredPhoto = response.files!.first;
+      } else {
+        _recoveryError = response.exception;
+      }
+    } on PlatformException catch (error) {
+      _recoveryError = error;
+    } on MissingPluginException catch (error) {
+      _recoveryError = error;
+    } finally {
+      await prefs.remove(_pendingKey);
+    }
+  }
+
+  static XFile? takeRecoveredPhoto() {
+    final photo = _recoveredPhoto;
+    _recoveredPhoto = null;
+    return photo;
+  }
+
+  static Object? takeRecoveryError() {
+    final error = _recoveryError;
+    _recoveryError = null;
+    return error;
+  }
+}
 
 // Bake EXIF before flipping; the saved pixels match the confirmation preview.
 Uint8List mirrorPhoto(Uint8List bytes) {
@@ -34,7 +84,7 @@ Future<XFile?> pickAppPhoto(
       context,
       MaterialPageRoute(
           builder: (_) => CapturedPhotoReview(
-              bytes: bytes, mirrored: camera == CameraDevice.front)));
+              bytes: bytes, mirrored: false)));
   if (mirrored == null) return null;
   if (!mirrored) return file;
   final output = await compute(mirrorPhoto, bytes);
@@ -51,7 +101,7 @@ Future<XFile?> pickAppPhoto(
 
 class CapturedPhotoReview extends StatefulWidget {
   const CapturedPhotoReview(
-      {super.key, required this.bytes, this.mirrored = true});
+      {super.key, required this.bytes, this.mirrored = false});
   final Uint8List bytes;
   final bool mirrored;
   @override

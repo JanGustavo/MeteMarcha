@@ -7,6 +7,7 @@ import 'core/providers/providers.dart';
 import 'core/services/notification_service.dart';
 import 'core/services/foreground_service.dart';
 import 'core/services/deep_link_service.dart';
+import 'core/media/photo_capture.dart';
 import 'core/widgets/global_rest_timer_overlay.dart';
 import 'pages/splash/splash_page.dart';
 import 'core/widgets/overlay_control_panel.dart';
@@ -27,6 +28,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   tz.initializeTimeZones();
 
+  await StoryPhotoCaptureRecovery.restoreLostPhoto();
   globalProviderContainer = ProviderContainer();
 
   // Inicializa o serviço de notificações, o foreground service e os links de widgets
