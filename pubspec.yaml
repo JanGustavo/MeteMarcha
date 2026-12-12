@@ -61,7 +61,7 @@ flutter_launcher_icons:
   ios: false
   image_path: "assets/metemacha_app_icon.png"
   adaptive_icon_background: "assets/metemacha_adaptive_background.png"
-  adaptive_icon_foreground: "assets/metemacha_app_icon.png"
+  adaptive_icon_foreground: "assets/metemacha_adaptive_foreground.png"
 
 flutter:
   uses-material-design: true

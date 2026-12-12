@@ -41,7 +41,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Semanas"
-            android:textColor="#B0BEC5"
+            android:textColor="#B8B2A7"
             android:textSize="11sp"
             android:textStyle="normal"
             android:letterSpacing="0.05" />

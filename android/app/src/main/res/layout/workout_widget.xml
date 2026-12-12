@@ -33,7 +33,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Treino do Dia"
-            android:textColor="#B0BEC5"
+            android:textColor="#B8B2A7"
             android:textSize="10sp"
             android:textStyle="bold"
             android:letterSpacing="0.08" />
@@ -55,7 +55,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="1dp"
             android:text="Mete Marcha!"
-            android:textColor="#FF1744"
+            android:textColor="#A3231F"
             android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>
