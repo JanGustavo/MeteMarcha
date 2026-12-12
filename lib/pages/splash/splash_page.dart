@@ -23,7 +23,7 @@ class SplashPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Spacer(flex: 3),
+              const Spacer(flex: 2),
               // Marca oficial CARTADA (assets/nova_logo) em branco quente.
               Image.asset(
                 'assets/images/cartada_logo_claro.png',
@@ -80,7 +80,7 @@ class SplashPage extends StatelessWidget {
                   ),
                 ],
               ),
-              const Spacer(flex: 4),
+              const Spacer(flex: 1),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(

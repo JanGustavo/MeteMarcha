@@ -284,14 +284,13 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     decoration: BoxDecoration(
-                      color: context.divider.withValues(alpha: 0.05),
+                      color: context.surfaceColor,
                       borderRadius: BorderRadius.circular(AppRadii.md),
-                      border: Border.all(
-                        color: context.divider.withValues(alpha: 0.1),
-                      ),
+                      border: Border.all(color: context.divider),
                     ),
                     child: DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
+                        dropdownColor: context.cardColor,
                         value: _selectedTypeFilter,
                         isExpanded: true,
                         style: TextStyle(
@@ -331,14 +330,13 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     decoration: BoxDecoration(
-                      color: context.divider.withValues(alpha: 0.05),
+                      color: context.surfaceColor,
                       borderRadius: BorderRadius.circular(AppRadii.md),
-                      border: Border.all(
-                        color: context.divider.withValues(alpha: 0.1),
-                      ),
+                      border: Border.all(color: context.divider),
                     ),
                     child: DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
+                        dropdownColor: context.cardColor,
                         value: _selectedSortOption,
                         isExpanded: true,
                         style: TextStyle(

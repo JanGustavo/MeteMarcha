@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/calisthenics/calisthenics_metrics.dart';
 import '../../../core/providers/progress_extended_provider.dart';
+import '../../../core/providers/providers.dart';
+import '../../../core/widgets/design_components.dart';
 
 class CalisthenicsProgressTab extends ConsumerWidget {
   const CalisthenicsProgressTab({super.key});
@@ -28,8 +30,14 @@ class CalisthenicsProgressTab extends ConsumerWidget {
                   'Repetições, tempo e distância têm suas próprias unidades. Comparamos somente a mesma variação, carga e assistência; mudanças de dificuldade não são convertidas em quilos.'),
               const SizedBox(height: 20),
               if (groups.isEmpty)
-                const Text(
-                    'Registre uma execução no modo calistenia e conclua o treino para começar.'),
+                CartadaEmptyState(
+                  icon: Icons.fitness_center_rounded,
+                  title: 'Nenhuma execução registrada',
+                  message:
+                      'Registre uma execução no modo calistenia e conclua o treino para começar.',
+                  actionLabel: 'Registrar execução',
+                  onAction: () => ref.read(homeTabProvider.notifier).state = 0,
+                ),
               for (final group in groups.values)
                 Builder(builder: (context) {
                   final first = group.first, last = group.last;

@@ -31,7 +31,7 @@ class ProfileAchievementCard extends StatelessWidget {
     } else {
       final currentLevel = ach.levels[levelIdx];
       levelName = currentLevel.name;
-      badgeIcon = Icons.emoji_events_rounded;
+      badgeIcon = achievementIconFor(ach.id);
       if (levelName == 'Bronze') {
         bgColor = AppColors.medalBronze;
         borderColor = AppColors.medalBronzeLight;
@@ -98,7 +98,7 @@ class ProfileAchievementCard extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _buildEmblem(context, size: 52),
+            _buildEmblem(context, size: 44),
             const SizedBox(height: 6),
             Text(
               ach.shortTitle,
@@ -125,11 +125,27 @@ class ProfileAchievementCard extends StatelessWidget {
                       ? AppColors.onPrimary.withValues(alpha: 0.10)
                       : AppColors.scrim.withValues(alpha: 0.12),
                   valueColor: AlwaysStoppedAnimation<Color>(
-                    isLocked ? AppColors.primary : barColor,
+                    isLocked ? context.accent : barColor,
                   ),
                 ),
               ),
             ),
+            const SizedBox(height: 4),
+            Builder(builder: (context) {
+              final nextIdx = levelIdx + 1;
+              if (nextIdx >= ach.levels.length) {
+                return Text('NÍVEL MÁXIMO',
+                    style: AppTextStyles.descriptor(context.onSurface,
+                        fontSize: 10));
+              }
+              final remaining = ach.levels[nextIdx].value - status.currentValue;
+              return Text(
+                  'FALTAM ${_formatValue(remaining, ach.type).toUpperCase()}',
+                  maxLines: 1,
+                  softWrap: false,
+                  style: AppTextStyles.descriptor(context.onSurface,
+                      fontSize: 10));
+            }),
           ],
         ),
       ),
@@ -196,7 +212,14 @@ class ProfileAchievementCard extends StatelessWidget {
                               color: context.onBackground,
                             ),
                           ),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: 6),
+                          Text(
+                              isLocked
+                                  ? 'CRITÉRIO PARA DESBLOQUEAR'
+                                  : 'CRITÉRIO',
+                              style: AppTextStyles.descriptor(context.onSurface,
+                                  fontSize: 10)),
+                          const SizedBox(height: 2),
                           Text(
                             ach.description,
                             style: TextStyle(
@@ -237,10 +260,10 @@ class ProfileAchievementCard extends StatelessWidget {
                       ),
                       Text(
                         _formatValue(status.currentValue, ach.type),
-                        style: const TextStyle(
+                        style: AppTextStyles.mono(
                           fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.primaryLight,
+                          fontWeight: FontWeight.w700,
+                          color: context.onBackground,
                         ),
                       ),
                     ],
@@ -249,11 +272,7 @@ class ProfileAchievementCard extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   status.nextTargetLabel,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primaryLight,
-                  ),
+                  style: AppTextStyles.descriptor(context.onSurface),
                 ),
                 const SizedBox(height: 16),
                 Column(
@@ -298,7 +317,7 @@ class ProfileAchievementCard extends StatelessWidget {
                             child: AchievementImage(
                               achievementId: ach.id,
                               levelName: level.name,
-                              fallbackIcon: Icons.workspace_premium_rounded,
+                              fallbackIcon: achievementIconFor(ach.id),
                               size: 20,
                             ),
                           ),
@@ -384,6 +403,12 @@ class ProfileAchievementCard extends StatelessWidget {
       return '${val.toInt()} ${val.toInt() == 1 ? "treino" : "treinos"}';
     } else if (type == AchievementType.weekStreak) {
       return '${val.toInt()} ${val.toInt() == 1 ? "semana" : "semanas"}';
+    } else if (type == AchievementType.cardioMinutesCount) {
+      return '${val.toStringAsFixed(0)} min';
+    } else if (type == AchievementType.cardioDistanceKm) {
+      return '${val.toStringAsFixed(1)} km';
+    } else if (type == AchievementType.cardioSessionsCount) {
+      return '${val.toInt()} ${val.toInt() == 1 ? "sessão" : "sessões"}';
     } else {
       return '${val.toInt()} ${val.toInt() == 1 ? "série" : "séries"}';
     }

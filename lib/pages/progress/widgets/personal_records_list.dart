@@ -23,26 +23,25 @@ class PersonalRecordsList extends StatelessWidget {
     }
 
     final exerciseMap = {for (final e in exercises) e.id: e};
-    final recordItems =
-        maxLogs.entries
-            .map((entry) {
-              final ex = exerciseMap[entry.key];
-              final log = entry.value;
-              if (ex == null) return null;
+    final recordItems = maxLogs.entries
+        .map((entry) {
+          final ex = exerciseMap[entry.key];
+          final log = entry.value;
+          if (ex == null) return null;
 
-              final oneRepMax = log.peso * (1 + log.repeticoes / 30.0);
-              return _RecordItem(
-                exerciseName: ex.nome,
-                maxWeight: log.peso,
-                repsAtMax: log.repeticoes,
-                estimated1RM: oneRepMax,
-                date: DateTime.tryParse(log.data) ?? DateTime.now(),
-                equipamento: ex.equipamento,
-              );
-            })
-            .whereType<_RecordItem>()
-            .toList()
-          ..sort((a, b) => b.maxWeight.compareTo(a.maxWeight));
+          final oneRepMax = log.peso * (1 + log.repeticoes / 30.0);
+          return _RecordItem(
+            exerciseName: ex.nome,
+            maxWeight: log.peso,
+            repsAtMax: log.repeticoes,
+            estimated1RM: oneRepMax,
+            date: DateTime.tryParse(log.data) ?? DateTime.now(),
+            equipamento: ex.equipamento,
+          );
+        })
+        .whereType<_RecordItem>()
+        .toList()
+      ..sort((a, b) => b.maxWeight.compareTo(a.maxWeight));
 
     if (recordItems.isEmpty) {
       return Padding(
@@ -123,17 +122,20 @@ class _RecordItem extends StatelessWidget {
               children: [
                 Text(
                   '${maxWeight.toStringAsFixed(1)} kg × $repsAtMax reps',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.primaryLight,
+                  style: AppTextStyles.mono(
                     fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    // Valor de dado e neutro; verde so para recorde recente.
+                    color: DateTime.now().difference(date).inDays <= 30
+                        ? context.success
+                        : context.onBackground,
                   ),
                 ),
                 Text(
                   '1RM Est: ${estimated1RM.toStringAsFixed(1)} kg',
-                  style: const TextStyle(
+                  style: AppTextStyles.mono(
                     fontSize: 11,
-                    color: AppColors.success,
+                    color: context.onSurface,
                   ),
                 ),
               ],

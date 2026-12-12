@@ -127,11 +127,11 @@ class _MeasurementCardState extends State<MeasurementCard> {
                       physics: const NeverScrollableScrollPhysics(),
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            crossAxisSpacing: 12,
-                            mainAxisSpacing: 8,
-                            childAspectRatio: 3.5,
-                          ),
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 8,
+                        childAspectRatio: 3.5,
+                      ),
                       children: [
                         if (m.peito != null)
                           _buildCircumferenceTile(
@@ -186,7 +186,6 @@ class _MeasurementCardState extends State<MeasurementCard> {
                     ),
                     const SizedBox(height: 16),
                   ],
-
                   if (m.fotoPath != null) ...[
                     const Text(
                       'Foto de Progresso',
@@ -255,8 +254,10 @@ class _MeasurementCardState extends State<MeasurementCard> {
                                     vertical: 4,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: AppColors.scrim.withValues(alpha: 0.6),
-                                    borderRadius: BorderRadius.circular(AppRadii.sm),
+                                    color:
+                                        AppColors.scrim.withValues(alpha: 0.6),
+                                    borderRadius:
+                                        BorderRadius.circular(AppRadii.sm),
                                   ),
                                   child: const Row(
                                     mainAxisSize: MainAxisSize.min,
@@ -285,7 +286,6 @@ class _MeasurementCardState extends State<MeasurementCard> {
                     ),
                     const SizedBox(height: 16),
                   ],
-
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
@@ -394,9 +394,8 @@ class _MeasurementCardState extends State<MeasurementCard> {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
-                color: isDark
-                    ? context.onBackground
-                    : AppColors.lightOnBackground,
+                color:
+                    isDark ? context.onBackground : AppColors.lightOnBackground,
               ),
             ),
             if (diffText.isNotEmpty)
@@ -479,7 +478,6 @@ class _MeasurementCardState extends State<MeasurementCard> {
                       fontWeight: FontWeight.bold,
                       color: diffColor,
                     ),
-                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],

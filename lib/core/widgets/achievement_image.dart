@@ -1,6 +1,24 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
+/// Icone proprio por conquista (Material, contido, sem arte de jogo).
+IconData achievementIconFor(String id) => switch (id) {
+      'bench_press' => Icons.fitness_center_rounded,
+      'squat' => Icons.accessibility_new_rounded,
+      'deadlift' => Icons.sports_gymnastics_rounded,
+      'biceps' => Icons.sports_mma_rounded,
+      'back' => Icons.rowing_rounded,
+      'calves' => Icons.directions_walk_rounded,
+      'abs' => Icons.grid_view_rounded,
+      'workouts_count' => Icons.checklist_rounded,
+      'week_streak' => Icons.date_range_rounded,
+      'total_volume' => Icons.stacked_line_chart_rounded,
+      'cardio_distance' => Icons.directions_run_rounded,
+      'cardio_duration' => Icons.timer_rounded,
+      'cardio_sessions' => Icons.favorite_rounded,
+      _ => Icons.emoji_events_rounded,
+    };
+
 // Emblema solido CARTADA de conquista: circulo na cor dessaturada do nivel
 // (bronze/prata/ouro contidos) com icone central. Substitui as artes PNG
 // douradas/azuis com glow, que destoavam da identidade.

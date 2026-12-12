@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import '../../core/database/app_database.dart';
 import '../../core/providers/providers.dart';
 import '../../core/theme/app_theme.dart';
+import 'package:gym_tracker/core/widgets/design_components.dart';
 
 final exerciseLogsProvider =
     StreamProvider.family<List<ExerciseLog>, int>((ref, exerciseId) {
@@ -219,32 +220,13 @@ class _ExerciseComparisonPageState
                   child: Row(
                     children: [
                       Expanded(
-                        child: SegmentedButton<int>(
+                        child: CartadaSegmented<int>(
                           segments: const [
-                            ButtonSegment(
-                              value: 0,
-                              label: Text('Tabela'),
-                              icon: Icon(Icons.table_chart_rounded, size: 18),
-                            ),
-                            ButtonSegment(
-                              value: 1,
-                              label: Text('Gráfico'),
-                              icon: Icon(Icons.show_chart_rounded, size: 18),
-                            ),
+                            (0, 'Tabela'),
+                            (1, 'Gráfico'),
                           ],
-                          selected: {_activeSegment},
-                          onSelectionChanged: (val) {
-                            setState(() {
-                              _activeSegment = val.first;
-                            });
-                          },
-                          style: SegmentedButton.styleFrom(
-                            selectedBackgroundColor: AppColors.primary,
-                            selectedForegroundColor: AppColors.onPrimary,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppRadii.md),
-                            ),
-                          ),
+                          selected: _activeSegment,
+                          onChanged: (v) => setState(() => _activeSegment = v),
                         ),
                       ),
                     ],

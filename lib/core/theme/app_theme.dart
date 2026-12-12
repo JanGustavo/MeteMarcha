@@ -37,7 +37,8 @@ class AppColors {
 
   // ── Vermelho carta ─────────────────────────────────────────────────
   static const primary = Color(0xFFA3231F); // fundo de ação (texto warmWhite)
-  static const primaryLight = Color(0xFFD9443A); // acento no escuro (ícone/texto grande)
+  static const primaryLight =
+      Color(0xFFD9443A); // acento no escuro (ícone/texto grande)
   static const primaryDark = Color(0xFF7E1B18);
   static const onPrimary = warmWhite;
   static const lightOnPrimary = warmWhite;
@@ -341,7 +342,8 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         modalBackgroundColor: card,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
+          borderRadius:
+              BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
         ),
       ),
 
@@ -357,13 +359,14 @@ class AppTheme {
 
       // ── Switch / Slider ─────────────────────────────────────────
       switchTheme: SwitchThemeData(
+        // Ligado = sucesso dessaturado (vermelho leria como alerta).
         thumbColor: WidgetStateProperty.resolveWith((states) =>
             states.contains(WidgetState.selected)
                 ? AppColors.onPrimary
                 : onSurface),
         trackColor: WidgetStateProperty.resolveWith((states) =>
             states.contains(WidgetState.selected)
-                ? AppColors.primary
+                ? (isDark ? AppColors.successOnDark : AppColors.successOnLight)
                 : surface),
         trackOutlineColor: WidgetStateProperty.all(divider),
       ),
@@ -457,15 +460,16 @@ extension ThemeColors on BuildContext {
       isDark ? AppColors.onSurface : AppColors.lightOnSurface;
   Color get divider => isDark ? AppColors.divider : AppColors.lightDivider;
   Color get cardColor => isDark ? AppColors.card : AppColors.lightCard;
-  Color get surfaceColor =>
-      isDark ? AppColors.surface : AppColors.lightSurface;
+  Color get surfaceColor => isDark ? AppColors.surface : AppColors.lightSurface;
 
   /// Acento de ação aware de tema: #D9443A no escuro, #A3231F no claro.
   /// Nunca usar o vermelho profundo como cor sobre fundo escuro.
   Color get accent => isDark ? AppColors.primaryLight : AppColors.primary;
 
-  Color get success => isDark ? AppColors.successOnDark : AppColors.successOnLight;
-  Color get warning => isDark ? AppColors.warningOnDark : AppColors.warningOnLight;
+  Color get success =>
+      isDark ? AppColors.successOnDark : AppColors.successOnLight;
+  Color get warning =>
+      isDark ? AppColors.warningOnDark : AppColors.warningOnLight;
   Color get info => isDark ? AppColors.infoOnDark : AppColors.infoOnLight;
   Color get error => isDark ? AppColors.errorOnDark : AppColors.errorOnLight;
 }

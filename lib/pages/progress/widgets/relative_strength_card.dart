@@ -407,8 +407,6 @@ class RelativeStrengthCard extends StatelessWidget {
                       fontSize: 10,
                       color: AppColors.onSurface,
                     ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                   )
                 else
                   Text(

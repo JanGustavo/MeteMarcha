@@ -437,13 +437,14 @@ class _MonthSessionsList extends StatelessWidget {
             child: Row(
               children: [
                 SizedBox(
-                  width: 65,
+                  width: 84,
                   child: Text(
                     '$dateStr ($weekdayStr)',
-                    style: TextStyle(
-                      fontSize: 12,
+                    maxLines: 1,
+                    softWrap: false,
+                    style: AppTextStyles.mono(
+                      fontSize: 11,
                       color: context.onSurface,
-                      fontWeight: FontWeight.w500,
                     ),
                   ),
                 ),
@@ -473,7 +474,8 @@ class _MonthSessionsList extends StatelessWidget {
                 ),
                 Text(
                   durationStr,
-                  style: TextStyle(fontSize: 12, color: context.onSurface),
+                  style: AppTextStyles.mono(
+                      fontSize: 12, color: context.onSurface),
                 ),
                 const SizedBox(width: 6),
                 Icon(

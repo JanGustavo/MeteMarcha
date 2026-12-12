@@ -2,6 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:gym_tracker/core/database/app_database.dart';
 import 'package:gym_tracker/core/theme/app_theme.dart';
+import 'package:gym_tracker/core/widgets/design_components.dart';
 
 enum CardioChartMetric { duration, distance, calories }
 
@@ -72,54 +73,14 @@ class _CardioProgressChartState extends State<CardioProgressChart> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            ChoiceChip(
-              label: const Text(
-                'Tempo',
-                style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
-              ),
-              selected: _selectedMetric == CardioChartMetric.duration,
-              onSelected: (selected) {
-                if (selected) {
-                  setState(() {
-                    _selectedMetric = CardioChartMetric.duration;
-                  });
-                }
-              },
-            ),
-            const SizedBox(width: 8),
-            ChoiceChip(
-              label: const Text(
-                'Distância',
-                style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
-              ),
-              selected: _selectedMetric == CardioChartMetric.distance,
-              onSelected: (selected) {
-                if (selected) {
-                  setState(() {
-                    _selectedMetric = CardioChartMetric.distance;
-                  });
-                }
-              },
-            ),
-            const SizedBox(width: 8),
-            ChoiceChip(
-              label: const Text(
-                'Calorias',
-                style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
-              ),
-              selected: _selectedMetric == CardioChartMetric.calories,
-              onSelected: (selected) {
-                if (selected) {
-                  setState(() {
-                    _selectedMetric = CardioChartMetric.calories;
-                  });
-                }
-              },
-            ),
+        CartadaSegmented<CardioChartMetric>(
+          segments: const [
+            (CardioChartMetric.duration, 'Tempo'),
+            (CardioChartMetric.distance, 'Distância'),
+            (CardioChartMetric.calories, 'Calorias'),
           ],
+          selected: _selectedMetric,
+          onChanged: (m) => setState(() => _selectedMetric = m),
         ),
         const SizedBox(height: 16),
         if (!hasData)

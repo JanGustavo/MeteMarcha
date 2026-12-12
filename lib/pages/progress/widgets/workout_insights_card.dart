@@ -86,7 +86,7 @@ class WorkoutInsightsCard extends ConsumerWidget {
                 final isWarning = insight.type == 'warning';
                 final tint = isWarning ? context.warning : insight.color;
                 return Container(
-                  width: 280,
+                  width: 252,
                   margin: const EdgeInsets.only(right: 8),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(

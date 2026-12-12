@@ -549,8 +549,6 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                     fontWeight: FontWeight.bold,
                     color: valueColor ?? context.onBackground,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),

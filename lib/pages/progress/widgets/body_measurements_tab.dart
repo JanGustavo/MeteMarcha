@@ -9,6 +9,7 @@ import 'package:gym_tracker/pages/progress/widgets/metric_summary_card.dart';
 import 'package:gym_tracker/pages/progress/widgets/measurements_chart.dart';
 import 'package:gym_tracker/pages/progress/widgets/measurement_card.dart';
 import 'package:gym_tracker/pages/progress/widgets/add_edit_measurement_sheet.dart';
+import 'package:gym_tracker/core/widgets/design_components.dart';
 
 class BodyMeasurementsTab extends ConsumerStatefulWidget {
   const BodyMeasurementsTab({super.key});
@@ -34,7 +35,8 @@ class _BodyMeasurementsTabState extends ConsumerState<BodyMeasurementsTab> {
         builder: (_, controller) => Container(
           decoration: BoxDecoration(
             color: Theme.of(context).scaffoldBackgroundColor,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
+            borderRadius:
+                const BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
           ),
           child: ListView(
             controller: controller,
@@ -182,37 +184,13 @@ class _BodyMeasurementsTabState extends ConsumerState<BodyMeasurementsTab> {
       data: (measurements) {
         if (measurements.isEmpty) {
           return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.straighten_rounded,
-                    size: 64,
-                    color: Theme.of(context).brightness == Brightness.dark
-                        ? context.onSurface.withValues(alpha: 0.5)
-                        : AppColors.lightOnSurface.withValues(alpha: 0.5),
-                  ),
-                  const SizedBox(height: 16),
-                  const Text(
-                    'Nenhum registro de medidas ainda',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Acompanhe seu peso, percentual de gordura, medidas corporais e tire fotos de progresso.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 12, color: context.onSurface),
-                  ),
-                  const SizedBox(height: 24),
-                  ElevatedButton.icon(
-                    onPressed: () => _showAddEditMeasurementSheet(),
-                    icon: const Icon(Icons.add_rounded),
-                    label: const Text('Registrar Medidas'),
-                  ),
-                ],
-              ),
+            child: CartadaEmptyState(
+              icon: Icons.straighten_rounded,
+              title: 'Nenhum registro de medidas ainda',
+              message:
+                  'Acompanhe seu peso, percentual de gordura, medidas corporais e tire fotos de progresso.',
+              actionLabel: 'Registrar medidas',
+              onAction: () => _showAddEditMeasurementSheet(),
             ),
           );
         }
@@ -224,8 +202,7 @@ class _BodyMeasurementsTabState extends ConsumerState<BodyMeasurementsTab> {
         final weightDiff = (latest.peso != null && prev?.peso != null)
             ? latest.peso! - prev!.peso!
             : 0.0;
-        final fatDiff =
-            (latest.gorduraPercentual != null &&
+        final fatDiff = (latest.gorduraPercentual != null &&
                 prev?.gorduraPercentual != null)
             ? latest.gorduraPercentual! - prev!.gorduraPercentual!
             : 0.0;
@@ -269,8 +246,7 @@ class _BodyMeasurementsTabState extends ConsumerState<BodyMeasurementsTab> {
                     value: latest.gorduraPercentual != null
                         ? '${latest.gorduraPercentual!.toStringAsFixed(1)}%'
                         : 'N/A',
-                    change:
-                        latest.gorduraPercentual != null &&
+                    change: latest.gorduraPercentual != null &&
                             prev?.gorduraPercentual != null
                         ? '${fatDiff > 0 ? "+" : ""}${fatDiff.toStringAsFixed(1)}%'
                         : '',
@@ -283,8 +259,8 @@ class _BodyMeasurementsTabState extends ConsumerState<BodyMeasurementsTab> {
                     value: latest.massaMagra != null
                         ? '${latest.massaMagra!.toStringAsFixed(1)} kg'
                         : 'N/A',
-                    change:
-                        latest.massaMagra != null && prev?.massaMagra != null
+                    change: latest.massaMagra != null &&
+                            prev?.massaMagra != null
                         ? '${leanDiff > 0 ? "+" : ""}${leanDiff.toStringAsFixed(1)} kg'
                         : '',
                     isPositiveChange: leanDiff >= 0,
@@ -357,9 +333,8 @@ class _BodyMeasurementsTabState extends ConsumerState<BodyMeasurementsTab> {
             ...measurements.asMap().entries.map((entry) {
               final idx = entry.key;
               final item = entry.value;
-              final itemPrev = idx + 1 < measurements.length
-                  ? measurements[idx + 1]
-                  : null;
+              final itemPrev =
+                  idx + 1 < measurements.length ? measurements[idx + 1] : null;
               return MeasurementCard(
                 measurement: item,
                 previous: itemPrev,

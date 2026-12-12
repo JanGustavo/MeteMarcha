@@ -9,14 +9,23 @@ class WeightChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final spots = weights
+    // Um ponto por semana (ultimo registro): evita rotulo duplicado no eixo X.
+    final byWeek = <String, WeeklyWeight>{};
+    for (final w in weights) {
+      byWeek[w.semana] = w;
+    }
+    final weekly = byWeek.entries.toList()
+      ..sort((a, b) => a.key.compareTo(b.key));
+    final spots = weekly
         .asMap()
         .entries
-        .map((e) => FlSpot(e.key.toDouble(), e.value.peso))
+        .map((e) => FlSpot(e.key.toDouble(), e.value.value.peso))
         .toList();
 
-    final minY = weights.map((w) => w.peso).reduce((a, b) => a < b ? a : b) - 2;
-    final maxY = weights.map((w) => w.peso).reduce((a, b) => a > b ? a : b) + 2;
+    final minY =
+        weekly.map((e) => e.value.peso).reduce((a, b) => a < b ? a : b) - 2;
+    final maxY =
+        weekly.map((e) => e.value.peso).reduce((a, b) => a > b ? a : b) + 2;
 
     return SizedBox(
       height: 180,
@@ -43,7 +52,8 @@ class WeightChart extends StatelessWidget {
                 reservedSize: 40,
                 getTitlesWidget: (v, _) => Text(
                   v.toStringAsFixed(1),
-                  style: AppTextStyles.mono(fontSize: 10, color: context.onSurface),
+                  style: AppTextStyles.mono(
+                      fontSize: 10, color: context.onSurface),
                 ),
               ),
             ),
@@ -55,13 +65,14 @@ class WeightChart extends StatelessWidget {
                 getTitlesWidget: (v, _) {
                   if (v != v.toInt().toDouble()) return const SizedBox();
                   final idx = v.toInt();
-                  if (idx < 0 || idx >= weights.length) return const SizedBox();
-                  final parts = weights[idx].semana.split('-W');
+                  if (idx < 0 || idx >= weekly.length) return const SizedBox();
+                  final parts = weekly[idx].value.semana.split('-W');
                   return Padding(
                     padding: const EdgeInsets.only(top: 4),
                     child: Text(
                       'W${parts.length > 1 ? parts[1] : '?'}',
-                      style: AppTextStyles.mono(fontSize: 10, color: context.onSurface),
+                      style: AppTextStyles.mono(
+                          fontSize: 10, color: context.onSurface),
                     ),
                   );
                 },

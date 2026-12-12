@@ -6,10 +6,14 @@ import 'package:gym_tracker/core/utils/week_utils.dart';
 class ProfileWeightRow extends StatelessWidget {
   final WeeklyWeight weight;
   final bool isCurrentWeek;
+
+  /// Peso da semana anterior (para o delta); nulo na primeira semana.
+  final WeeklyWeight? previousWeight;
   const ProfileWeightRow({
     super.key,
     required this.weight,
     required this.isCurrentWeek,
+    this.previousWeight,
   });
 
   @override
@@ -20,26 +24,41 @@ class ProfileWeightRow extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadii.md),
         side: BorderSide(
           color: isCurrentWeek
-              ? AppColors.primary.withValues(alpha: 0.4)
+              ? context.accent.withValues(alpha: 0.4)
               : context.divider,
         ),
       ),
       child: ListTile(
         leading: Icon(
           Icons.monitor_weight_rounded,
-          color: isCurrentWeek ? AppColors.primary : context.onSurface,
+          color: isCurrentWeek ? context.accent : context.onSurface,
           size: 22,
         ),
         title: Text(
           '${weight.peso.toStringAsFixed(1)} kg',
-          style: TextStyle(
+          style: AppTextStyles.mono(
+            fontSize: 15,
             fontWeight: isCurrentWeek ? FontWeight.w700 : FontWeight.w400,
+            color: context.onBackground,
           ),
         ),
         subtitle: Text(WeekUtils.formatDateWithWeekday(weight.data)),
-        trailing: Text(
-          WeekUtils.formatWeekKey(weight.semana),
-          style: TextStyle(color: context.onSurface, fontSize: 12),
+        trailing: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              WeekUtils.formatWeekKey(weight.semana),
+              style: AppTextStyles.mono(fontSize: 11, color: context.onSurface),
+            ),
+            if (previousWeight != null)
+              Text(
+                '${(weight.peso - previousWeight!.peso) >= 0 ? '+' : ''}${(weight.peso - previousWeight!.peso).toStringAsFixed(1)} kg',
+                style:
+                    AppTextStyles.mono(fontSize: 11, color: context.onSurface),
+              ),
+          ],
         ),
       ),
     );

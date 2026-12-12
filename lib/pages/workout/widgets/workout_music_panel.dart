@@ -50,7 +50,8 @@ class _WorkoutMusicPanelState extends ConsumerState<WorkoutMusicPanel> {
       padding: const EdgeInsets.only(top: 8, left: 16, right: 16, bottom: 24),
       decoration: BoxDecoration(
         color: context.cardColor,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
+        borderRadius:
+            const BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
       ),
       child: SafeArea(
         child: Column(
@@ -137,8 +138,6 @@ class _WorkoutMusicPanelState extends ConsumerState<WorkoutMusicPanel> {
                             fontWeight: FontWeight.w600,
                             color: context.onBackground,
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
                         ),
                         const SizedBox(height: 2),
                         Text(
@@ -147,8 +146,6 @@ class _WorkoutMusicPanelState extends ConsumerState<WorkoutMusicPanel> {
                             fontSize: 12,
                             color: context.onSurface,
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
                         ),
                       ],
                     ),

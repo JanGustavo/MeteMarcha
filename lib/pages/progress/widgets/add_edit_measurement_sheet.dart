@@ -264,34 +264,35 @@ class _AddEditMeasurementSheetState extends State<AddEditMeasurementSheet> {
             const SizedBox(height: 16),
             const ProgressSectionLabel('COMPOSIÇÃO CORPORAL'),
             const SizedBox(height: 12),
+            TextFormField(
+              controller: _pesoCtrl,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              inputFormatters: [DecimalInputFormatter()],
+              decoration: InputDecoration(
+                labelText: 'Peso corporal',
+                suffixText: 'kg',
+                suffixStyle:
+                    AppTextStyles.mono(fontSize: 12, color: context.onSurface),
+                border: OutlineInputBorder(),
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+              ),
+              validator: (val) {
+                if (val != null &&
+                    val.isNotEmpty &&
+                    double.tryParse(val) == null) {
+                  return 'Inválido';
+                }
+                return null;
+              },
+            ),
+            const SizedBox(height: 12),
             Row(
               children: [
-                Expanded(
-                  child: TextFormField(
-                    controller: _pesoCtrl,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    inputFormatters: [DecimalInputFormatter()],
-                    decoration: const InputDecoration(
-                      labelText: 'Peso (kg)',
-                      border: OutlineInputBorder(),
-                      contentPadding: EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 10,
-                      ),
-                    ),
-                    validator: (val) {
-                      if (val != null &&
-                          val.isNotEmpty &&
-                          double.tryParse(val) == null) {
-                        return 'Inválido';
-                      }
-                      return null;
-                    },
-                  ),
-                ),
-                const SizedBox(width: 8),
                 Expanded(
                   child: TextFormField(
                     controller: _gorduraCtrl,
@@ -299,8 +300,11 @@ class _AddEditMeasurementSheetState extends State<AddEditMeasurementSheet> {
                       decimal: true,
                     ),
                     inputFormatters: [DecimalInputFormatter()],
-                    decoration: const InputDecoration(
-                      labelText: 'Gordura (%)',
+                    decoration: InputDecoration(
+                      labelText: 'Gordura corporal',
+                      suffixText: '%',
+                      suffixStyle: AppTextStyles.mono(
+                          fontSize: 12, color: context.onSurface),
                       border: OutlineInputBorder(),
                       contentPadding: EdgeInsets.symmetric(
                         horizontal: 12,
@@ -325,8 +329,11 @@ class _AddEditMeasurementSheetState extends State<AddEditMeasurementSheet> {
                       decimal: true,
                     ),
                     inputFormatters: [DecimalInputFormatter()],
-                    decoration: const InputDecoration(
-                      labelText: 'Massa M. (kg)',
+                    decoration: InputDecoration(
+                      labelText: 'Massa magra',
+                      suffixText: 'kg',
+                      suffixStyle: AppTextStyles.mono(
+                          fontSize: 12, color: context.onSurface),
                       border: OutlineInputBorder(),
                       contentPadding: EdgeInsets.symmetric(
                         horizontal: 12,
@@ -438,6 +445,8 @@ class _AddEditMeasurementSheetState extends State<AddEditMeasurementSheet> {
       inputFormatters: [DecimalInputFormatter()],
       decoration: InputDecoration(
         labelText: label,
+        suffixText: 'cm',
+        suffixStyle: AppTextStyles.mono(fontSize: 12, color: context.onSurface),
         border: const OutlineInputBorder(),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 12,
@@ -494,7 +503,8 @@ class _AddEditMeasurementSheetState extends State<AddEditMeasurementSheet> {
                   color: AppColors.onPrimary,
                 ),
                 onPressed: _removePhoto,
-                style: IconButton.styleFrom(backgroundColor: AppColors.scrim.withValues(alpha: 0.54)),
+                style: IconButton.styleFrom(
+                    backgroundColor: AppColors.scrim.withValues(alpha: 0.54)),
               ),
             ),
           ],
@@ -546,14 +556,18 @@ class _AddEditMeasurementSheetState extends State<AddEditMeasurementSheet> {
             Icon(
               Icons.add_a_photo_outlined,
               size: 32,
-              color: isDark ? AppColors.onPrimary.withValues(alpha: 0.6) : AppColors.scrim.withValues(alpha: 0.45),
+              color: isDark
+                  ? AppColors.onPrimary.withValues(alpha: 0.6)
+                  : AppColors.scrim.withValues(alpha: 0.45),
             ),
             const SizedBox(height: 8),
             Text(
               'Tirar ou escolher foto de progresso',
               style: TextStyle(
                 fontSize: 12,
-                color: isDark ? AppColors.onPrimary.withValues(alpha: 0.6) : AppColors.scrim.withValues(alpha: 0.54),
+                color: isDark
+                    ? AppColors.onPrimary.withValues(alpha: 0.6)
+                    : AppColors.scrim.withValues(alpha: 0.54),
               ),
             ),
           ],

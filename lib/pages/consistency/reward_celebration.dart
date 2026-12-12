@@ -55,24 +55,7 @@ class _MedalPainter extends CustomPainter {
           ..color = color
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2);
-    for (var side in [-1, 1]) {
-      for (var i = 0; i < 6; i++) {
-        final angle = (25 + i * 26) * math.pi / 180;
-        final pos = c +
-            Offset(
-                side * math.sin(angle) * r * 1.23, math.cos(angle) * r * 1.23);
-        canvas.save();
-        canvas.translate(pos.dx, pos.dy);
-        canvas.rotate(side * angle);
-        canvas.drawOval(
-            Rect.fromCenter(
-                center: Offset.zero,
-                width: size.width * .055,
-                height: size.width * .13),
-            Paint()..color = color.withValues(alpha: .8));
-        canvas.restore();
-      }
-    }
+    // Anel duplo contido (sem raios de sol).
   }
 
   @override

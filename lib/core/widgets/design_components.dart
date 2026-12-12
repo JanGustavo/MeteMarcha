@@ -175,6 +175,102 @@ class CartadaTag extends StatelessWidget {
   }
 }
 
+/// Segmented control único do app (tema, altura mínima de 48dp, rótulos
+/// curtos sem ícone para nunca truncar no meio da palavra).
+class CartadaSegmented<T> extends StatelessWidget {
+  const CartadaSegmented({
+    super.key,
+    required this.segments,
+    required this.selected,
+    required this.onChanged,
+  });
+
+  final List<(T, String)> segments;
+  final T selected;
+  final ValueChanged<T> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return SegmentedButton<T>(
+      segments: [
+        for (final (value, label) in segments)
+          ButtonSegment<T>(value: value, label: Text(label)),
+      ],
+      selected: {selected},
+      onSelectionChanged: (s) {
+        if (s.isNotEmpty) onChanged(s.first);
+      },
+      showSelectedIcon: false,
+      style: const ButtonStyle(
+        minimumSize: WidgetStatePropertyAll(Size(48, 48)),
+        textStyle: WidgetStatePropertyAll(
+            TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+      ),
+    );
+  }
+}
+
+/// Empty state único: ícone discreto, uma frase, uma ação.
+class CartadaEmptyState extends StatelessWidget {
+  const CartadaEmptyState({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.message,
+    this.actionLabel,
+    this.onAction,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? message;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, size: 36, color: context.onSurface),
+        const SizedBox(height: 12),
+        Text(title,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+        if (message != null) ...[
+          const SizedBox(height: 6),
+          Text(message!,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 13, color: context.onSurface)),
+        ],
+        if (actionLabel != null && onAction != null) ...[
+          const SizedBox(height: 16),
+          FilledButton(onPressed: onAction, child: Text(actionLabel!)),
+        ],
+      ]),
+    );
+  }
+}
+
+/// Título de seção no padrão descritor (IBM Plex Mono, caixa alta).
+class CartadaSectionHeader extends StatelessWidget {
+  const CartadaSectionHeader(this.text, {super.key, this.bottom = 8});
+  final String text;
+  final double bottom;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 24, 20, bottom),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Text(text.toUpperCase(),
+            style: AppTextStyles.descriptor(context.onSurface)),
+      ),
+    );
+  }
+}
+
 /// Campo de texto CARTADA: decoração inteiramente do tema
 /// (lib/core/theme/app_theme.dart → inputDecorationTheme).
 class CartadaTextField extends StatelessWidget {

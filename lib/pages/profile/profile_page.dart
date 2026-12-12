@@ -34,6 +34,7 @@ import 'package:gym_tracker/pages/profile/widgets/profile_achievement_card.dart'
 import 'package:gym_tracker/pages/profile/widgets/profile_audio_settings_card.dart';
 import 'package:gym_tracker/pages/profile/widgets/profile_data_backup_card.dart';
 import 'package:gym_tracker/pages/profile/widgets/profile_account_card.dart';
+import 'package:gym_tracker/core/widgets/design_components.dart';
 
 class ProfilePage extends ConsumerStatefulWidget {
   const ProfilePage({super.key});
@@ -922,6 +923,11 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
             ),
           ),
 
+          const SliverToBoxAdapter(
+            child: CartadaSectionHeader('Conta'),
+          ),
+          const SliverToBoxAdapter(child: ProfileAccountCard()),
+
           if (!kIsWeb && Platform.isAndroid)
             SliverToBoxAdapter(
               child: Card(
@@ -1009,6 +1015,9 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
               ),
             ),
 
+          const SliverToBoxAdapter(
+            child: CartadaSectionHeader('Aparência'),
+          ),
           SliverToBoxAdapter(
             child: Card(
               margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
@@ -1064,30 +1073,16 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                     const SizedBox(height: 16),
                     SizedBox(
                       width: double.infinity,
-                      child: SegmentedButton<ThemeMode>(
+                      child: CartadaSegmented<ThemeMode>(
                         segments: const [
-                          ButtonSegment<ThemeMode>(
-                            value: ThemeMode.light,
-                            label: Text('Claro'),
-                            icon: Icon(Icons.light_mode_rounded),
-                          ),
-                          ButtonSegment<ThemeMode>(
-                            value: ThemeMode.dark,
-                            label: Text('Escuro'),
-                            icon: Icon(Icons.dark_mode_rounded),
-                          ),
-                          ButtonSegment<ThemeMode>(
-                            value: ThemeMode.system,
-                            label: Text('Sistema'),
-                            icon: Icon(Icons.settings_suggest_rounded),
-                          ),
+                          (ThemeMode.light, 'Claro'),
+                          (ThemeMode.dark, 'Escuro'),
+                          (ThemeMode.system, 'Sistema'),
                         ],
-                        selected: {ref.watch(themeModeProvider)},
-                        onSelectionChanged: (newSelection) {
-                          ref
-                              .read(themeModeProvider.notifier)
-                              .setThemeMode(newSelection.first);
-                        },
+                        selected: ref.watch(themeModeProvider),
+                        onChanged: (mode) => ref
+                            .read(themeModeProvider.notifier)
+                            .setThemeMode(mode),
                       ),
                     ),
                   ],
@@ -1096,6 +1091,9 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
             ),
           ),
 
+          const SliverToBoxAdapter(
+            child: CartadaSectionHeader('Treino'),
+          ),
           SliverToBoxAdapter(
             child: Card(
               margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
@@ -1156,15 +1154,18 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
             ),
           ),
 
-          if (!kIsWeb)
+          if (!kIsWeb) ...[
+            const SliverToBoxAdapter(
+              child: CartadaSectionHeader('Integrações'),
+            ),
             SliverToBoxAdapter(
               child: ProfileOverlayPermissionCard(
                 permissionGranted: _overlayPermissionGranted,
                 onChanged: _changeOverlayPermission,
               ),
             ),
+          ],
 
-          const SliverToBoxAdapter(child: ProfileAccountCard()),
           SliverToBoxAdapter(
               child: ListTile(
                   leading: const Icon(Icons.tune),
@@ -1181,7 +1182,10 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                               const TrainingFocusPage(editing: true))))),
 
           // ── Alerta de Mensalidade ───────────────────────────────────────────
-          const SliverToBoxAdapter(child: ProfileMembershipCard()),
+          const SliverToBoxAdapter(
+            child: CartadaSectionHeader('Mensalidade'),
+          ),
+          SliverToBoxAdapter(child: ProfileMembershipCard()),
 
           // ── Lembrete de Treino ──────────────────────────────────────────────
           const SliverToBoxAdapter(child: ProfileWorkoutReminderCard()),
@@ -1316,6 +1320,9 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
           // ── Configurações de Áudio / Sons do App ────────────────────────────
           const SliverToBoxAdapter(child: ProfileAudioSettingsCard()),
 
+          const SliverToBoxAdapter(
+            child: CartadaSectionHeader('Dados e Backup'),
+          ),
           SliverToBoxAdapter(
             child: ProfileDataBackupCard(
               lastAutoBackupDate: _lastAutoBackupDate,
@@ -1530,6 +1537,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                 delegate: SliverChildBuilderDelegate(
                   (_, i) => ProfileWeightRow(
                     weight: sorted[i],
+                    previousWeight:
+                        i + 1 < sorted.length ? sorted[i + 1] : null,
                     isCurrentWeek: WeekUtils.isCurrentWeek(sorted[i].semana),
                   ),
                   childCount: sorted.length,

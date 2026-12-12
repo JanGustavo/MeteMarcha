@@ -763,7 +763,7 @@ class _TreinoTab extends ConsumerWidget {
                     Row(
                       children: [
                         Expanded(
-                          child: OutlinedButton.icon(
+                          child: CartadaSecondaryButton(
                             onPressed: () {
                               AudioService().playClick();
                               Navigator.of(context).push(
@@ -773,19 +773,13 @@ class _TreinoTab extends ConsumerWidget {
                                 ),
                               );
                             },
-                            icon: const Icon(Icons.menu_book_rounded, size: 18),
-                            label: const Text('GUIA DE CÁRDIO'),
-                            style: OutlinedButton.styleFrom(
-                              shape: RoundedRectangleBorder(
-                                  borderRadius:
-                                      BorderRadius.circular(AppRadii.md)),
-                              padding: const EdgeInsets.symmetric(vertical: 12),
-                            ),
+                            icon: Icons.menu_book_rounded,
+                            child: const Text('GUIA DE CÁRDIO'),
                           ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: FilledButton.icon(
+                          child: CartadaPrimaryButton(
                             onPressed: () {
                               AudioService().playClick();
                               Navigator.of(context).push(
@@ -795,14 +789,8 @@ class _TreinoTab extends ConsumerWidget {
                                 ),
                               );
                             },
-                            icon: const Icon(Icons.timer_outlined, size: 18),
-                            label: const Text('INICIAR'),
-                            style: FilledButton.styleFrom(
-                              shape: RoundedRectangleBorder(
-                                  borderRadius:
-                                      BorderRadius.circular(AppRadii.md)),
-                              padding: const EdgeInsets.symmetric(vertical: 12),
-                            ),
+                            icon: Icons.timer_outlined,
+                            child: const Text('INICIAR'),
                           ),
                         ),
                       ],
@@ -861,14 +849,9 @@ class _TreinoTab extends ConsumerWidget {
                                 onOptions: () =>
                                     _showSplitOptions(context, ref, split));
                           }),
-                          ActionChip(
-                            avatar: const Icon(Icons.add_rounded,
-                                size: 16, color: AppColors.primaryLight),
-                            label: const Text(
-                              'ADICIONAR',
-                              style: TextStyle(
-                                  fontSize: 11, fontWeight: FontWeight.bold),
-                            ),
+                          SplitActionChip(
+                            icon: Icons.add_rounded,
+                            label: 'ADICIONAR',
                             onPressed: () {
                               AudioService().playClick();
                               Navigator.of(context).push(
@@ -880,14 +863,9 @@ class _TreinoTab extends ConsumerWidget {
                               );
                             },
                           ),
-                          ActionChip(
-                            avatar: const Icon(Icons.download_rounded,
-                                size: 16, color: AppColors.primaryLight),
-                            label: const Text(
-                              'IMPORTAR',
-                              style: TextStyle(
-                                  fontSize: 11, fontWeight: FontWeight.bold),
-                            ),
+                          SplitActionChip(
+                            icon: Icons.download_rounded,
+                            label: 'IMPORTAR',
                             onPressed: () => _importSplit(context, ref),
                           ),
                         ],
@@ -1126,70 +1104,79 @@ class _DayListTile extends ConsumerWidget {
             : exercises.map((e) => e.nome).join(', ');
 
         return Card(
-          child: ListTile(
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            leading: day.coverImage == null
-                ? CircleAvatar(
-                    backgroundColor: AppColors.getWorkoutColor(day.letra),
-                    foregroundColor: AppColors.onPrimary,
-                    child: Text(day.letra))
-                : SizedBox(
-                    width: 64,
-                    child:
-                        ReferenceImage(encoded: day.coverImage!, height: 64)),
-            title: Text(
-              'Dia ${day.letra} - ${day.nome}',
-              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
-            ),
-            subtitle: Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(preview,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style:
-                            TextStyle(fontSize: 12, color: context.onSurface)),
-                    if (exercises.any((e) => e.link?.isNotEmpty == true))
-                      Padding(
-                          padding: const EdgeInsets.only(top: 6),
-                          child: Row(children: [
-                            const Icon(Icons.play_circle_outline, size: 16),
-                            const SizedBox(width: 4),
-                            Text(
-                                '${exercises.where((e) => e.link?.isNotEmpty == true).length} vídeos de execução',
-                                style: const TextStyle(fontSize: 12)),
-                          ])),
-                  ]),
-            ),
-            trailing: PopupMenuButton<String>(
-                tooltip: 'Imagem do dia ${day.letra}',
-                onSelected: (action) async {
-                  try {
-                    final image =
-                        action == 'remove' ? null : await pickReferenceImage();
-                    if (action != 'remove' && image == null) return;
-                    final db = ref.read(databaseProvider);
-                    await (db.update(db.workoutDays)
-                          ..where((d) => d.id.equals(day.id)))
-                        .write(WorkoutDaysCompanion(coverImage: Value(image)));
-                  } catch (e) {
-                    if (context.mounted)
-                      ScaffoldMessenger.of(context)
-                          .showSnackBar(SnackBar(content: Text(e.toString())));
-                  }
-                },
-                itemBuilder: (_) => [
-                      const PopupMenuItem(
-                          value: 'image',
-                          child: Text('Escolher imagem para este dia')),
-                      if (day.coverImage != null)
-                        const PopupMenuItem(
-                            value: 'remove', child: Text('Remover imagem'))
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 100),
+            child: ListTile(
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              leading: day.coverImage == null
+                  ? CircleAvatar(
+                      backgroundColor: AppColors.getWorkoutColor(day.letra),
+                      foregroundColor: AppColors.onPrimary,
+                      child: Text(day.letra))
+                  : SizedBox(
+                      width: 64,
+                      child:
+                          ReferenceImage(encoded: day.coverImage!, height: 64)),
+              title: Text(
+                'Dia ${day.letra} - ${day.nome}',
+                // Nome completo aparece no AppBar da tela do treino.
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style:
+                    const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+              ),
+              subtitle: Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(preview,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontSize: 12, color: context.onSurface)),
+                      if (exercises.any((e) => e.link?.isNotEmpty == true))
+                        Padding(
+                            padding: const EdgeInsets.only(top: 6),
+                            child: Row(children: [
+                              const Icon(Icons.play_circle_outline, size: 16),
+                              const SizedBox(width: 4),
+                              Text(
+                                  '${exercises.where((e) => e.link?.isNotEmpty == true).length} vídeos de execução',
+                                  style: const TextStyle(fontSize: 12)),
+                            ])),
                     ]),
-            onTap: () => _showDayExercises(context, ref, exercises),
+              ),
+              trailing: PopupMenuButton<String>(
+                  tooltip: 'Imagem do dia ${day.letra}',
+                  onSelected: (action) async {
+                    try {
+                      final image = action == 'remove'
+                          ? null
+                          : await pickReferenceImage();
+                      if (action != 'remove' && image == null) return;
+                      final db = ref.read(databaseProvider);
+                      await (db.update(db.workoutDays)
+                            ..where((d) => d.id.equals(day.id)))
+                          .write(
+                              WorkoutDaysCompanion(coverImage: Value(image)));
+                    } catch (e) {
+                      if (context.mounted)
+                        ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(e.toString())));
+                    }
+                  },
+                  itemBuilder: (_) => [
+                        const PopupMenuItem(
+                            value: 'image',
+                            child: Text('Escolher imagem para este dia')),
+                        if (day.coverImage != null)
+                          const PopupMenuItem(
+                              value: 'remove', child: Text('Remover imagem'))
+                      ]),
+              onTap: () => _showDayExercises(context, ref, exercises),
+            ),
           ),
         );
       },

@@ -45,9 +45,9 @@ class ProfileMembershipCard extends StatelessWidget {
               ),
               Text(
                 value,
-                style: TextStyle(
+                style: AppTextStyles.mono(
                   fontSize: 12,
-                  fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
+                  fontWeight: isBold ? FontWeight.w700 : FontWeight.w400,
                   color: valueColor ?? context.onBackground,
                 ),
               ),
@@ -109,7 +109,6 @@ class ProfileMembershipCard extends StatelessWidget {
                       onChanged: (val) {
                         notifier.updateSettings(enabled: val);
                       },
-                      activeThumbColor: AppColors.primaryLight,
                     ),
                   ],
                 ),
@@ -354,7 +353,6 @@ class ProfileMembershipCard extends StatelessWidget {
                         notifier.updateSettings(alertOnDay: val);
                       }
                     },
-                    activeColor: AppColors.primaryLight,
                     contentPadding: EdgeInsets.zero,
                     controlAffinity: ListTileControlAffinity.leading,
                     dense: true,
@@ -370,7 +368,6 @@ class ProfileMembershipCard extends StatelessWidget {
                         notifier.updateSettings(alert3Days: val);
                       }
                     },
-                    activeColor: AppColors.primaryLight,
                     contentPadding: EdgeInsets.zero,
                     controlAffinity: ListTileControlAffinity.leading,
                     dense: true,
@@ -386,7 +383,6 @@ class ProfileMembershipCard extends StatelessWidget {
                         notifier.updateSettings(alert1Week: val);
                       }
                     },
-                    activeColor: AppColors.primaryLight,
                     contentPadding: EdgeInsets.zero,
                     controlAffinity: ListTileControlAffinity.leading,
                     dense: true,
@@ -475,7 +471,6 @@ class ProfileMembershipCard extends StatelessWidget {
                             context,
                             'Custo Médio por Ida (Geral)',
                             'R\$ ${metrics.costPerVisit.toStringAsFixed(2)}',
-                            valueColor: AppColors.primaryLight,
                             isBold: true,
                           ),
                           const Divider(height: 16),
@@ -483,7 +478,6 @@ class ProfileMembershipCard extends StatelessWidget {
                             context,
                             'Custo por Hora (Total)',
                             'R\$ ${metrics.costPerHour.toStringAsFixed(2)}',
-                            valueColor: AppColors.primaryLight,
                             isBold: true,
                           ),
                         ],
@@ -509,16 +503,6 @@ class ProfileMembershipCard extends StatelessWidget {
                       },
                       icon: const Icon(Icons.check_circle_rounded),
                       label: const Text('Marcar como Pago'),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.success,
-                        foregroundColor: AppColors.onPrimary,
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 14,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(AppRadii.md),
-                        ),
-                      ),
                     ),
                   ),
                 ],

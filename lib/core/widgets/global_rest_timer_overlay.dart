@@ -26,28 +26,22 @@ class GlobalRestTimerOverlay extends ConsumerWidget {
         ? timerState.remainingSeconds / timerState.totalSeconds
         : 0.0;
 
+    // Ancorado embaixo (acima da bottom bar): nunca cobre AppBar/titulos
+    // ao rolar outras telas. Toque abre o treino; X cancela o descanso.
     return SafeArea(
       child: Align(
-        alignment: Alignment.topCenter,
+        alignment: Alignment.bottomCenter,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 84),
           child: Material(
             color: Colors.transparent,
             child: GestureDetector(
               onTap: () => NotificationService.openActiveWorkout(),
               child: Container(
                 decoration: BoxDecoration(
-                  color: AppColors.graphite.withValues(
-                      alpha: 0.92), // Vermelho escuro semi-transparente
+                  color: AppColors.graphite.withValues(alpha: 0.92),
                   borderRadius: BorderRadius.circular(AppRadii.md),
-                  border: Border.all(color: AppColors.primary, width: 1.5),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.primary.withValues(alpha: 0.3),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
+                  border: Border.all(color: AppColors.primaryLight, width: 1.5),
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(AppRadii.md),

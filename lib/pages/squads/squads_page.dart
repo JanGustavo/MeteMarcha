@@ -168,9 +168,8 @@ class _SquadsPageState extends State<SquadsPage> {
                                     ? Text(_initial(g['name']),
                                         style: TextStyle(
                                             fontWeight: FontWeight.w800,
-                                            color: _onGroupColor(
-                                                _groupColor(Map<String,
-                                                    dynamic>.from(g)))))
+                                            color: _onGroupColor(_groupColor(
+                                                Map<String, dynamic>.from(g)))))
                                     : null),
                             title: Text(g['name']),
                             trailing: g['id'] == group?['id']
@@ -596,6 +595,34 @@ class _SquadsPageState extends State<SquadsPage> {
                   onPressed: busy ? null : compose,
                   icon: const Icon(Icons.add_a_photo_outlined, size: 20),
                   label: const Text('Compartilhar treino')),
+              if (members.isNotEmpty) ...[
+                const SizedBox(height: 20),
+                const Divider(),
+                const SizedBox(height: 12),
+                Text('QUEM TREINA JUNTO',
+                    style: AppTextStyles.descriptor(context.onSurface)),
+                const SizedBox(height: 8),
+                for (final m in members.take(6))
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    leading: CircleAvatar(
+                        backgroundColor: context.surfaceColor,
+                        child: Text(_initial(m['display_name']),
+                            style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                color: context.onBackground))),
+                    title: Text(m['display_name'],
+                        maxLines: 1, overflow: TextOverflow.ellipsis),
+                    subtitle:
+                        Text(m['role'] == 'owner' ? 'Administrador' : 'Membro'),
+                  ),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                    onPressed: busy ? null : invite,
+                    icon: const Icon(Icons.person_add_outlined, size: 20),
+                    label: const Text('Convidar pessoas')),
+              ],
             ]),
           ),
         ),
@@ -1387,15 +1414,24 @@ class StoryComposerState extends State<StoryComposer> {
                   onPressed: catalog,
                   child: Text('$catalogError Tentar novamente')),
             const SizedBox(height: 24),
-            FilledButton(
-                onPressed: busy ||
-                        (photo == null &&
-                            video.text.trim().isEmpty &&
-                            widget.report == null)
-                    ? null
-                    : publish,
-                child: Text(busy ? 'Publicando…' : 'Publicar no squad')),
-          ])));
+          ]),
+          // Botao principal fixo no rodape: nunca cortado nem empurrado
+          // pelo estado de carregamento das musicas.
+          bottomNavigationBar: SafeArea(
+              child: Container(
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+                  decoration: BoxDecoration(
+                      color: context.surfaceColor,
+                      border: Border(top: BorderSide(color: context.divider))),
+                  child: FilledButton(
+                      onPressed: busy ||
+                              (photo == null &&
+                                  video.text.trim().isEmpty &&
+                                  widget.report == null)
+                          ? null
+                          : publish,
+                      child:
+                          Text(busy ? 'Publicando…' : 'Publicar no squad'))))));
 }
 
 class _MusicPicker extends StatefulWidget {

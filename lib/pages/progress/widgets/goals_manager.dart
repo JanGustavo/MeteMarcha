@@ -223,15 +223,49 @@ class GoalsManager extends ConsumerWidget {
                               ],
                             ),
                           ),
-                          IconButton(
-                            icon: const Icon(
-                              Icons.delete_outline_rounded,
-                              color: AppColors.primaryLight,
-                              size: 20,
-                            ),
-                            onPressed: () => ref
-                                .read(goalsProvider.notifier)
-                                .deleteGoal(goal.id),
+                          PopupMenuButton<String>(
+                            tooltip: 'Opções da meta',
+                            icon: const Icon(Icons.more_vert, size: 20),
+                            onSelected: (value) async {
+                              if (value != 'delete') return;
+                              final confirmed = await showDialog<bool>(
+                                context: context,
+                                builder: (ctx) => AlertDialog(
+                                  title: const Text('Excluir meta?'),
+                                  content: Text('Esta meta será removida.'),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () =>
+                                          Navigator.pop(ctx, false),
+                                      child: const Text('Cancelar'),
+                                    ),
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(ctx, true),
+                                      child: Text('Excluir',
+                                          style:
+                                              TextStyle(color: context.error)),
+                                    ),
+                                  ],
+                                ),
+                              );
+                              if (confirmed == true) {
+                                ref
+                                    .read(goalsProvider.notifier)
+                                    .deleteGoal(goal.id);
+                              }
+                            },
+                            itemBuilder: (_) => [
+                              PopupMenuItem(
+                                value: 'delete',
+                                child: ListTile(
+                                  contentPadding: EdgeInsets.zero,
+                                  leading: Icon(Icons.delete_outline_rounded,
+                                      color: context.error),
+                                  title: Text('Excluir meta',
+                                      style: TextStyle(color: context.error)),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),

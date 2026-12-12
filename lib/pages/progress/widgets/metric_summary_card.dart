@@ -51,8 +51,6 @@ class MetricSummaryCard extends StatelessWidget {
                     color:
                         isDark ? context.onSurface : AppColors.lightOnSurface,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],
