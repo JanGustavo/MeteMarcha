@@ -14,33 +14,26 @@ class MuscleFocusChart extends StatelessWidget {
     required this.exercises,
   });
 
+  // Paleta limitada e terrosa (AppColors.musclePalette): cada grupo muscular
+  // recebe uma fatia distinguível; a legenda nomeada ao lado carrega a leitura.
+  static const _muscleOrder = [
+    'peito',
+    'costas',
+    'ombro',
+    'bíceps',
+    'tríceps',
+    'quadríceps',
+    'posterior',
+    'glúteo',
+    'panturrilha',
+    'perna',
+    'core',
+  ];
+
   Color _getMuscleColor(String muscle) {
-    switch (muscle.toLowerCase()) {
-      case 'peito':
-        return Colors.blueAccent;
-      case 'costas':
-        return Colors.orangeAccent;
-      case 'ombro':
-        return Colors.purpleAccent;
-      case 'bíceps':
-        return Colors.redAccent;
-      case 'tríceps':
-        return Colors.pinkAccent;
-      case 'perna':
-        return Colors.greenAccent;
-      case 'quadríceps':
-        return Colors.greenAccent;
-      case 'posterior':
-        return Colors.lightGreenAccent;
-      case 'panturrilha':
-        return Colors.limeAccent;
-      case 'glúteo':
-        return Colors.amberAccent;
-      case 'core':
-        return Colors.tealAccent;
-      default:
-        return Colors.grey;
-    }
+    final i = _muscleOrder.indexOf(muscle.toLowerCase());
+    if (i < 0) return AppColors.warmGray;
+    return AppColors.musclePalette[i % AppColors.musclePalette.length];
   }
 
   @override
@@ -106,10 +99,10 @@ class MuscleFocusChart extends StatelessWidget {
         value: entry.value,
         title: percentage >= 5 ? '${percentage.toStringAsFixed(0)}%' : '',
         radius: 35,
-        titleStyle: const TextStyle(
+        titleStyle: AppTextStyles.mono(
           fontSize: 10,
-          fontWeight: FontWeight.bold,
-          color: Colors.white,
+          fontWeight: FontWeight.w600,
+          color: AppColors.onPrimary,
         ),
       );
     }).toList();
@@ -144,9 +137,8 @@ class MuscleFocusChart extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: sortedEntries.map((entry) {
-                      final percentage = totalVol > 0
-                          ? (entry.value / totalVol) * 100
-                          : 0.0;
+                      final percentage =
+                          totalVol > 0 ? (entry.value / totalVol) * 100 : 0.0;
                       final color = _getMuscleColor(entry.key);
                       return Padding(
                         padding: const EdgeInsets.symmetric(vertical: 2.0),
@@ -172,7 +164,7 @@ class MuscleFocusChart extends StatelessWidget {
                             ),
                             Text(
                               '${percentage.toStringAsFixed(1)}%',
-                              style: TextStyle(
+                              style: AppTextStyles.mono(
                                 fontSize: 11,
                                 color: context.onSurface,
                               ),

@@ -100,7 +100,7 @@ class MeasurementsChart extends StatelessWidget {
                         color: Theme.of(context).brightness == Brightness.dark
                             ? context.onSurface
                             : AppColors.lightOnSurface,
-                        fontSize: 9,
+                        fontSize: 10,
                       ),
                     ),
                   );

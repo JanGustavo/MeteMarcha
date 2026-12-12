@@ -34,7 +34,8 @@ class WeeklyVolumeChart extends StatelessWidget {
 
     int weeksToGoBack = now.difference(oldestWeekStart).inDays ~/ 7;
     if (weeksToGoBack < 1) {
-      weeksToGoBack = 1; // Exibe pelo menos 2 semanas (atual e anterior) para desenhar a linha
+      weeksToGoBack =
+          1; // Exibe pelo menos 2 semanas (atual e anterior) para desenhar a linha
     }
     if (weeksToGoBack > 5) {
       weeksToGoBack = 5; // Limita a no máximo 6 semanas de histórico no gráfico
@@ -102,6 +103,7 @@ class WeeklyVolumeChart extends StatelessWidget {
                   return LineTooltipItem(
                     text,
                     TextStyle(
+                      fontFamily: AppTextStyles.monoFamily,
                       color: context.onBackground,
                       fontWeight: FontWeight.bold,
                       fontSize: 10,
@@ -140,7 +142,7 @@ class WeeklyVolumeChart extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 4),
                     child: Text(
                       text,
-                      style: TextStyle(color: context.onSurface, fontSize: 8),
+                      style: TextStyle(color: context.onSurface, fontSize: 10),
                     ),
                   );
                 },
@@ -154,7 +156,7 @@ class WeeklyVolumeChart extends StatelessWidget {
                   v >= 1000
                       ? '${(v / 1000).toStringAsFixed(1)}k'
                       : v.toStringAsFixed(0),
-                  style: TextStyle(color: context.onSurface, fontSize: 9),
+                  style: TextStyle(color: context.onSurface, fontSize: 10),
                 ),
               ),
             ),

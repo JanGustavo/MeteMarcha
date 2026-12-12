@@ -285,11 +285,11 @@ class _WorkoutSessionDetailPageState
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: context.surfaceColor,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadii.lg),
               border: Border.all(color: context.divider),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.3),
+                  color: AppColors.scrim.withValues(alpha: 0.3),
                   blurRadius: 8,
                   offset: const Offset(0, 4),
                 )
@@ -309,6 +309,7 @@ class _WorkoutSessionDetailPageState
                         Text(
                           '$formattedDate às $formattedTime',
                           style: TextStyle(
+                            fontFamily: AppTextStyles.monoFamily,
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: context.onBackground,
@@ -321,7 +322,7 @@ class _WorkoutSessionDetailPageState
                           horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
                         color: AppColors.primary.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(AppRadii.lg),
                         border: Border.all(
                             color: AppColors.primary.withValues(alpha: 0.3)),
                       ),
@@ -334,6 +335,7 @@ class _WorkoutSessionDetailPageState
                           Text(
                             durationMin,
                             style: const TextStyle(
+                              fontFamily: AppTextStyles.monoFamily,
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
                               color: AppColors.primaryLight,
@@ -415,6 +417,7 @@ class _WorkoutSessionDetailPageState
                                   Text(
                                     exercise.nome,
                                     style: TextStyle(
+                                      fontFamily: AppTextStyles.monoFamily,
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
                                       color: context.onBackground,
@@ -474,6 +477,7 @@ class _WorkoutSessionDetailPageState
                           const Text(
                             'EVOLUÇÃO DE CARGA MÁXIMA',
                             style: TextStyle(
+                              fontFamily: AppTextStyles.monoFamily,
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
                               color: AppColors.success,
@@ -510,6 +514,7 @@ class _WorkoutSessionDetailPageState
                                   child: Text(
                                     'SÉRIE',
                                     style: TextStyle(
+                                      fontFamily: AppTextStyles.monoFamily,
                                       fontSize: 10,
                                       fontWeight: FontWeight.bold,
                                       color: context.onSurface,
@@ -522,6 +527,7 @@ class _WorkoutSessionDetailPageState
                                   child: Text(
                                     'CARGA & REPS',
                                     style: TextStyle(
+                                      fontFamily: AppTextStyles.monoFamily,
                                       fontSize: 10,
                                       fontWeight: FontWeight.bold,
                                       color: context.onSurface,
@@ -534,6 +540,7 @@ class _WorkoutSessionDetailPageState
                                   child: Text(
                                     'VS SEMANA PASSADA',
                                     style: TextStyle(
+                                      fontFamily: AppTextStyles.monoFamily,
                                       fontSize: 10,
                                       fontWeight: FontWeight.bold,
                                       color: context.onSurface,
@@ -552,6 +559,7 @@ class _WorkoutSessionDetailPageState
                                     child: Text(
                                       'S${log.serie}',
                                       style: TextStyle(
+                                        fontFamily: AppTextStyles.monoFamily,
                                         fontSize: 13,
                                         fontWeight: FontWeight.bold,
                                         color: context.onBackground,
@@ -581,6 +589,8 @@ class _WorkoutSessionDetailPageState
                                                         '—'
                                                     : '${log.peso.toStringAsFixed(1).replaceAll('.0', '')} kg'),
                                                 style: TextStyle(
+                                                  fontFamily:
+                                                      AppTextStyles.monoFamily,
                                                   fontSize: 13,
                                                   fontWeight: FontWeight.w600,
                                                   color: context.onBackground,
@@ -598,6 +608,8 @@ class _WorkoutSessionDetailPageState
                                                         '—'
                                                     : '${log.repeticoes}'),
                                                 style: const TextStyle(
+                                                  fontFamily:
+                                                      AppTextStyles.monoFamily,
                                                   fontSize: 13,
                                                   fontWeight: FontWeight.bold,
                                                   color: AppColors.primaryLight,
@@ -616,6 +628,8 @@ class _WorkoutSessionDetailPageState
                                                 'RIR ${log.rir}'
                                             ].join(' | '),
                                             style: TextStyle(
+                                              fontFamily:
+                                                  AppTextStyles.monoFamily,
                                               fontSize: 10,
                                               color: context.onSurface
                                                   .withValues(alpha: 0.7),
@@ -657,6 +671,7 @@ class _WorkoutSessionDetailPageState
         Text(
           value,
           style: TextStyle(
+            fontFamily: AppTextStyles.monoFamily,
             fontSize: 16,
             fontWeight: FontWeight.bold,
             color: context.onBackground,
@@ -666,6 +681,7 @@ class _WorkoutSessionDetailPageState
         Text(
           label,
           style: TextStyle(
+            fontFamily: AppTextStyles.monoFamily,
             fontSize: 11,
             color: context.onSurface,
           ),
@@ -691,12 +707,13 @@ class _WorkoutSessionDetailPageState
         backgroundColor: context.surfaceColor,
         selectedColor: AppColors.primary,
         labelStyle: TextStyle(
-          color: isSelected ? Colors.white : context.onSurface,
+          fontFamily: AppTextStyles.monoFamily,
+          color: isSelected ? AppColors.onPrimary : context.onSurface,
           fontSize: 12,
           fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(AppRadii.md),
           side: BorderSide(
             color: isSelected ? Colors.transparent : context.divider,
           ),
@@ -710,12 +727,13 @@ class _WorkoutSessionDetailPageState
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(AppRadii.sm),
         border: Border.all(color: color.withValues(alpha: 0.3), width: 0.6),
       ),
       child: Text(
         text,
         style: TextStyle(
+          fontFamily: AppTextStyles.monoFamily,
           color: color,
           fontSize: 10,
           fontWeight: FontWeight.bold,
@@ -749,6 +767,7 @@ class _WorkoutSessionDetailPageState
       return Text(
         'Primeiro registro',
         style: TextStyle(
+            fontFamily: AppTextStyles.monoFamily,
             fontSize: 12,
             color: context.onSurface,
             fontStyle: FontStyle.italic),
@@ -771,6 +790,7 @@ class _WorkoutSessionDetailPageState
             Text(
               '+${diffWeight.toStringAsFixed(1).replaceAll('.0', '')}kg',
               style: const TextStyle(
+                  fontFamily: AppTextStyles.monoFamily,
                   color: AppColors.success,
                   fontSize: 12,
                   fontWeight: FontWeight.bold),
@@ -788,6 +808,7 @@ class _WorkoutSessionDetailPageState
             Text(
               '${diffWeight.toStringAsFixed(1).replaceAll('.0', '')}kg',
               style: const TextStyle(
+                  fontFamily: AppTextStyles.monoFamily,
                   color: AppColors.warning,
                   fontSize: 12,
                   fontWeight: FontWeight.bold),
@@ -808,6 +829,7 @@ class _WorkoutSessionDetailPageState
             Text(
               '$diffReps rep${diffReps > 1 ? 's' : ''}',
               style: const TextStyle(
+                  fontFamily: AppTextStyles.monoFamily,
                   color: AppColors.success,
                   fontSize: 12,
                   fontWeight: FontWeight.bold),
@@ -826,6 +848,7 @@ class _WorkoutSessionDetailPageState
             Text(
               '${diffReps.abs()} rep${diffReps.abs() > 1 ? 's' : ''}',
               style: const TextStyle(
+                  fontFamily: AppTextStyles.monoFamily,
                   color: AppColors.warning,
                   fontSize: 12,
                   fontWeight: FontWeight.bold),
@@ -936,6 +959,7 @@ class _LoadEvolutionChart extends StatelessWidget {
                   return LineTooltipItem(
                     '$weight kg\n$dateStr',
                     TextStyle(
+                        fontFamily: AppTextStyles.monoFamily,
                         color: context.onBackground,
                         fontWeight: FontWeight.bold,
                         fontSize: 10),
@@ -969,7 +993,7 @@ class _LoadEvolutionChart extends StatelessWidget {
                   final date = sessionDates[sId]!;
                   return Text(
                     '${date.day}/${date.month}',
-                    style: TextStyle(color: context.onSurface, fontSize: 8),
+                    style: TextStyle(color: context.onSurface, fontSize: 10),
                   );
                 },
               ),
@@ -979,7 +1003,7 @@ class _LoadEvolutionChart extends StatelessWidget {
                 showTitles: true,
                 reservedSize: 32,
                 getTitlesWidget: (v, _) => Text(v.toStringAsFixed(0),
-                    style: TextStyle(color: context.onSurface, fontSize: 9)),
+                    style: TextStyle(color: context.onSurface, fontSize: 10)),
               ),
             ),
           ),

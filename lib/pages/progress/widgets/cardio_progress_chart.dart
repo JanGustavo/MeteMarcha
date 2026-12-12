@@ -130,8 +130,8 @@ class _CardioProgressChartState extends State<CardioProgressChart> {
                 _selectedMetric == CardioChartMetric.duration
                     ? 'Nenhum minuto de cárdio registrado nas últimas semanas.'
                     : (_selectedMetric == CardioChartMetric.distance
-                          ? 'Nenhuma distância de cárdio registrada nas últimas semanas.'
-                          : 'Nenhuma caloria de cárdio registrada nas últimas semanas.'),
+                        ? 'Nenhuma distância de cárdio registrada nas últimas semanas.'
+                        : 'Nenhuma caloria de cárdio registrada nas últimas semanas.'),
                 style: TextStyle(color: context.onSurface, fontSize: 11),
                 textAlign: TextAlign.center,
               ),
@@ -161,6 +161,7 @@ class _CardioProgressChartState extends State<CardioProgressChart> {
                               return LineTooltipItem(
                                 text,
                                 TextStyle(
+                                  fontFamily: AppTextStyles.monoFamily,
                                   color: context.onBackground,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 10,
@@ -200,8 +201,9 @@ class _CardioProgressChartState extends State<CardioProgressChart> {
                                 child: Text(
                                   idx == 3 ? 'Atual' : text,
                                   style: TextStyle(
+                                    fontFamily: AppTextStyles.monoFamily,
                                     color: context.onSurface,
-                                    fontSize: 8,
+                                    fontSize: 10,
                                   ),
                                 ),
                               );
@@ -216,8 +218,9 @@ class _CardioProgressChartState extends State<CardioProgressChart> {
                               return Text(
                                 '${value.toInt()}',
                                 style: TextStyle(
+                                  fontFamily: AppTextStyles.monoFamily,
                                   color: context.onSurface,
-                                  fontSize: 8,
+                                  fontSize: 10,
                                 ),
                               );
                             },
@@ -262,6 +265,7 @@ class _CardioProgressChartState extends State<CardioProgressChart> {
                             return BarTooltipItem(
                               tooltipText,
                               TextStyle(
+                                fontFamily: AppTextStyles.monoFamily,
                                 color: context.onBackground,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 10,
@@ -291,8 +295,9 @@ class _CardioProgressChartState extends State<CardioProgressChart> {
                                 child: Text(
                                   idx == 3 ? 'Atual' : text,
                                   style: TextStyle(
+                                    fontFamily: AppTextStyles.monoFamily,
                                     color: context.onSurface,
-                                    fontSize: 8,
+                                    fontSize: 10,
                                   ),
                                 ),
                               );
@@ -306,13 +311,14 @@ class _CardioProgressChartState extends State<CardioProgressChart> {
                             getTitlesWidget: (value, _) {
                               final suffix =
                                   _selectedMetric == CardioChartMetric.duration
-                                  ? 'm'
-                                  : 'k';
+                                      ? 'm'
+                                      : 'k';
                               return Text(
                                 '${value.toStringAsFixed(value % 1 == 0 ? 0 : 1)}$suffix',
                                 style: TextStyle(
+                                  fontFamily: AppTextStyles.monoFamily,
                                   color: context.onSurface,
-                                  fontSize: 8,
+                                  fontSize: 10,
                                 ),
                               );
                             },
@@ -335,8 +341,8 @@ class _CardioProgressChartState extends State<CardioProgressChart> {
                               color: AppColors.primary,
                               width: 16,
                               borderRadius: const BorderRadius.only(
-                                topLeft: Radius.circular(4),
-                                topRight: Radius.circular(4),
+                                topLeft: Radius.circular(AppRadii.sm),
+                                topRight: Radius.circular(AppRadii.sm),
                               ),
                             ),
                           ],

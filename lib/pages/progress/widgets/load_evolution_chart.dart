@@ -85,6 +85,7 @@ class LoadEvolutionChart extends StatelessWidget {
                   return LineTooltipItem(
                     '$weight kg\n$dateStr',
                     TextStyle(
+                      fontFamily: AppTextStyles.monoFamily,
                       color: context.onBackground,
                       fontWeight: FontWeight.bold,
                       fontSize: 10,
@@ -121,7 +122,7 @@ class LoadEvolutionChart extends StatelessWidget {
                   final date = sessionDates[sId]!;
                   return Text(
                     '${date.day}/${date.month}',
-                    style: TextStyle(color: context.onSurface, fontSize: 8),
+                    style: TextStyle(color: context.onSurface, fontSize: 10),
                   );
                 },
               ),
@@ -132,7 +133,7 @@ class LoadEvolutionChart extends StatelessWidget {
                 reservedSize: 32,
                 getTitlesWidget: (v, _) => Text(
                   v.toStringAsFixed(0),
-                  style: TextStyle(color: context.onSurface, fontSize: 9),
+                  style: TextStyle(color: context.onSurface, fontSize: 10),
                 ),
               ),
             ),

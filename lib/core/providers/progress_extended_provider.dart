@@ -14,6 +14,7 @@ import '../utils/week_utils.dart';
 import '../services/notification_service.dart';
 import '../constants/achievements.dart';
 import 'providers.dart';
+import '../../core/theme/app_theme.dart';
 
 class GoalsNotifier extends StateNotifier<List<Goal>> {
   final AppDatabase db;
@@ -324,7 +325,7 @@ final automaticInsightsProvider = Provider<List<WorkoutInsight>>((ref) {
       text:
           'Bem-vindo ao Mete Marcha! Inicie e conclua seu primeiro treino para começar a gerar insights automáticos de volume, recordes e consistência. 🚀',
       icon: Icons.rocket_launch_rounded,
-      color: Colors.cyanAccent,
+      color: AppColors.info,
       type: 'neutral',
     ));
     return insights;
@@ -333,7 +334,7 @@ final automaticInsightsProvider = Provider<List<WorkoutInsight>>((ref) {
       text:
           'Primeiro treino concluído! Excelente começo. Continue treinando para liberar as análises comparativas e recordes históricos. ⚡',
       icon: Icons.celebration_rounded,
-      color: Colors.amberAccent,
+      color: AppColors.warning,
       type: 'positive',
     ));
   }
@@ -364,7 +365,7 @@ final automaticInsightsProvider = Provider<List<WorkoutInsight>>((ref) {
             text:
                 'Você não treina $muscle há $days dias. Que tal treinar hoje?',
             icon: Icons.calendar_today_rounded,
-            color: Colors.orangeAccent,
+            color: AppColors.warning,
             type: 'warning',
           ));
         }
@@ -405,7 +406,7 @@ final automaticInsightsProvider = Provider<List<WorkoutInsight>>((ref) {
           text:
               'Novo recorde no ${ex.nome}! +${diff.toStringAsFixed(0)} kg (atingiu ${recentMax.toStringAsFixed(0)} kg).',
           icon: Icons.emoji_events_rounded,
-          color: Colors.amber,
+          color: AppColors.warning,
           type: 'positive',
         ));
       }
@@ -451,7 +452,7 @@ final automaticInsightsProvider = Provider<List<WorkoutInsight>>((ref) {
           text:
               'Evolução no volume de $muscle: +${diffPercent.toStringAsFixed(0)}% esta semana!',
           icon: Icons.trending_up_rounded,
-          color: Colors.greenAccent,
+          color: AppColors.success,
           type: 'positive',
         ));
       } else if (diffPercent <= -20) {
@@ -459,7 +460,7 @@ final automaticInsightsProvider = Provider<List<WorkoutInsight>>((ref) {
           text:
               'Queda no volume de $muscle: ${diffPercent.toStringAsFixed(0)}% esta semana.',
           icon: Icons.trending_down_rounded,
-          color: Colors.redAccent,
+          color: AppColors.primaryLight,
           type: 'warning',
         ));
       }
