@@ -27,7 +27,8 @@ class ProfileAchievementCard extends StatelessWidget {
       return AchievementImage(
         achievementId: ach.id,
         levelName: levelNameTemp,
-        fallbackEmoji: isLocked ? '🔒' : ach.emoji,
+        fallbackIcon:
+            isLocked ? Icons.lock_rounded : Icons.emoji_events_rounded,
         size: size * 1.15,
         isLocked: isLocked,
       );
@@ -36,17 +37,17 @@ class ProfileAchievementCard extends StatelessWidget {
     // Medalha contida CARTADA: cor solida dessaturada por nivel, sem brilho.
     final Color bgColor;
     final Color borderColor;
-    String badgeEmoji;
+    IconData badgeIcon;
     String? levelName;
 
     if (isLocked) {
       bgColor = context.surfaceColor;
       borderColor = context.divider;
-      badgeEmoji = '🔒';
+      badgeIcon = Icons.lock_rounded;
     } else {
       final currentLevel = ach.levels[levelIdx];
       levelName = currentLevel.name;
-      badgeEmoji = ach.emoji;
+      badgeIcon = Icons.emoji_events_rounded;
       if (levelName == 'Bronze') {
         bgColor = AppColors.medalBronze;
         borderColor = AppColors.medalBronzeLight;
@@ -77,7 +78,7 @@ class ProfileAchievementCard extends StatelessWidget {
               child: AchievementImage(
                 achievementId: ach.id,
                 levelName: isLocked ? null : levelName,
-                fallbackEmoji: badgeEmoji,
+                fallbackIcon: badgeIcon,
                 size: size * 0.7,
                 isLocked: isLocked,
               ),
@@ -138,7 +139,9 @@ class ProfileAchievementCard extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: status.progress,
                   minHeight: 3,
-                  backgroundColor: isDark ? AppColors.onPrimary.withValues(alpha: 0.10) : AppColors.scrim.withValues(alpha: 0.12),
+                  backgroundColor: isDark
+                      ? AppColors.onPrimary.withValues(alpha: 0.10)
+                      : AppColors.scrim.withValues(alpha: 0.12),
                   valueColor: AlwaysStoppedAnimation<Color>(
                     isLocked ? AppColors.primary : barColor,
                   ),
@@ -313,7 +316,7 @@ class ProfileAchievementCard extends StatelessWidget {
                             child: AchievementImage(
                               achievementId: ach.id,
                               levelName: level.name,
-                              fallbackEmoji: level.icon,
+                              fallbackIcon: Icons.workspace_premium_rounded,
                               size: 20,
                             ),
                           ),
@@ -359,7 +362,8 @@ class ProfileAchievementCard extends StatelessWidget {
                               ),
                               decoration: BoxDecoration(
                                 color: AppColors.primary.withValues(alpha: 0.1),
-                                borderRadius: BorderRadius.circular(AppRadii.sm),
+                                borderRadius:
+                                    BorderRadius.circular(AppRadii.sm),
                               ),
                               child: const Text(
                                 'Próximo',

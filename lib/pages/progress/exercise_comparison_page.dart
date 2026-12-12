@@ -1087,7 +1087,7 @@ class _ExerciseComparisonPageState
                           color: context.onSurface.withValues(alpha: 0.5)),
                       const SizedBox(width: 6),
                       Text(
-                        '💡 Use o movimento de pinça (zoom) e deslize horizontalmente',
+                        ' Use o movimento de pinça (zoom) e deslize horizontalmente',
                         style: TextStyle(
                           fontFamily: AppTextStyles.monoFamily,
                           fontSize: 10,

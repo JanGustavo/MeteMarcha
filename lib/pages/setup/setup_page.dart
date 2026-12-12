@@ -1061,7 +1061,8 @@ class _LinkExerciseDialogState extends ConsumerState<_LinkExerciseDialog> {
 
     return AlertDialog(
       backgroundColor: context.cardColor,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.lg)),
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.lg)),
       title: const Text('Vincular Exercício'),
       content: SizedBox(
         width: double.maxFinite,
@@ -1556,7 +1557,7 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
                           // Descanso Draggable/Selectable
                           _buildDraggableItem(
                             context: context,
-                            label: 'Descanso 💧',
+                            label: 'Descanso ',
                             id: -1,
                             color: context.onSurface,
                           ),
@@ -1687,7 +1688,8 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
                                           ? AppColors.primary
                                               .withValues(alpha: 0.15)
                                           : context.cardColor,
-                                      borderRadius: BorderRadius.circular(AppRadii.md),
+                                      borderRadius:
+                                          BorderRadius.circular(AppRadii.md),
                                       border: Border.all(
                                         color: isHovered
                                             ? AppColors.primary
@@ -1841,12 +1843,14 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
                                                           Icons
                                                               .nightlight_round,
                                                           size: 14,
-                                                          color: context.onSurface),
+                                                          color: context
+                                                              .onSurface),
                                                       SizedBox(width: 6),
                                                       Text(
-                                                        'Descanso 💧',
+                                                        'Descanso ',
                                                         style: TextStyle(
-                                                          color: context.onSurface,
+                                                          color:
+                                                              context.onSurface,
                                                           fontSize: 12,
                                                         ),
                                                       ),
@@ -2004,11 +2008,12 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
                 ListTile(
                   leading: CircleAvatar(
                     backgroundColor: context.onSurface,
-                    child: Icon(Icons.nightlight_round, color: AppColors.onPrimary),
+                    child: Icon(Icons.nightlight_round,
+                        color: AppColors.onPrimary),
                   ),
                   title: Text('Descanso / Folga',
                       style: TextStyle(color: context.onBackground)),
-                  subtitle: Text('Dia focado em recuperação e hidratação 💧',
+                  subtitle: Text('Dia focado em recuperação e hidratação ',
                       style: TextStyle(color: context.onSurface, fontSize: 12)),
                   trailing: schedule.dayId == null
                       ? const Icon(Icons.check_circle, color: AppColors.primary)

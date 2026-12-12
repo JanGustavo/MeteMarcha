@@ -59,7 +59,7 @@ class _ProgressPageState extends ConsumerState<ProgressPage> {
       length: 6,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Progresso 📈'),
+          title: const Text('Progresso '),
           bottom: TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,

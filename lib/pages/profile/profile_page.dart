@@ -171,7 +171,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
 
     if (mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Perfil atualizado ✓')));
+          .showSnackBar(const SnackBar(content: Text('Perfil atualizado ')));
     }
   }
 
@@ -294,7 +294,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: context.cardColor,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.lg)),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadii.lg)),
         title: const Text('Foto do GitHub ou URL'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1281,7 +1282,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                                     color: context.divider.withValues(
                                       alpha: 0.05,
                                     ),
-                                    borderRadius: BorderRadius.circular(AppRadii.sm),
+                                    borderRadius:
+                                        BorderRadius.circular(AppRadii.sm),
                                   ),
                                   child: Text(
                                     '$currentGoal min',
@@ -1480,7 +1482,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                             style: OutlinedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(AppRadii.md),
+                                borderRadius:
+                                    BorderRadius.circular(AppRadii.md),
                               ),
                             ),
                           ),

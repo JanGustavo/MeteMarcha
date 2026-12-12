@@ -366,13 +366,13 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                                 ? '${caloriesController.text} kcal'
                                 : 'Não informada';
                             final shareText =
-                                '🔥 METE MARCHA FIT — CÁRDIO CONCLUÍDO! 🔥\n'
+                                ' METE MARCHA FIT — CÁRDIO CONCLUÍDO! \n'
                                 'Acabei de completar uma sessão de cárdio!\n\n'
                                 'Atividade: $_selectedType\n'
-                                '⚡ Intensidade: $_selectedIntensity\n'
-                                '⏱️ Duração: $durationStr\n'
-                                '🏁 Distância: $distanceStr\n'
-                                '🔥 Calorias: $calStr\n\n'
+                                ' Intensidade: $_selectedIntensity\n'
+                                '⏱ Duração: $durationStr\n'
+                                ' Distância: $distanceStr\n'
+                                ' Calorias: $calStr\n\n'
                                 '#MeteMarchaFit #Foco #Constancia #GymLife';
                             SharePlus.instance
                                 .share(ShareParams(text: shareText));

@@ -105,8 +105,7 @@ class GoalsManager extends ConsumerWidget {
                   } else if (currentVal >= initialVal) {
                     progress = 0.0;
                   } else {
-                    progress =
-                        (initialVal - currentVal) /
+                    progress = (initialVal - currentVal) /
                         (initialVal - goal.valorAlvo);
                   }
                 } else {
@@ -116,8 +115,7 @@ class GoalsManager extends ConsumerWidget {
                   } else if (currentVal <= initialVal) {
                     progress = 0.0;
                   } else {
-                    progress =
-                        (currentVal - initialVal) /
+                    progress = (currentVal - initialVal) /
                         (goal.valorAlvo - initialVal);
                   }
                 }
@@ -164,13 +162,12 @@ class GoalsManager extends ConsumerWidget {
               if (progress > 1.0) progress = 1.0;
               if (progress < 0.0) progress = 0.0;
 
-              final isCompleted =
-                  goal.concluido ||
+              final isCompleted = goal.concluido ||
                   (currentVal > 0 &&
                       (goal.tipo == 'peso'
                           ? ((goal.valorInicial ?? currentVal) > goal.valorAlvo
-                                ? currentVal <= goal.valorAlvo
-                                : currentVal >= goal.valorAlvo)
+                              ? currentVal <= goal.valorAlvo
+                              : currentVal >= goal.valorAlvo)
                           : currentVal >= goal.valorAlvo));
 
               return Card(
@@ -207,10 +204,10 @@ class GoalsManager extends ConsumerWidget {
                                   goal.tipo == 'peso'
                                       ? 'Meta de Peso Corporal'
                                       : goal.tipo == 'carga'
-                                      ? 'Meta de Carga: ${goal.exercicioNome}'
-                                      : goal.tipo == 'cardio_distancia'
-                                      ? 'Meta de Distância Cárdio'
-                                      : 'Meta de Duração Cárdio',
+                                          ? 'Meta de Carga: ${goal.exercicioNome}'
+                                          : goal.tipo == 'cardio_distancia'
+                                              ? 'Meta de Distância Cárdio'
+                                              : 'Meta de Duração Cárdio',
                                   style: const TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 14,
@@ -265,7 +262,8 @@ class GoalsManager extends ConsumerWidget {
                         child: LinearProgressIndicator(
                           value: progress,
                           minHeight: 6,
-                          backgroundColor: AppColors.onPrimary.withValues(alpha: 0.10),
+                          backgroundColor:
+                              AppColors.onPrimary.withValues(alpha: 0.10),
                           valueColor: AlwaysStoppedAnimation(
                             isCompleted
                                 ? AppColors.success
@@ -285,7 +283,7 @@ class GoalsManager extends ConsumerWidget {
                               ),
                               SizedBox(width: 4),
                               Text(
-                                'Meta Atingida! Parabéns! 🎉',
+                                'Meta Atingida! Parabéns! ',
                                 style: TextStyle(
                                   color: AppColors.success,
                                   fontSize: 11,
@@ -524,13 +522,13 @@ class GoalsManager extends ConsumerWidget {
                   hintText: selectedType == 'cardio_distancia'
                       ? '10.0'
                       : selectedType == 'cardio_tempo'
-                      ? '45.0'
-                      : '80.0',
+                          ? '45.0'
+                          : '80.0',
                   suffixText: selectedType == 'cardio_distancia'
                       ? 'km'
                       : selectedType == 'cardio_tempo'
-                      ? 'min'
-                      : 'kg',
+                          ? 'min'
+                          : 'kg',
                   suffixStyle: const TextStyle(
                     color: AppColors.primaryLight,
                     fontWeight: FontWeight.bold,
@@ -595,20 +593,18 @@ class GoalsManager extends ConsumerWidget {
                 final initialVal = selectedType == 'peso'
                     ? currentWeight
                     : selectedType == 'carga'
-                    ? (maxLoads[selectedExercise!.id] ?? 0.0)
-                    : selectedType == 'cardio_distancia'
-                    ? maxCardioDistance
-                    : maxCardioDurationMin;
+                        ? (maxLoads[selectedExercise!.id] ?? 0.0)
+                        : selectedType == 'cardio_distancia'
+                            ? maxCardioDistance
+                            : maxCardioDurationMin;
 
                 final newGoal = Goal(
                   id: DateTime.now().millisecondsSinceEpoch.toString(),
                   tipo: selectedType,
-                  exercicioId: selectedType == 'carga'
-                      ? selectedExercise!.id
-                      : null,
-                  exercicioNome: selectedType == 'carga'
-                      ? selectedExercise!.nome
-                      : null,
+                  exercicioId:
+                      selectedType == 'carga' ? selectedExercise!.id : null,
+                  exercicioNome:
+                      selectedType == 'carga' ? selectedExercise!.nome : null,
                   valorAlvo: target,
                   valorInicial: initialVal,
                   dataCriacao: nowStr,

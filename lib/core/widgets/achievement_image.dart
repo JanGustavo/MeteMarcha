@@ -1,5 +1,6 @@
 import '../constants/achievement_asset_aliases.dart';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
 const Set<String> _supported3dAssets = {
   'bench_press_bronze',
@@ -47,7 +48,7 @@ const Set<String> _supported3dAssets = {
 class AchievementImage extends StatelessWidget {
   final String achievementId;
   final String? levelName; // Bronze, Prata, Ouro, ou null
-  final String fallbackEmoji;
+  final IconData fallbackIcon;
   final double size;
   final bool isLocked;
 
@@ -55,13 +56,14 @@ class AchievementImage extends StatelessWidget {
     super.key,
     required this.achievementId,
     this.levelName,
-    required this.fallbackEmoji,
+    this.fallbackIcon = Icons.emoji_events_rounded,
     required this.size,
     this.isLocked = false,
   });
 
   /// Verifica se há um asset 3D registrado para este ID e nível.
-  static bool isSupported(String achievementId, String? levelName, {bool isLocked = false}) {
+  static bool isSupported(String achievementId, String? levelName,
+      {bool isLocked = false}) {
     if (isLocked) {
       return _supported3dAssets.contains('locked');
     }
@@ -83,21 +85,20 @@ class AchievementImage extends StatelessWidget {
         );
       } else {
         return Center(
-          child: Text(
-            '🔒',
-            style: TextStyle(fontSize: size * 0.5),
-            textAlign: TextAlign.center,
-          ),
+          child: Icon(Icons.lock_rounded,
+              size: size * 0.55, color: AppColors.onPrimary),
         );
       }
     }
 
     final suffix = levelName != null ? '_${levelName!.toLowerCase()}' : '';
-    final assetKey = '$achievementId${levelName != null ? '_${levelName!.toLowerCase()}' : ''}';
+    final assetKey =
+        '$achievementId${levelName != null ? '_${levelName!.toLowerCase()}' : ''}';
 
     if (_supported3dAssets.contains(assetKey)) {
-      final filename='$achievementId$suffix.png';
-      final assetPath = 'assets/images/achievements/${achievementAssetAliases[filename] ?? filename}';
+      final filename = '$achievementId$suffix.png';
+      final assetPath =
+          'assets/images/achievements/${achievementAssetAliases[filename] ?? filename}';
       return Image.asset(
         assetPath,
         width: size,
@@ -105,22 +106,15 @@ class AchievementImage extends StatelessWidget {
         fit: BoxFit.contain,
         errorBuilder: (context, error, stackTrace) {
           return Center(
-            child: Text(
-              fallbackEmoji,
-              style: TextStyle(fontSize: size * 0.5),
-              textAlign: TextAlign.center,
-            ),
+            child: Icon(fallbackIcon,
+                size: size * 0.55, color: AppColors.onPrimary),
           );
         },
       );
     }
 
     return Center(
-      child: Text(
-        fallbackEmoji,
-        style: TextStyle(fontSize: size * 0.5),
-        textAlign: TextAlign.center,
-      ),
+      child: Icon(fallbackIcon, size: size * 0.55, color: AppColors.onPrimary),
     );
   }
 }

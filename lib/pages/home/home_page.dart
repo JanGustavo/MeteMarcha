@@ -430,12 +430,12 @@ class _TreinoTab extends ConsumerWidget {
           final String msg;
           if (difference < 0) {
             msg =
-                'Mensalidade de R\$ $formattedValue está atrasada há ${-difference} dias! ⚠️';
+                'Mensalidade de R\$ $formattedValue está atrasada há ${-difference} dias! ';
           } else if (difference == 0) {
-            msg = 'Mensalidade de R\$ $formattedValue vence hoje! 💳';
+            msg = 'Mensalidade de R\$ $formattedValue vence hoje! ';
           } else {
             msg =
-                'Mensalidade de R\$ $formattedValue vence em $difference dias! 📅';
+                'Mensalidade de R\$ $formattedValue vence em $difference dias! ';
           }
 
           ScaffoldMessenger.of(context).showSnackBar(
@@ -1660,8 +1660,8 @@ class ConsistencyCalendar extends ConsumerWidget {
                 const SizedBox(height: 12),
                 Text(
                   trainedInLast4Weeks == 0
-                      ? 'Nenhum treino registrado nas últimas 4 semanas. Vamos começar! ⚡'
-                      : 'Você completou $trainedInLast4Weeks ${trainedInLast4Weeks == 1 ? 'treino' : 'treinos'} nas últimas 4 semanas. Mete Marcha! 🔥',
+                      ? 'Nenhum treino registrado nas últimas 4 semanas. Vamos começar! '
+                      : 'Você completou $trainedInLast4Weeks ${trainedInLast4Weeks == 1 ? 'treino' : 'treinos'} nas últimas 4 semanas. Mete Marcha! ',
                   style: TextStyle(
                     fontSize: 11,
                     color: context.onSurface.withValues(alpha: 0.7),

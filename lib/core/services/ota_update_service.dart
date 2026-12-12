@@ -16,7 +16,8 @@ class OtaUpdateService {
   bool _isChecking = false;
 
   /// Verifica se há atualizações no GitHub e mostra um diálogo se houver.
-  Future<void> checkForUpdates(BuildContext context, {bool forceShowNoUpdate = false}) async {
+  Future<void> checkForUpdates(BuildContext context,
+      {bool forceShowNoUpdate = false}) async {
     const enableOta = bool.fromEnvironment('ENABLE_OTA', defaultValue: true);
     if (!enableOta) return;
     if (kIsWeb || !Platform.isAndroid) return;
@@ -28,15 +29,16 @@ class OtaUpdateService {
       final currentVersion = packageInfo.version;
 
       final response = await http.get(
-        Uri.parse('https://api.github.com/repos/JanGustavo/MeteMarcha/releases/latest'),
+        Uri.parse(
+            'https://api.github.com/repos/JanGustavo/MeteMarcha/releases/latest'),
         headers: {'User-Agent': 'MeteMachaApp'},
       );
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
         final tagName = data['tag_name'] as String? ?? 'latest';
-        
+
         String cleanLatestVersion = '0.0.0';
-        
+
         // Se a tag for 'latest' (release automático do CI), extraímos a maior versão semver do nome dos arquivos apk nas assets
         if (tagName == 'latest') {
           final assets = data['assets'] as List<dynamic>? ?? [];
@@ -63,7 +65,7 @@ class OtaUpdateService {
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
-                content: Text('O Mete Marcha já está na versão mais recente! ✓'),
+                content: Text('O Mete Marcha já está na versão mais recente! '),
                 backgroundColor: AppColors.success,
               ),
             );
@@ -71,15 +73,19 @@ class OtaUpdateService {
         }
       } else {
         // Tratar erros HTTP de forma amigável (como 403 Rate Limit do GitHub)
-        debugPrint('Erro na verificação de atualização: Status ${response.statusCode} - ${response.body}');
+        debugPrint(
+            'Erro na verificação de atualização: Status ${response.statusCode} - ${response.body}');
         if (forceShowNoUpdate && context.mounted) {
-          String friendlyMsg = 'Não foi possível buscar atualizações. Tente novamente mais tarde.';
+          String friendlyMsg =
+              'Não foi possível buscar atualizações. Tente novamente mais tarde.';
           if (response.statusCode == 403) {
-            friendlyMsg = 'Muitas requisições ao GitHub. Aguarde alguns minutos antes de tentar novamente ou verifique a internet.';
+            friendlyMsg =
+                'Muitas requisições ao GitHub. Aguarde alguns minutos antes de tentar novamente ou verifique a internet.';
           } else if (response.statusCode == 404) {
             friendlyMsg = 'Repositório ou atualizações não encontradas.';
           } else if (response.statusCode >= 500) {
-            friendlyMsg = 'O servidor do GitHub está instável. Tente mais tarde.';
+            friendlyMsg =
+                'O servidor do GitHub está instável. Tente mais tarde.';
           }
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -94,9 +100,11 @@ class OtaUpdateService {
       if (forceShowNoUpdate && context.mounted) {
         String friendlyMsg = 'Falha ao verificar atualizações.';
         if (e is SocketException) {
-          friendlyMsg = 'Sem conexão com a internet. Verifique sua rede e tente novamente.';
+          friendlyMsg =
+              'Sem conexão com a internet. Verifique sua rede e tente novamente.';
         } else {
-          friendlyMsg = 'Erro ao verificar atualizações: ${e.toString().split('\n').first}';
+          friendlyMsg =
+              'Erro ao verificar atualizações: ${e.toString().split('\n').first}';
         }
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -115,10 +123,10 @@ class OtaUpdateService {
     try {
       final currentClean = current.split('+')[0];
       final latestClean = latest.split('+')[0];
-      
+
       final currentParts = currentClean.split('.').map(int.parse).toList();
       final latestParts = latestClean.split('.').map(int.parse).toList();
-      
+
       for (int i = 0; i < min(currentParts.length, latestParts.length); i++) {
         if (latestParts[i] > currentParts[i]) return true;
         if (latestParts[i] < currentParts[i]) return false;
@@ -135,12 +143,15 @@ class OtaUpdateService {
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.card,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.lg)),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadii.lg)),
         title: const Row(
           children: [
             Icon(Icons.system_update_rounded, color: AppColors.primaryLight),
             SizedBox(width: 10),
-            Text('Nova Versão!', style: TextStyle(color: AppColors.onPrimary, fontWeight: FontWeight.bold)),
+            Text('Nova Versão!',
+                style: TextStyle(
+                    color: AppColors.onPrimary, fontWeight: FontWeight.bold)),
           ],
         ),
         content: Text(
@@ -150,7 +161,8 @@ class OtaUpdateService {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Mais Tarde', style: TextStyle(color: AppColors.onSurface)),
+            child: const Text('Mais Tarde',
+                style: TextStyle(color: AppColors.onSurface)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -159,9 +171,12 @@ class OtaUpdateService {
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.md)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppRadii.md)),
             ),
-            child: const Text('Atualizar', style: TextStyle(color: AppColors.onPrimary, fontWeight: FontWeight.bold)),
+            child: const Text('Atualizar',
+                style: TextStyle(
+                    color: AppColors.onPrimary, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -184,7 +199,8 @@ class _DownloadProgressDialog extends StatefulWidget {
   const _DownloadProgressDialog({required this.latestVersion});
 
   @override
-  State<_DownloadProgressDialog> createState() => _DownloadProgressDialogState();
+  State<_DownloadProgressDialog> createState() =>
+      _DownloadProgressDialogState();
 }
 
 class _DownloadProgressDialogState extends State<_DownloadProgressDialog> {
@@ -225,31 +241,37 @@ class _DownloadProgressDialogState extends State<_DownloadProgressDialog> {
                 break;
               case OtaStatus.PERMISSION_NOT_GRANTED_ERROR:
                 _isError = true;
-                _statusMessage = 'Permissão negada. Conceda permissão para instalar fontes desconhecidas.';
+                _statusMessage =
+                    'Permissão negada. Conceda permissão para instalar fontes desconhecidas.';
                 break;
               case OtaStatus.DOWNLOAD_ERROR:
                 _isError = true;
-                _statusMessage = 'Erro ao baixar o arquivo. Verifique sua conexão de internet.';
+                _statusMessage =
+                    'Erro ao baixar o arquivo. Verifique sua conexão de internet.';
                 break;
               case OtaStatus.CHECKSUM_ERROR:
                 _isError = true;
-                _statusMessage = 'Erro na integridade do arquivo baixado (checksum inválido).';
+                _statusMessage =
+                    'Erro na integridade do arquivo baixado (checksum inválido).';
                 break;
               case OtaStatus.INSTALLATION_ERROR:
                 _isError = true;
-                _statusMessage = 'Erro na instalação. Tente instalar o arquivo baixado manualmente.';
+                _statusMessage =
+                    'Erro na instalação. Tente instalar o arquivo baixado manualmente.';
                 break;
               case OtaStatus.ALREADY_RUNNING_ERROR:
                 _statusMessage = 'Uma atualização já está em andamento.';
                 break;
               default:
                 _isError = true;
-                _statusMessage = 'Erro ao processar a atualização. Tente reiniciar o app.';
+                _statusMessage =
+                    'Erro ao processar a atualização. Tente reiniciar o app.';
                 break;
             }
           });
 
-          if (event.status == OtaStatus.INSTALLING || event.status == OtaStatus.INSTALLATION_DONE) {
+          if (event.status == OtaStatus.INSTALLING ||
+              event.status == OtaStatus.INSTALLATION_DONE) {
             Future.delayed(const Duration(seconds: 1), () {
               if (mounted) Navigator.pop(context);
             });
@@ -258,7 +280,8 @@ class _DownloadProgressDialogState extends State<_DownloadProgressDialog> {
         onError: (err) {
           setState(() {
             _isError = true;
-            _statusMessage = 'Erro: $err. Certifique-se de autorizar a instalação de apps desconhecidos nas configurações.';
+            _statusMessage =
+                'Erro: $err. Certifique-se de autorizar a instalação de apps desconhecidos nas configurações.';
           });
         },
       );
@@ -275,8 +298,11 @@ class _DownloadProgressDialogState extends State<_DownloadProgressDialog> {
     final double percent = double.tryParse(_progress) ?? 0.0;
     return AlertDialog(
       backgroundColor: AppColors.card,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.lg)),
-      title: const Text('Baixando Atualização', style: TextStyle(color: AppColors.onPrimary, fontWeight: FontWeight.bold)),
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.lg)),
+      title: const Text('Baixando Atualização',
+          style: TextStyle(
+              color: AppColors.onPrimary, fontWeight: FontWeight.bold)),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -292,25 +318,31 @@ class _DownloadProgressDialogState extends State<_DownloadProgressDialog> {
                     value: percent / 100,
                     strokeWidth: 6,
                     backgroundColor: AppColors.divider,
-                    valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primaryLight),
+                    valueColor: const AlwaysStoppedAnimation<Color>(
+                        AppColors.primaryLight),
                   ),
                 ),
                 Text(
                   '${percent.toInt()}%',
-                  style: const TextStyle(color: AppColors.onPrimary, fontWeight: FontWeight.bold, fontSize: 16),
+                  style: const TextStyle(
+                      color: AppColors.onPrimary,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16),
                 ),
               ],
             ),
             const SizedBox(height: 20),
           ],
-          Text(_statusMessage, style: const TextStyle(color: AppColors.onSurface, fontSize: 14)),
+          Text(_statusMessage,
+              style: const TextStyle(color: AppColors.onSurface, fontSize: 14)),
         ],
       ),
       actions: _isError
           ? [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Fechar', style: TextStyle(color: AppColors.primaryLight)),
+                child: const Text('Fechar',
+                    style: TextStyle(color: AppColors.primaryLight)),
               ),
             ]
           : [],

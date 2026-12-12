@@ -47,7 +47,7 @@ class PlateauWarningCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Alerta de Platô & Deload ⚠️',
+                          'Alerta de Platô & Deload ',
                           style:
                               Theme.of(context).textTheme.titleMedium?.copyWith(
                                     color: AppColors.warning,

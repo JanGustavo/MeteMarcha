@@ -39,7 +39,8 @@ class NotificationService {
 
   /// Exibe uma notificação nativa padrão
   static void showNotification(String title, String body) async {
-    const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
       'default_channel',
       'Notificações Padrão',
       channelDescription: 'Canal de notificações padrão do aplicativo',
@@ -64,7 +65,8 @@ class NotificationService {
     const LinuxInitializationSettings initializationSettingsLinux =
         LinuxInitializationSettings(defaultActionName: 'Open');
 
-    const InitializationSettings initializationSettings = InitializationSettings(
+    const InitializationSettings initializationSettings =
+        InitializationSettings(
       android: initializationSettingsAndroid,
       linux: initializationSettingsLinux,
     );
@@ -72,14 +74,17 @@ class NotificationService {
     // Registra a porta de comunicação para ações em background
     final ReceivePort port = ReceivePort();
     IsolateNameServer.removePortNameMapping('notification_action_port');
-    IsolateNameServer.registerPortWithName(port.sendPort, 'notification_action_port');
+    IsolateNameServer.registerPortWithName(
+        port.sendPort, 'notification_action_port');
     port.listen((message) {
       if (message == 'rest_add_30s') {
         globalProviderContainer.read(restTimerProvider.notifier).add30Seconds();
       } else if (message == 'rest_skip') {
         globalProviderContainer.read(restTimerProvider.notifier).cancelRest();
       } else if (message == 'music_pause' || message == 'music_play') {
-        globalProviderContainer.read(workoutMusicProvider.notifier).togglePlay();
+        globalProviderContainer
+            .read(workoutMusicProvider.notifier)
+            .togglePlay();
       } else if (message == 'music_stop') {
         globalProviderContainer.read(workoutMusicProvider.notifier).stop();
       }
@@ -88,12 +93,17 @@ class NotificationService {
     await _notificationsPlugin.initialize(
       settings: initializationSettings,
       onDidReceiveNotificationResponse: (NotificationResponse response) {
-        if (response.actionId == 'music_pause' || response.actionId == 'music_play') {
-          globalProviderContainer.read(workoutMusicProvider.notifier).togglePlay();
+        if (response.actionId == 'music_pause' ||
+            response.actionId == 'music_play') {
+          globalProviderContainer
+              .read(workoutMusicProvider.notifier)
+              .togglePlay();
         } else if (response.actionId == 'music_stop') {
           globalProviderContainer.read(workoutMusicProvider.notifier).stop();
         } else if (response.actionId == 'rest_add_30s') {
-          globalProviderContainer.read(restTimerProvider.notifier).add30Seconds();
+          globalProviderContainer
+              .read(restTimerProvider.notifier)
+              .add30Seconds();
         } else if (response.actionId == 'rest_skip') {
           globalProviderContainer.read(restTimerProvider.notifier).cancelRest();
         } else {
@@ -120,7 +130,8 @@ class NotificationService {
       ),
     ];
 
-    final AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
+    final AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
       'rest_timer_countdown_channel',
       'Cronômetro de Descanso (Contagem)',
       channelDescription: 'Mostra o tempo restante de descanso em tempo real',
@@ -142,8 +153,8 @@ class NotificationService {
 
     await _notificationsPlugin.show(
       id: 999,
-      title: '⏱️ Descanso Ativo',
-      body: 'Mete Marcha 🏋️',
+      title: '⏱ Descanso Ativo',
+      body: 'Mete Marcha ',
       notificationDetails: platformDetails,
     );
   }
@@ -152,12 +163,15 @@ class NotificationService {
     // Cancela qualquer alarme agendado anteriormente com esse id
     await _notificationsPlugin.cancel(id: 998);
 
-    final scheduledDate = tz.TZDateTime.now(tz.local).add(Duration(seconds: secondsDelay));
+    final scheduledDate =
+        tz.TZDateTime.now(tz.local).add(Duration(seconds: secondsDelay));
 
-    const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
       'rest_timer_ended_channel_v2',
       'Fim do Descanso (Alerta)',
-      channelDescription: 'Dispara um alerta sonoro e visual ao fim do descanso',
+      channelDescription:
+          'Dispara um alerta sonoro e visual ao fim do descanso',
       importance: Importance.max,
       priority: Priority.max,
       playSound: true,
@@ -172,17 +186,18 @@ class NotificationService {
     try {
       await _notificationsPlugin.zonedSchedule(
         id: 998,
-        title: 'Descanso Concluído! 🔥',
+        title: 'Descanso Concluído! ',
         body: 'Hora de meter marcha na próxima série!',
         scheduledDate: scheduledDate,
         notificationDetails: platformDetails,
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       );
     } catch (e) {
-      debugPrint('Erro ao agendar com alarme exato: $e. Tentando modo aproximado...');
+      debugPrint(
+          'Erro ao agendar com alarme exato: $e. Tentando modo aproximado...');
       await _notificationsPlugin.zonedSchedule(
         id: 998,
-        title: 'Descanso Concluído! 🔥',
+        title: 'Descanso Concluído! ',
         body: 'Hora de meter marcha na próxima série!',
         scheduledDate: scheduledDate,
         notificationDetails: platformDetails,
@@ -194,10 +209,12 @@ class NotificationService {
   Future<void> showRestEnded() async {
     await _notificationsPlugin.cancel(id: 999); // Limpa o cronômetro ativo
 
-    const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
       'rest_timer_ended_channel_v2',
       'Fim do Descanso (Alerta)',
-      channelDescription: 'Dispara um alerta sonoro e visual ao fim do descanso',
+      channelDescription:
+          'Dispara um alerta sonoro e visual ao fim do descanso',
       importance: Importance.max,
       priority: Priority.max,
       playSound: true,
@@ -211,7 +228,7 @@ class NotificationService {
 
     await _notificationsPlugin.show(
       id: 998,
-      title: 'Descanso Concluído! 🔥',
+      title: 'Descanso Concluído! ',
       body: 'Hora de meter marcha na próxima série!',
       notificationDetails: platformDetails,
     );
@@ -243,7 +260,8 @@ class NotificationService {
       showsUserInterface: false,
     ));
 
-    final AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
+    final AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
       'music_channel',
       'Controle de Rádio de Treino',
       channelDescription: 'Permite pausar, tocar ou parar a rádio de treino',
@@ -261,7 +279,7 @@ class NotificationService {
 
     await _notificationsPlugin.show(
       id: 777,
-      title: 'Mete Marcha Rádio ⚡',
+      title: 'Mete Marcha Rádio ',
       body: '$channelName: ${isPlaying ? "Tocando" : "Pausado"}',
       notificationDetails: platformDetails,
     );
@@ -281,10 +299,12 @@ class NotificationService {
   }) async {
     await cancelMembershipNotifications();
 
-    const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
       'membership_alert_channel',
       'Alertas de Mensalidade',
-      channelDescription: 'Lembretes de pagamento da assinatura/mensalidade da academia',
+      channelDescription:
+          'Lembretes de pagamento da assinatura/mensalidade da academia',
       importance: Importance.max,
       priority: Priority.high,
       playSound: true,
@@ -295,10 +315,12 @@ class NotificationService {
       android: androidDetails,
     );
 
-    const title = 'Lembrete de Mensalidade 💳';
+    const title = 'Lembrete de Mensalidade ';
     final formattedValue = value.toStringAsFixed(2);
-    final period = months == 1 ? 'mensal' : (months == 12 ? 'anual' : '$months meses');
-    final baseMessage = 'Sua assinatura ($period) de R\$ $formattedValue vence ';
+    final period =
+        months == 1 ? 'mensal' : (months == 12 ? 'anual' : '$months meses');
+    final baseMessage =
+        'Sua assinatura ($period) de R\$ $formattedValue vence ';
 
     if (alertOnDay) {
       final scheduledDate = tz.TZDateTime.from(
@@ -310,7 +332,7 @@ class NotificationService {
           await _notificationsPlugin.zonedSchedule(
             id: 1001,
             title: title,
-            body: '${baseMessage}hoje! Pague para evitar frustrações. 🏋️',
+            body: '${baseMessage}hoje! Pague para evitar frustrações. ',
             scheduledDate: scheduledDate,
             notificationDetails: platformDetails,
             androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
@@ -319,7 +341,7 @@ class NotificationService {
           await _notificationsPlugin.zonedSchedule(
             id: 1001,
             title: title,
-            body: '${baseMessage}hoje! Pague para evitar frustrações. 🏋️',
+            body: '${baseMessage}hoje! Pague para evitar frustrações. ',
             scheduledDate: scheduledDate,
             notificationDetails: platformDetails,
             androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
@@ -339,7 +361,7 @@ class NotificationService {
           await _notificationsPlugin.zonedSchedule(
             id: 1002,
             title: title,
-            body: '${baseMessage}em 3 dias! Organize-se para o pagamento. 💰',
+            body: '${baseMessage}em 3 dias! Organize-se para o pagamento. ',
             scheduledDate: scheduledDate,
             notificationDetails: platformDetails,
             androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
@@ -348,7 +370,7 @@ class NotificationService {
           await _notificationsPlugin.zonedSchedule(
             id: 1002,
             title: title,
-            body: '${baseMessage}em 3 dias! Organize-se para o pagamento. 💰',
+            body: '${baseMessage}em 3 dias! Organize-se para o pagamento. ',
             scheduledDate: scheduledDate,
             notificationDetails: platformDetails,
             androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
@@ -368,7 +390,7 @@ class NotificationService {
           await _notificationsPlugin.zonedSchedule(
             id: 1003,
             title: title,
-            body: '${baseMessage}em 1 semana. Evite frustrações! 🏋️‍♀️',
+            body: '${baseMessage}em 1 semana. Evite frustrações! ',
             scheduledDate: scheduledDate,
             notificationDetails: platformDetails,
             androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
@@ -377,7 +399,7 @@ class NotificationService {
           await _notificationsPlugin.zonedSchedule(
             id: 1003,
             title: title,
-            body: '${baseMessage}em 1 semana. Evite frustrações! 🏋️‍♀️',
+            body: '${baseMessage}em 1 semana. Evite frustrações! ',
             scheduledDate: scheduledDate,
             notificationDetails: platformDetails,
             androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
@@ -451,10 +473,12 @@ class NotificationService {
 
     if (!enabled) return;
 
-    const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
       'workout_reminder_channel',
       'Lembretes de Treino',
-      channelDescription: 'Notificações enviadas 30 minutos antes do horário de treino agendado',
+      channelDescription:
+          'Notificações enviadas 30 minutos antes do horário de treino agendado',
       importance: Importance.max,
       priority: Priority.high,
       playSound: true,
@@ -485,20 +509,23 @@ class NotificationService {
       try {
         await _notificationsPlugin.zonedSchedule(
           id: id,
-          title: 'Hora de treinar! 🏋️',
-          body: 'Seu treino "$dayName" está agendado para as $timeStr. Faltam 30 minutos!',
+          title: 'Hora de treinar! ',
+          body:
+              'Seu treino "$dayName" está agendado para as $timeStr. Faltam 30 minutos!',
           scheduledDate: scheduledDate,
           notificationDetails: platformDetails,
           androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
           matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
         );
       } catch (e) {
-        debugPrint('Erro ao agendar lembrete com alarme exato: $e. Tentando modo aproximado...');
+        debugPrint(
+            'Erro ao agendar lembrete com alarme exato: $e. Tentando modo aproximado...');
         try {
           await _notificationsPlugin.zonedSchedule(
             id: id,
-            title: 'Hora de treinar! 🏋️',
-            body: 'Seu treino "$dayName" está agendado para as $timeStr. Faltam 30 minutos!',
+            title: 'Hora de treinar! ',
+            body:
+                'Seu treino "$dayName" está agendado para as $timeStr. Faltam 30 minutos!',
             scheduledDate: scheduledDate,
             notificationDetails: platformDetails,
             androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
@@ -535,9 +562,13 @@ class NotificationService {
 
 @pragma('vm:entry-point')
 void notificationTapBackground(NotificationResponse response) {
-  if (response.actionId == 'rest_add_30s' || response.actionId == 'rest_skip' ||
-      response.actionId == 'music_pause' || response.actionId == 'music_play' || response.actionId == 'music_stop') {
-    final SendPort? sendPort = IsolateNameServer.lookupPortByName('notification_action_port');
+  if (response.actionId == 'rest_add_30s' ||
+      response.actionId == 'rest_skip' ||
+      response.actionId == 'music_pause' ||
+      response.actionId == 'music_play' ||
+      response.actionId == 'music_stop') {
+    final SendPort? sendPort =
+        IsolateNameServer.lookupPortByName('notification_action_port');
     sendPort?.send(response.actionId);
   }
 }

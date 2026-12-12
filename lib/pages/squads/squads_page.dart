@@ -152,13 +152,14 @@ class _SquadsPageState extends State<SquadsPage> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text('Meus squads',
-                          style: Theme.of(sheetContext).textTheme.headlineSmall),
+                          style:
+                              Theme.of(sheetContext).textTheme.headlineSmall),
                       const SizedBox(height: 12),
                       for (final g in groups)
                         ListTile(
                             leading: CircleAvatar(
-                                backgroundColor: _groupColor(
-                                    Map<String, dynamic>.from(g)),
+                                backgroundColor:
+                                    _groupColor(Map<String, dynamic>.from(g)),
                                 backgroundImage: (g['avatar'] ?? '').isEmpty
                                     ? null
                                     : MemoryImage(base64Decode(g['avatar'])),
@@ -258,7 +259,7 @@ class _SquadsPageState extends State<SquadsPage> {
         final code = result['invite']['code'];
         await SharePlus.instance.share(ShareParams(
             text:
-                'Bora treinar com a gente no ${group!['name']}! 💪\n${api.url('/invite').replace(queryParameters: {
+                'Bora treinar com a gente no ${group!['name']}! \n${api.url('/invite').replace(queryParameters: {
                   'code': code
                 })}\nToque no link para entrar no squad pelo Mete Marcha.\nSe precisar, entre por Squads → Tenho um convite e cole o código: $code\nO convite tem prazo e vale para uma pessoa.',
             subject: 'Convite para ${group!['name']}'));
@@ -298,12 +299,12 @@ class _SquadsPageState extends State<SquadsPage> {
                         child: Text(error!, textAlign: TextAlign.center)),
                     if (unauthenticated) ...[
                       FilledButton(
-                          onPressed: () => Navigator.of(context,
-                                  rootNavigator: true)
-                              .pushAndRemoveUntil(
-                                  MaterialPageRoute(
-                                      builder: (_) => const AccountGate()),
-                                  (_) => false),
+                          onPressed: () =>
+                              Navigator.of(context, rootNavigator: true)
+                                  .pushAndRemoveUntil(
+                                      MaterialPageRoute(
+                                          builder: (_) => const AccountGate()),
+                                      (_) => false),
                           child: const Text('Entrar ou criar conta')),
                       const SizedBox(height: 8),
                     ],
@@ -346,7 +347,8 @@ class _SquadsPageState extends State<SquadsPage> {
                                               : group!['theme'] == 'calm'
                                                   ? .08
                                                   : .16),
-                                      borderRadius: BorderRadius.circular(AppRadii.lg)),
+                                      borderRadius:
+                                          BorderRadius.circular(AppRadii.lg)),
                                   child: Column(children: [
                                     CircleAvatar(
                                         radius: 40,
@@ -408,8 +410,8 @@ class _SquadsPageState extends State<SquadsPage> {
                                                                         m[
                                                                             'display_name']),
                                                                     leading: CircleAvatar(
-                                                                        child: Text(_initial(
-                                                                            m['display_name']))),
+                                                                        child: Text(_initial(m[
+                                                                            'display_name']))),
                                                                     title: Text(m[
                                                                         'display_name']),
                                                                     subtitle: Text(m['role'] ==
@@ -596,19 +598,19 @@ class _StoryPhotoState extends State<_StoryPhoto> {
   int _attempt = 0;
 
   @override
-  Widget build(BuildContext context) => Image.network(
-      widget.api.url(widget.path).toString(),
-      key: ValueKey(_attempt),
-      headers: widget.headers,
-      fit: BoxFit.cover,
-      loadingBuilder: (context, child, progress) => progress == null
-          ? child
-          : const Center(child: CircularProgressIndicator()),
-      errorBuilder: (_, __, ___) => Center(
-          child: TextButton.icon(
-              onPressed: () => setState(() => _attempt++),
-              icon: const Icon(Icons.refresh),
-              label: const Text('Tentar carregar a foto'))));
+  Widget build(BuildContext context) =>
+      Image.network(widget.api.url(widget.path).toString(),
+          key: ValueKey(_attempt),
+          headers: widget.headers,
+          fit: BoxFit.cover,
+          loadingBuilder: (context, child, progress) => progress == null
+              ? child
+              : const Center(child: CircularProgressIndicator()),
+          errorBuilder: (_, __, ___) => Center(
+              child: TextButton.icon(
+                  onPressed: () => setState(() => _attempt++),
+                  icon: const Icon(Icons.refresh),
+                  label: const Text('Tentar carregar a foto'))));
 }
 
 class _StoryCard extends StatefulWidget {
@@ -703,8 +705,7 @@ class _StoryCardState extends State<_StoryCard> {
     if (confirmed != true || !mounted) return;
     setState(() => busy = true);
     try {
-      await widget.api
-          .request('DELETE', '/v1/stories/${widget.story['id']}');
+      await widget.api.request('DELETE', '/v1/stories/${widget.story['id']}');
       widget.onDeleted?.call();
     } catch (e) {
       if (mounted)
@@ -878,8 +879,8 @@ class _StoryViewerState extends State<StoryViewer> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-      appBar: AppBar(
-          title: Text('Publicação ${index + 1} de ${stories.length}')),
+      appBar:
+          AppBar(title: Text('Publicação ${index + 1} de ${stories.length}')),
       body: Column(children: [
         Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -894,9 +895,8 @@ class _StoryViewerState extends State<StoryViewer> {
                   icon: const Icon(Icons.chevron_left)),
               Expanded(
                   child: LinearProgressIndicator(
-                      value: stories.isEmpty
-                          ? 0
-                          : (index + 1) / stories.length)),
+                      value:
+                          stories.isEmpty ? 0 : (index + 1) / stories.length)),
               IconButton(
                   tooltip: 'Próxima publicação',
                   onPressed: index + 1 >= stories.length

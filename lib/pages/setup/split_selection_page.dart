@@ -576,8 +576,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                       if (rootContext != null && rootContext.mounted) {
                         ScaffoldMessenger.of(rootContext).showSnackBar(
                           const SnackBar(
-                              content:
-                                  Text('Treino adicionado com sucesso! ✓')),
+                              content: Text('Treino adicionado com sucesso! ')),
                         );
                       }
 
@@ -636,8 +635,8 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
         context: context,
         builder: (ctx) => AlertDialog(
           backgroundColor: context.cardColor,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.lg)),
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadii.lg)),
           title: const Text('Restaurar Backup?'),
           content: const Text(
             'ATENÇÃO: Isso irá substituir todos os dados atuais do aplicativo pelo arquivo selecionado. Esta ação não pode ser desfeita.',
@@ -763,8 +762,8 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
         builder: (context, setState) {
           return AlertDialog(
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.lg)),
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppRadii.lg)),
             title: Row(
               children: [
                 Icon(
@@ -829,7 +828,8 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                                   foregroundColor: AppColors.primaryLight,
                                   elevation: 0,
                                   shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(AppRadii.md)),
+                                      borderRadius:
+                                          BorderRadius.circular(AppRadii.md)),
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 12),
                                 ),
@@ -883,7 +883,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(
                                       content: Text(
-                                          'Instruções para a IA copiadas! Cole no ChatGPT/Claude. ✓'),
+                                          'Instruções para a IA copiadas! Cole no ChatGPT/Claude. '),
                                       duration: Duration(seconds: 3),
                                     ),
                                   );
@@ -891,7 +891,8 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                               },
                               style: OutlinedButton.styleFrom(
                                 shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(AppRadii.md)),
+                                    borderRadius:
+                                        BorderRadius.circular(AppRadii.md)),
                                 side: BorderSide(color: context.divider),
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 12),
@@ -1002,10 +1003,12 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: AppColors.primaryLight.withValues(alpha: 0.1),
+                            color:
+                                AppColors.primaryLight.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(AppRadii.sm),
                             border: Border.all(
-                                color: AppColors.primaryLight.withValues(alpha: 0.3)),
+                                color: AppColors.primaryLight
+                                    .withValues(alpha: 0.3)),
                           ),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1077,7 +1080,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                                           .showSnackBar(
                                         const SnackBar(
                                           content: Text(
-                                              'Treino formatado com sucesso! ✓'),
+                                              'Treino formatado com sucesso! '),
                                         ),
                                       );
                                     } catch (e) {
@@ -1095,7 +1098,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                                               .showSnackBar(
                                             const SnackBar(
                                               content: Text(
-                                                  'IA indisponível. Treino importado localmente via Heurística! ⚡'),
+                                                  'IA indisponível. Treino importado localmente via Heurística! '),
                                             ),
                                           );
                                         }
@@ -1139,14 +1142,16 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 20, vertical: 12),
                               shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(AppRadii.md)),
+                                  borderRadius:
+                                      BorderRadius.circular(AppRadii.md)),
                             ),
                             child: isLoading
                                 ? const SizedBox(
                                     width: 16,
                                     height: 16,
                                     child: CircularProgressIndicator(
-                                        strokeWidth: 2, color: AppColors.onPrimary),
+                                        strokeWidth: 2,
+                                        color: AppColors.onPrimary),
                                   )
                                 : const Row(
                                     mainAxisSize: MainAxisSize.min,

@@ -55,7 +55,8 @@ class NotificationService {
   }
 
   Future<void> showRestEnded() async {
-    showNotification('Descanso Concluído! 🔥', 'Hora de meter marcha na próxima série!');
+    showNotification(
+        'Descanso Concluído! ', 'Hora de meter marcha na próxima série!');
   }
 
   Future<void> scheduleRestEndedNotification(int secondsDelay) async {

@@ -55,14 +55,12 @@ class RelativeStrengthCard extends StatelessWidget {
 
       double factor = 1.0;
 
-      final isLeg =
-          muscle == 'Quadríceps' ||
+      final isLeg = muscle == 'Quadríceps' ||
           muscle == 'Posterior' ||
           muscle == 'Panturrilha' ||
           muscle == 'Perna';
 
-      final isMachine =
-          equip == 'máquina' ||
+      final isMachine = equip == 'máquina' ||
           equip == 'maquina' ||
           equip == 'aparelho' ||
           equip == 'articulado' ||
@@ -73,8 +71,7 @@ class RelativeStrengthCard extends StatelessWidget {
           nameLower.contains('leg press') ||
           nameLower.contains('hack');
 
-      final isCableOrSmith =
-          equip == 'cabo' ||
+      final isCableOrSmith = equip == 'cabo' ||
           equip == 'smith' ||
           equip == 'polia' ||
           nameLower.contains('cabo') ||
@@ -108,15 +105,12 @@ class RelativeStrengthCard extends StatelessWidget {
       }
     }
 
-    final double peitoRatio = userWeight > 0
-        ? (best1RMPerGroup['Peito']! / userWeight)
-        : 0.0;
-    final double costasRatio = userWeight > 0
-        ? (best1RMPerGroup['Costas']! / userWeight)
-        : 0.0;
-    final double pernaRatio = userWeight > 0
-        ? (best1RMPerGroup['Perna']! / userWeight)
-        : 0.0;
+    final double peitoRatio =
+        userWeight > 0 ? (best1RMPerGroup['Peito']! / userWeight) : 0.0;
+    final double costasRatio =
+        userWeight > 0 ? (best1RMPerGroup['Costas']! / userWeight) : 0.0;
+    final double pernaRatio =
+        userWeight > 0 ? (best1RMPerGroup['Perna']! / userWeight) : 0.0;
 
     double getGroupScore(double ratio, List<double> thresholds) {
       if (ratio <= 0.0) return 1.0;
@@ -176,10 +170,10 @@ class RelativeStrengthCard extends StatelessWidget {
     final ratioProgress = isMaxLevel
         ? 1.0
         : (nextLevelScore > prevLevelScore
-              ? ((overallScore - prevLevelScore) /
-                        (nextLevelScore - prevLevelScore))
-                    .clamp(0.0, 1.0)
-              : 1.0);
+            ? ((overallScore - prevLevelScore) /
+                    (nextLevelScore - prevLevelScore))
+                .clamp(0.0, 1.0)
+            : 1.0);
 
     return GestureDetector(
       onTap: () {
@@ -274,7 +268,7 @@ class RelativeStrengthCard extends StatelessWidget {
                   ),
                   if (isMaxLevel)
                     const Text(
-                      'Nível Máximo Atingido 👑',
+                      'Nível Máximo Atingido ',
                       style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
@@ -482,9 +476,8 @@ class RelativeStrengthCard extends StatelessWidget {
             margin: const EdgeInsets.symmetric(vertical: 6),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: isActive
-                  ? color.withValues(alpha: 0.08)
-                  : Colors.transparent,
+              color:
+                  isActive ? color.withValues(alpha: 0.08) : Colors.transparent,
               borderRadius: BorderRadius.circular(AppRadii.md),
               border: Border.all(
                 color: isActive ? color : context.divider,
@@ -666,7 +659,9 @@ class RelativeStrengthCard extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 8),
-                      Divider(height: 1, color: AppColors.onPrimary.withValues(alpha: 0.10)),
+                      Divider(
+                          height: 1,
+                          color: AppColors.onPrimary.withValues(alpha: 0.10)),
                       const SizedBox(height: 8),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -679,7 +674,8 @@ class RelativeStrengthCard extends StatelessWidget {
                                   'Peito',
                                   style: TextStyle(
                                     fontSize: 9,
-                                    color: AppColors.onPrimary.withValues(alpha: 0.6),
+                                    color: AppColors.onPrimary
+                                        .withValues(alpha: 0.6),
                                   ),
                                 ),
                                 Text(
@@ -700,7 +696,8 @@ class RelativeStrengthCard extends StatelessWidget {
                                   'Costas',
                                   style: TextStyle(
                                     fontSize: 9,
-                                    color: AppColors.onPrimary.withValues(alpha: 0.6),
+                                    color: AppColors.onPrimary
+                                        .withValues(alpha: 0.6),
                                   ),
                                 ),
                                 Text(
@@ -721,7 +718,8 @@ class RelativeStrengthCard extends StatelessWidget {
                                   'Perna',
                                   style: TextStyle(
                                     fontSize: 9,
-                                    color: AppColors.onPrimary.withValues(alpha: 0.6),
+                                    color: AppColors.onPrimary
+                                        .withValues(alpha: 0.6),
                                   ),
                                 ),
                                 Text(
@@ -753,7 +751,8 @@ class RelativeStrengthCard extends StatelessWidget {
                   title: 'Intermediário (Nível 2)',
                   subtitle: 'Base sólida de força',
                   range: 'Nível 2 a 3',
-                  details: 'Peito: 0.5x - 0.9x | Costas: 0.5x - 0.8x | Perna: 0.8x - 1.3x',
+                  details:
+                      'Peito: 0.5x - 0.9x | Costas: 0.5x - 0.8x | Perna: 0.8x - 1.3x',
                   color: AppColors.primaryLight,
                   isActive: overallScore >= 2.0 && overallScore < 3.0,
                   levelNum: '2',
@@ -762,7 +761,8 @@ class RelativeStrengthCard extends StatelessWidget {
                   title: 'Avançado (Nível 3)',
                   subtitle: 'Nível de força expressivo',
                   range: 'Nível 3 a 4',
-                  details: 'Peito: 0.9x - 1.3x | Costas: 0.8x - 1.2x | Perna: 1.3x - 1.8x',
+                  details:
+                      'Peito: 0.9x - 1.3x | Costas: 0.8x - 1.2x | Perna: 1.3x - 1.8x',
                   color: AppColors.success,
                   isActive: overallScore >= 3.0 && overallScore < 4.0,
                   levelNum: '3',

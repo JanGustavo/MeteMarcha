@@ -47,9 +47,11 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
     // Também escuta via IsolatePort para contornar suspensão do platform channel
     _overlayPort = ReceivePort();
     IsolateNameServer.removePortNameMapping('workout_overlay_port');
-    IsolateNameServer.registerPortWithName(_overlayPort!.sendPort, 'workout_overlay_port');
+    IsolateNameServer.registerPortWithName(
+        _overlayPort!.sendPort, 'workout_overlay_port');
     _overlayPort!.listen((event) {
-      debugPrint('[OverlayControlPanel] Recebeu estado via IsolatePort: $event');
+      debugPrint(
+          '[OverlayControlPanel] Recebeu estado via IsolatePort: $event');
       _processStateUpdate(event);
     });
   }
@@ -99,7 +101,8 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
       debugPrint('[OverlayControlPanel] Enviando acao via IsolatePort: $type');
       sendPort.send(msg);
     } else {
-      debugPrint('[OverlayControlPanel] IsolatePort nao encontrado, enviando via shareData: $type');
+      debugPrint(
+          '[OverlayControlPanel] IsolatePort nao encontrado, enviando via shareData: $type');
     }
 
     // Sempre envia via shareData para manter compatibilidade e redundância
@@ -226,10 +229,12 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                     behavior: HitTestBehavior.translucent,
                     onPanUpdate: (details) async {
                       try {
-                        final position = await FlutterOverlayWindow.getOverlayPosition();
+                        final position =
+                            await FlutterOverlayWindow.getOverlayPosition();
                         final double newX = position.x + details.delta.dx;
                         final double newY = position.y + details.delta.dy;
-                        await FlutterOverlayWindow.moveOverlay(OverlayPosition(newX, newY));
+                        await FlutterOverlayWindow.moveOverlay(
+                            OverlayPosition(newX, newY));
                       } catch (e) {
                         debugPrint('Erro ao mover overlay: $e');
                       }
@@ -249,10 +254,8 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                                   shape: BoxShape.circle,
                                 ),
                                 child: const Center(
-                                  child: Text(
-                                    '🎵',
-                                    style: TextStyle(fontSize: 12, color: AppColors.onPrimary),
-                                  ),
+                                  child: Icon(Icons.music_note_rounded,
+                                      size: 14, color: AppColors.onPrimary),
                                 ),
                               ),
                               const SizedBox(width: 8),
@@ -272,7 +275,8 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                             children: [
                               IconButton(
                                 onPressed: _minimize,
-                                icon: Icon(Icons.remove, color: context.onSurface, size: 18),
+                                icon: Icon(Icons.remove,
+                                    color: context.onSurface, size: 18),
                                 padding: EdgeInsets.zero,
                                 constraints: const BoxConstraints(),
                               ),
@@ -285,7 +289,8 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                                     debugPrint('Erro ao fechar overlay: $e');
                                   }
                                 },
-                                icon: const Icon(Icons.close, color: AppColors.primaryLight, size: 18),
+                                icon: const Icon(Icons.close,
+                                    color: AppColors.primaryLight, size: 18),
                                 padding: EdgeInsets.zero,
                                 constraints: const BoxConstraints(),
                               ),
@@ -306,7 +311,8 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                     },
                     child: Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 12),
                       decoration: BoxDecoration(
                         color: AppColors.onPrimary.withValues(alpha: 0.05),
                         borderRadius: BorderRadius.circular(AppRadii.lg),
@@ -335,7 +341,8 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                                 Text(
                                   'Série Atual: $currentSerie',
                                   style: TextStyle(
-                                    color: AppColors.onPrimary.withValues(alpha: 0.5),
+                                    color: AppColors.onPrimary
+                                        .withValues(alpha: 0.5),
                                     fontSize: 11,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -344,7 +351,9 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                             ),
                           ),
                           Icon(
-                            showExerciseList ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                            showExerciseList
+                                ? Icons.keyboard_arrow_up
+                                : Icons.keyboard_arrow_down,
                             color: AppColors.primary,
                             size: 20,
                           ),
@@ -373,11 +382,14 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                                 ),
                               )
                             : ListView.builder(
-                                padding: const EdgeInsets.symmetric(vertical: 8),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 8),
                                 itemCount: exercises.length,
                                 itemBuilder: (context, index) {
                                   final isCurrent = index == exerciseIndex;
-                                  final isCompleted = index < exercisesCompleted.length && exercisesCompleted[index];
+                                  final isCompleted =
+                                      index < exercisesCompleted.length &&
+                                          exercisesCompleted[index];
                                   return ListTile(
                                     dense: true,
                                     title: Text(
@@ -385,15 +397,20 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                                       style: TextStyle(
                                         color: isCurrent
                                             ? AppColors.primary
-                                            : AppColors.onPrimary.withValues(alpha: 0.8),
-                                        fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
+                                            : AppColors.onPrimary
+                                                .withValues(alpha: 0.8),
+                                        fontWeight: isCurrent
+                                            ? FontWeight.bold
+                                            : FontWeight.normal,
                                       ),
                                     ),
                                     trailing: isCompleted
-                                        ? const Icon(Icons.check_circle, color: AppColors.success, size: 16)
+                                        ? const Icon(Icons.check_circle,
+                                            color: AppColors.success, size: 16)
                                         : null,
                                     onTap: () {
-                                      _sendAction('select_exercise', {'index': index});
+                                      _sendAction(
+                                          'select_exercise', {'index': index});
                                       setState(() {
                                         showExerciseList = false;
                                       });
@@ -407,247 +424,283 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                     // Área de Carga e Repetição
                     Expanded(
                       child: Row(
-                      children: [
-                        // Carga (Peso)
-                        Expanded(
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: AppColors.onPrimary.withValues(alpha: 0.02),
-                              borderRadius: BorderRadius.circular(AppRadii.lg),
-                              border: Border.all(
-                                color: AppColors.onPrimary.withValues(alpha: 0.02),
-                              ),
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  'Peso (kg)',
-                                  style: TextStyle(color: context.onSurface, fontSize: 11),
-                                ),
-                                const SizedBox(height: 6),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    GestureDetector(
-                                      onTap: () {
-                                        setState(() {
-                                          if (weight >= 0.5) weight -= 0.5;
-                                        });
-                                      },
-                                      child: Container(
-                                        padding: const EdgeInsets.all(4),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.onPrimary.withValues(alpha: 0.08),
-                                          shape: BoxShape.circle,
-                                        ),
-                                        child: const Icon(Icons.remove, color: AppColors.onPrimary, size: 14),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Text(
-                                      '${weight.toStringAsFixed(1)} kg',
-                                      style: const TextStyle(
-                                        color: AppColors.onPrimary,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    GestureDetector(
-                                      onTap: () {
-                                        setState(() {
-                                          weight += 0.5;
-                                        });
-                                      },
-                                      child: Container(
-                                        padding: const EdgeInsets.all(4),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.onPrimary.withValues(alpha: 0.08),
-                                          shape: BoxShape.circle,
-                                        ),
-                                        child: const Icon(Icons.add, color: AppColors.onPrimary, size: 14),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-
-                        // Repetições
-                        Expanded(
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: AppColors.onPrimary.withValues(alpha: 0.02),
-                              borderRadius: BorderRadius.circular(AppRadii.lg),
-                              border: Border.all(
-                                color: AppColors.onPrimary.withValues(alpha: 0.02),
-                              ),
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  'Repetições',
-                                  style: TextStyle(color: context.onSurface, fontSize: 11),
-                                ),
-                                const SizedBox(height: 6),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    GestureDetector(
-                                      onTap: () {
-                                        setState(() {
-                                          if (reps > 1) reps--;
-                                        });
-                                      },
-                                      child: Container(
-                                        padding: const EdgeInsets.all(4),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.onPrimary.withValues(alpha: 0.08),
-                                          shape: BoxShape.circle,
-                                        ),
-                                        child: const Icon(Icons.remove, color: AppColors.onPrimary, size: 14),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 10),
-                                    Text(
-                                      '$reps',
-                                      style: const TextStyle(
-                                        color: AppColors.onPrimary,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 10),
-                                    GestureDetector(
-                                      onTap: () {
-                                        setState(() {
-                                          reps++;
-                                        });
-                                      },
-                                      child: Container(
-                                        padding: const EdgeInsets.all(4),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.onPrimary.withValues(alpha: 0.08),
-                                          shape: BoxShape.circle,
-                                        ),
-                                        child: const Icon(Icons.add, color: AppColors.onPrimary, size: 14),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-
-                  // Rest Timer status bar se ativo
-                  if (isResting)
-                    Container(
-                      margin: const EdgeInsets.only(bottom: 12),
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: AppColors.success.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(AppRadii.sm),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Text(
-                            '⏳ Descanso: ',
-                            style: TextStyle(color: AppColors.success, fontSize: 12, fontWeight: FontWeight.bold),
+                          // Carga (Peso)
+                          Expanded(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 8),
+                              decoration: BoxDecoration(
+                                color:
+                                    AppColors.onPrimary.withValues(alpha: 0.02),
+                                borderRadius:
+                                    BorderRadius.circular(AppRadii.lg),
+                                border: Border.all(
+                                  color: AppColors.onPrimary
+                                      .withValues(alpha: 0.02),
+                                ),
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    'Peso (kg)',
+                                    style: TextStyle(
+                                        color: context.onSurface, fontSize: 11),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      GestureDetector(
+                                        onTap: () {
+                                          setState(() {
+                                            if (weight >= 0.5) weight -= 0.5;
+                                          });
+                                        },
+                                        child: Container(
+                                          padding: const EdgeInsets.all(4),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.onPrimary
+                                                .withValues(alpha: 0.08),
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: const Icon(Icons.remove,
+                                              color: AppColors.onPrimary,
+                                              size: 14),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        '${weight.toStringAsFixed(1)} kg',
+                                        style: const TextStyle(
+                                          color: AppColors.onPrimary,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 6),
+                                      GestureDetector(
+                                        onTap: () {
+                                          setState(() {
+                                            weight += 0.5;
+                                          });
+                                        },
+                                        child: Container(
+                                          padding: const EdgeInsets.all(4),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.onPrimary
+                                                .withValues(alpha: 0.08),
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: const Icon(Icons.add,
+                                              color: AppColors.onPrimary,
+                                              size: 14),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
-                          Text(
-                            '${timerSeconds}s restantes',
-                            style: const TextStyle(color: AppColors.onPrimary, fontSize: 12, fontWeight: FontWeight.bold),
-                          ),
-                          const Spacer(),
-                          GestureDetector(
-                            onTap: () {
-                              _sendAction('stop_rest_timer');
-                            },
-                            child: const Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 4),
-                              child: Icon(
-                                Icons.close,
-                                color: AppColors.primaryLight,
-                                size: 16,
+                          const SizedBox(width: 8),
+
+                          // Repetições
+                          Expanded(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 8),
+                              decoration: BoxDecoration(
+                                color:
+                                    AppColors.onPrimary.withValues(alpha: 0.02),
+                                borderRadius:
+                                    BorderRadius.circular(AppRadii.lg),
+                                border: Border.all(
+                                  color: AppColors.onPrimary
+                                      .withValues(alpha: 0.02),
+                                ),
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    'Repetições',
+                                    style: TextStyle(
+                                        color: context.onSurface, fontSize: 11),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      GestureDetector(
+                                        onTap: () {
+                                          setState(() {
+                                            if (reps > 1) reps--;
+                                          });
+                                        },
+                                        child: Container(
+                                          padding: const EdgeInsets.all(4),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.onPrimary
+                                                .withValues(alpha: 0.08),
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: const Icon(Icons.remove,
+                                              color: AppColors.onPrimary,
+                                              size: 14),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Text(
+                                        '$reps',
+                                        style: const TextStyle(
+                                          color: AppColors.onPrimary,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 10),
+                                      GestureDetector(
+                                        onTap: () {
+                                          setState(() {
+                                            reps++;
+                                          });
+                                        },
+                                        child: Container(
+                                          padding: const EdgeInsets.all(4),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.onPrimary
+                                                .withValues(alpha: 0.08),
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: const Icon(Icons.add,
+                                              color: AppColors.onPrimary,
+                                              size: 14),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
                               ),
                             ),
                           ),
                         ],
                       ),
                     ),
+                    const SizedBox(height: 12),
 
-                  // Botões de Ação
-                  Row(
-                    children: [
-                      // Salvar Série
-                      Expanded(
-                        child: ElevatedButton.icon(
-                          onPressed: () {
-                            debugPrint('[OverlayControlPanel] Clique em SALVAR SÉRIE - peso: $weight, reps: $reps');
-                            _sendAction('save_series', {'peso': weight, 'reps': reps});
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.success,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppRadii.md),
+                    // Rest Timer status bar se ativo
+                    if (isResting)
+                      Container(
+                        margin: const EdgeInsets.only(bottom: 12),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: AppColors.success.withValues(alpha: 0.15),
+                          borderRadius: BorderRadius.circular(AppRadii.sm),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Text(
+                              '⏳ Descanso: ',
+                              style: TextStyle(
+                                  color: AppColors.success,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold),
                             ),
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                          ),
-                          icon: const Icon(Icons.check, color: AppColors.onPrimary, size: 16),
-                          label: const Text(
-                            'SALVAR SÉRIE',
-                            style: TextStyle(
-                              color: AppColors.onPrimary,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w900,
+                            Text(
+                              '${timerSeconds}s restantes',
+                              style: const TextStyle(
+                                  color: AppColors.onPrimary,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold),
+                            ),
+                            const Spacer(),
+                            GestureDetector(
+                              onTap: () {
+                                _sendAction('stop_rest_timer');
+                              },
+                              child: const Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 4),
+                                child: Icon(
+                                  Icons.close,
+                                  color: AppColors.primaryLight,
+                                  size: 16,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                    // Botões de Ação
+                    Row(
+                      children: [
+                        // Salvar Série
+                        Expanded(
+                          child: ElevatedButton.icon(
+                            onPressed: () {
+                              debugPrint(
+                                  '[OverlayControlPanel] Clique em SALVAR SÉRIE - peso: $weight, reps: $reps');
+                              _sendAction('save_series',
+                                  {'peso': weight, 'reps': reps});
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.success,
+                              shape: RoundedRectangleBorder(
+                                borderRadius:
+                                    BorderRadius.circular(AppRadii.md),
+                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                            ),
+                            icon: const Icon(Icons.check,
+                                color: AppColors.onPrimary, size: 16),
+                            label: const Text(
+                              'SALVAR SÉRIE',
+                              style: TextStyle(
+                                color: AppColors.onPrimary,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w900,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
+                        const SizedBox(width: 8),
 
-                      // Próximo
-                      Expanded(
-                        child: ElevatedButton.icon(
-                          onPressed: () {
-                            debugPrint('[OverlayControlPanel] Clique em PRÓXIMO');
-                            _sendAction('next_exercise');
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primary,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppRadii.md),
+                        // Próximo
+                        Expanded(
+                          child: ElevatedButton.icon(
+                            onPressed: () {
+                              debugPrint(
+                                  '[OverlayControlPanel] Clique em PRÓXIMO');
+                              _sendAction('next_exercise');
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.primary,
+                              shape: RoundedRectangleBorder(
+                                borderRadius:
+                                    BorderRadius.circular(AppRadii.md),
+                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 12),
                             ),
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                          ),
-                          icon: const Icon(Icons.arrow_forward, color: AppColors.onPrimary, size: 16),
-                          label: const Text(
-                            'PRÓXIMO',
-                            style: TextStyle(
-                              color: AppColors.onPrimary,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w900,
+                            icon: const Icon(Icons.arrow_forward,
+                                color: AppColors.onPrimary, size: 16),
+                            label: const Text(
+                              'PRÓXIMO',
+                              style: TextStyle(
+                                color: AppColors.onPrimary,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w900,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                ],
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                  ],
 
                   // Clique para abrir o app completo
                   GestureDetector(

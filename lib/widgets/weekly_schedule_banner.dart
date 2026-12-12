@@ -67,13 +67,13 @@ class WeeklyScheduleBanner extends ConsumerWidget {
                 final String notificationTitle;
                 final String notificationMessage;
                 if (hasWorkout) {
-                  notificationTitle = 'Dia de Treinar! 💪';
+                  notificationTitle = 'Dia de Treinar! ';
                   notificationMessage =
-                      '$diaSemanaHoje é dia de treinar ${assignedDay.nome}, vamos dar aquele gás? 🔥';
+                      '$diaSemanaHoje é dia de treinar ${assignedDay.nome}, vamos dar aquele gás? ';
                 } else {
-                  notificationTitle = 'Dia de Descanso! 💧';
+                  notificationTitle = 'Dia de Descanso! ';
                   notificationMessage =
-                      '$diaSemanaHoje é dia de descanso, mas não esqueça de beber água! 💧';
+                      '$diaSemanaHoje é dia de descanso, mas não esqueça de beber água! ';
                 }
 
                 // Dispara a notificação nativa do navegador exatamente uma vez por dia
@@ -249,7 +249,7 @@ class WeeklyScheduleBanner extends ConsumerWidget {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text(
-                                    'Hoje é dia de descanso! Aproveite para se recuperar. 😴'),
+                                    'Hoje é dia de descanso! Aproveite para se recuperar. '),
                                 duration: Duration(seconds: 2),
                               ),
                             );

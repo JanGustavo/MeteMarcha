@@ -42,7 +42,8 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                 );
               }
             },
-            child: const Text('Excluir', style: TextStyle(color: AppColors.primaryLight)),
+            child: const Text('Excluir',
+                style: TextStyle(color: AppColors.primaryLight)),
           ),
         ],
       ),
@@ -206,7 +207,7 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                               ),
                               SizedBox(width: 4),
                               Text(
-                                'Meta Atingida! 🎉',
+                                'Meta Atingida! ',
                                 style: TextStyle(
                                   fontSize: 11,
                                   color: AppColors.success,
@@ -305,23 +306,22 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                             });
                           }
                         },
-                        items:
-                            [
-                                  'Todos',
-                                  'Esteira',
-                                  'Bicicleta',
-                                  'Escada',
-                                  'Elíptico',
-                                  'Corrida de Rua',
-                                  'Outro',
-                                ]
-                                .map(
-                                  (t) => DropdownMenuItem(
-                                    value: t,
-                                    child: Text(t),
-                                  ),
-                                )
-                                .toList(),
+                        items: [
+                          'Todos',
+                          'Esteira',
+                          'Bicicleta',
+                          'Escada',
+                          'Elíptico',
+                          'Corrida de Rua',
+                          'Outro',
+                        ]
+                            .map(
+                              (t) => DropdownMenuItem(
+                                value: t,
+                                child: Text(t),
+                              ),
+                            )
+                            .toList(),
                       ),
                     ),
                   ),
@@ -353,22 +353,21 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                             });
                           }
                         },
-                        items:
-                            [
-                                  'Data (Mais recente)',
-                                  'Data (Mais antiga)',
-                                  'Duração (Maior)',
-                                  'Duração (Menor)',
-                                  'Distância (Maior)',
-                                  'Calorias (Maior)',
-                                ]
-                                .map(
-                                  (o) => DropdownMenuItem(
-                                    value: o,
-                                    child: Text(o),
-                                  ),
-                                )
-                                .toList(),
+                        items: [
+                          'Data (Mais recente)',
+                          'Data (Mais antiga)',
+                          'Duração (Maior)',
+                          'Duração (Menor)',
+                          'Distância (Maior)',
+                          'Calorias (Maior)',
+                        ]
+                            .map(
+                              (o) => DropdownMenuItem(
+                                value: o,
+                                child: Text(o),
+                              ),
+                            )
+                            .toList(),
                       ),
                     ),
                   ),
@@ -383,8 +382,8 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                   padding: const EdgeInsets.symmetric(vertical: 32),
                   child: Text(
                     _selectedTypeFilter == 'Todos'
-                        ? 'Nenhum treino de cárdio registrado ainda. 🏃'
-                        : 'Nenhum treino de $_selectedTypeFilter registrado. 🏃',
+                        ? 'Nenhum treino de cárdio registrado ainda. '
+                        : 'Nenhum treino de $_selectedTypeFilter registrado. ',
                   ),
                 ),
               )
@@ -398,9 +397,8 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                   final date = DateTime.tryParse(c.data) ?? DateTime.now();
                   final minutes = c.duracaoSegundos ~/ 60;
                   final seconds = c.duracaoSegundos % 60;
-                  final timeStr = minutes > 0
-                      ? '${minutes}m ${seconds}s'
-                      : '${seconds}s';
+                  final timeStr =
+                      minutes > 0 ? '${minutes}m ${seconds}s' : '${seconds}s';
 
                   IconData typeIcon;
                   switch (c.tipo) {

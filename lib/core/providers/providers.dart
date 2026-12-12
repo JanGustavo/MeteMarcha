@@ -84,7 +84,6 @@ final completedSessionsProvider = StreamProvider<List<WorkoutSession>>(
   (ref) => ref.watch(workoutDaoProvider).watchCompletedSessions(),
 );
 
-
 /// Sessão em andamento (null se não há nenhuma)
 final activeSessionProvider = StreamProvider<WorkoutSession?>(
   (ref) => ref.watch(workoutDaoProvider).watchActiveSession(),
@@ -132,7 +131,8 @@ enum ProgressGrouping {
   byMuscle,
 }
 
-final progressGroupingProvider = StateProvider<ProgressGrouping>((ref) => ProgressGrouping.byDay);
+final progressGroupingProvider =
+    StateProvider<ProgressGrouping>((ref) => ProgressGrouping.byDay);
 
 class ProgressReportData {
   final List<Exercise> allTrainedExercises;
@@ -169,7 +169,8 @@ final progressReportProvider = FutureProvider<ProgressReportData>((ref) async {
   final exerciseDao = ref.read(exerciseDaoProvider);
   for (final day in activeDays) {
     final dayExercises = await exerciseDao.getExercisesForDay(day.id);
-    final trainedDayExercises = dayExercises.where((e) => e.vezesFeito > 0).toList();
+    final trainedDayExercises =
+        dayExercises.where((e) => e.vezesFeito > 0).toList();
     if (trainedDayExercises.isNotEmpty) {
       groupedByDay[day] = trainedDayExercises;
       for (final ex in trainedDayExercises) {
@@ -179,9 +180,8 @@ final progressReportProvider = FutureProvider<ProgressReportData>((ref) async {
   }
 
   // Exercícios treinados que não estão em nenhum dia da divisão ativa
-  final exercisesWithoutDay = trained
-      .where((ex) => !exerciseIdsInActiveDays.contains(ex.id))
-      .toList();
+  final exercisesWithoutDay =
+      trained.where((ex) => !exerciseIdsInActiveDays.contains(ex.id)).toList();
 
   return ProgressReportData(
     allTrainedExercises: trained,
@@ -203,7 +203,8 @@ class MonthSessions {
   });
 }
 
-final monthlySessionsProvider = Provider<AsyncValue<List<MonthSessions>>>((ref) {
+final monthlySessionsProvider =
+    Provider<AsyncValue<List<MonthSessions>>>((ref) {
   final sessionsAsync = ref.watch(completedSessionsProvider);
   return sessionsAsync.when(
     data: (sessions) {
@@ -243,7 +244,8 @@ final workoutDaysMapProvider = StreamProvider<Map<int, WorkoutDay>>((ref) {
   });
 });
 
-final profilePhotoProvider = StateNotifierProvider<ProfilePhotoNotifier, String?>((ref) {
+final profilePhotoProvider =
+    StateNotifierProvider<ProfilePhotoNotifier, String?>((ref) {
   return ProfilePhotoNotifier();
 });
 
@@ -308,7 +310,8 @@ class ThemeModeNotifier extends StateNotifier<ThemeMode> {
   }
 }
 
-final themeModeProvider = StateNotifierProvider<ThemeModeNotifier, ThemeMode>((ref) {
+final themeModeProvider =
+    StateNotifierProvider<ThemeModeNotifier, ThemeMode>((ref) {
   return ThemeModeNotifier();
 });
 
@@ -323,7 +326,7 @@ final foregroundSessionControllerProvider = Provider<void>((ref) {
       final daysMap = daysMapAsync.value;
       final dayName = daysMap?[session.dayId]?.nome ?? 'Treino';
       ForegroundTaskService.start(
-        '🏋️ Mete Marcha',
+        ' Mete Marcha',
         'Treino ativo: $dayName',
       );
     }
@@ -398,7 +401,8 @@ final todayWorkoutProvider = Provider<AsyncValue<TodayWorkoutData>>((ref) {
 
               final assignedDay = workoutDays.firstWhere(
                 (d) => d.id == todaySchedule.dayId,
-                orElse: () => const WorkoutDay(id: -1, splitId: -1, letra: '', nome: ''),
+                orElse: () =>
+                    const WorkoutDay(id: -1, splitId: -1, letra: '', nome: ''),
               );
 
               final hasWorkout = assignedDay.id != -1;
@@ -406,14 +410,14 @@ final todayWorkoutProvider = Provider<AsyncValue<TodayWorkoutData>>((ref) {
                 return AsyncValue.data(TodayWorkoutData(
                   title: 'Treino de Hoje',
                   name: 'Treino ${assignedDay.letra}: ${assignedDay.nome}',
-                  status: 'Mete Marcha! 💪',
+                  status: 'Mete Marcha! ',
                   hasWorkout: true,
                 ));
               } else {
                 return AsyncValue.data(TodayWorkoutData(
                   title: 'Recuperação',
-                  name: 'Dia de Descanso 😴',
-                  status: 'Beber água! 💧',
+                  name: 'Dia de Descanso ',
+                  status: 'Beber água! ',
                   hasWorkout: false,
                 ));
               }
@@ -465,7 +469,8 @@ class RpeEnabledNotifier extends StateNotifier<bool> {
   }
 }
 
-final rpeEnabledProvider = StateNotifierProvider<RpeEnabledNotifier, bool>((ref) {
+final rpeEnabledProvider =
+    StateNotifierProvider<RpeEnabledNotifier, bool>((ref) {
   return RpeEnabledNotifier();
 });
 
@@ -490,7 +495,7 @@ class WeeklyCardioGoalNotifier extends StateNotifier<int> {
   }
 }
 
-final weeklyCardioGoalProvider = StateNotifierProvider<WeeklyCardioGoalNotifier, int>((ref) {
+final weeklyCardioGoalProvider =
+    StateNotifierProvider<WeeklyCardioGoalNotifier, int>((ref) {
   return WeeklyCardioGoalNotifier();
 });
-

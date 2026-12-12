@@ -1729,7 +1729,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(file.path)],
-          text: 'Mais um treino concluído! Mete Marcha! 🔥💪',
+          text: 'Mais um treino concluído! Mete Marcha! ',
         ),
       );
     } catch (e) {
@@ -1858,7 +1858,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              'Mais um treino pra conta, Mete Marcha! 🔥',
+                              'Mais um treino pra conta, Mete Marcha! ',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 13,
@@ -2015,7 +2015,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                           final durationMin = (_sessionSecs / 60).round();
                           final formattedVolume = _formatVolume(totalVolume);
                           final shareText =
-                              "Meteu Marcha! 🔥 $dayNameClean concluído: $uniqueExercises ${uniqueExercises == 1 ? 'exercício' : 'exercícios'} | $durationMin min | ${formattedVolume}kg totais. #MeteMarcha";
+                              "Meteu Marcha! $dayNameClean concluído: $uniqueExercises ${uniqueExercises == 1 ? 'exercício' : 'exercícios'} | $durationMin min | ${formattedVolume}kg totais. #MeteMarcha";
                           SharePlus.instance.share(
                             ShareParams(text: shareText),
                           );

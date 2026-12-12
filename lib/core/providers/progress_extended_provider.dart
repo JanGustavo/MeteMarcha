@@ -168,17 +168,17 @@ final musicChannels = [
   MusicChannel(
     name: 'Nightwave',
     url: 'sounds/synthwave.mp3',
-    genre: 'Synthwave / Vaporwave (Offline) 🌌',
+    genre: 'Synthwave / Vaporwave (Offline) ',
   ),
   MusicChannel(
     name: 'Fluid Beats',
     url: 'sounds/lofi.mp3',
-    genre: 'Chill / Lofi (Offline) ☕',
+    genre: 'Chill / Lofi (Offline) ',
   ),
   MusicChannel(
     name: 'Rock Heavy',
     url: 'sounds/rock.mp3',
-    genre: 'Heavy Metal / Hard Rock (Offline) 🎸',
+    genre: 'Heavy Metal / Hard Rock (Offline) ',
   ),
 ];
 
@@ -323,7 +323,7 @@ final automaticInsightsProvider = Provider<List<WorkoutInsight>>((ref) {
   if (completedSessions == 0) {
     insights.add(WorkoutInsight(
       text:
-          'Bem-vindo ao Mete Marcha! Inicie e conclua seu primeiro treino para começar a gerar insights automáticos de volume, recordes e consistência. 🚀',
+          'Bem-vindo ao Mete Marcha! Inicie e conclua seu primeiro treino para começar a gerar insights automáticos de volume, recordes e consistência. ',
       icon: Icons.rocket_launch_rounded,
       color: AppColors.info,
       type: 'neutral',
@@ -332,7 +332,7 @@ final automaticInsightsProvider = Provider<List<WorkoutInsight>>((ref) {
   } else if (completedSessions == 1) {
     insights.add(WorkoutInsight(
       text:
-          'Primeiro treino concluído! Excelente começo. Continue treinando para liberar as análises comparativas e recordes históricos. ⚡',
+          'Primeiro treino concluído! Excelente começo. Continue treinando para liberar as análises comparativas e recordes históricos. ',
       icon: Icons.celebration_rounded,
       color: AppColors.warning,
       type: 'positive',
@@ -602,7 +602,7 @@ final achievementsStatusProvider = Provider<List<AchievementStatus>>((ref) {
 
     if (unlockedLevelIndex == ach.levels.length - 1) {
       progress = 1.0;
-      nextTargetLabel = 'Concluído! 🏆';
+      nextTargetLabel = 'Concluído! ';
     } else {
       final nextLevelIndex = unlockedLevelIndex + 1;
       final nextLevel = ach.levels[nextLevelIndex];
