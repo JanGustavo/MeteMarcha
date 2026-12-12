@@ -776,7 +776,6 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                     isAiView
                         ? 'Formatar Treino com IA'
                         : 'Importar Treino (JSON)',
-                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                         fontWeight: FontWeight.bold, fontSize: 18),
                   ),
@@ -840,7 +839,6 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                                   style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.bold),
-                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                             ),
@@ -903,7 +901,6 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                                 'Copiar Prompt',
                                 style: TextStyle(
                                     fontSize: 12, color: context.onSurface),
-                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
                           ),

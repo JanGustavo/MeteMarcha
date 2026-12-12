@@ -139,8 +139,14 @@ class ProfileAchievementCard extends StatelessWidget {
                         fontSize: 10));
               }
               final remaining = ach.levels[nextIdx].value - status.currentValue;
-              return Text(
-                  'FALTAM ${_formatValue(remaining, ach.type).toUpperCase()}',
+              final amount = switch (ach.type) {
+                AchievementType.exercise1rm ||
+                AchievementType.totalVolumeTons ||
+                AchievementType.cardioDistanceKm =>
+                  remaining.toStringAsFixed(1),
+                _ => remaining.toInt().toString(),
+              };
+              return Text('FALTAM $amount',
                   maxLines: 1,
                   softWrap: false,
                   style: AppTextStyles.descriptor(context.onSurface,

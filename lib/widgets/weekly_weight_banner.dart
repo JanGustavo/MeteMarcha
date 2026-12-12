@@ -15,37 +15,45 @@ class WeeklyWeightBanner extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return MaterialBanner(
-      backgroundColor: context.surfaceColor,
-      padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
-      dividerColor: Colors.transparent,
-      leading: const Icon(Icons.monitor_weight_rounded,
-          color: AppColors.primary, size: 22),
-      content: Text(
-        'Peso desta semana ainda não registrado.',
-        style: TextStyle(color: context.onBackground, fontSize: 13),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => _showDialog(context, ref),
-          child: const Text('REGISTRAR'),
-        ),
-        TextButton(
-          onPressed: () {
-            ref.read(weeklyWeightSnoozedProvider.notifier).state = true;
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Lembre-me em 24 horas'),
-                duration: Duration(seconds: 3),
+    // Card padrao no fluxo (nao e MaterialBanner).
+    return Card(
+      margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+        child: Row(
+          children: [
+            CircleAvatar(
+              backgroundColor: context.surfaceColor,
+              child: Icon(Icons.monitor_weight_rounded,
+                  color: context.accent, size: 20),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                'Peso desta semana ainda não registrado.',
+                style: TextStyle(color: context.onBackground, fontSize: 13),
               ),
-            );
-          },
-          child: Text(
-            'LEMBRAR EM 24H',
-            style: TextStyle(color: context.onSurface),
-          ),
+            ),
+            TextButton(
+              onPressed: () => _showDialog(context, ref),
+              child: const Text('Registrar'),
+            ),
+            IconButton(
+              tooltip: 'Lembrar em 24 horas',
+              onPressed: () {
+                ref.read(weeklyWeightSnoozedProvider.notifier).state = true;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Lembre-me em 24 horas'),
+                    duration: Duration(seconds: 3),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.close_rounded, size: 20),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 

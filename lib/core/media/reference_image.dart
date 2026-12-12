@@ -20,6 +20,26 @@ class ReferenceImage extends StatelessWidget {
   const ReferenceImage({super.key, required this.encoded, this.height = 180});
   final String encoded;
   final double height;
+
+  Widget _placeholder(BuildContext context) => Container(
+        height: height,
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: context.surfaceColor,
+          borderRadius: BorderRadius.circular(AppRadii.lg),
+          border: Border.all(color: context.divider),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.image_outlined, size: 28, color: context.onSurface),
+            const SizedBox(height: 6),
+            Text('Imagem indisponível',
+                style: TextStyle(fontSize: 12, color: context.onSurface)),
+          ],
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     try {
@@ -29,9 +49,9 @@ class ReferenceImage extends StatelessWidget {
               height: height,
               width: double.infinity,
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const Text('Imagem indisponível')));
+              errorBuilder: (_, __, ___) => _placeholder(context)));
     } catch (_) {
-      return const Text('Imagem indisponível');
+      return _placeholder(context);
     }
   }
 }

@@ -5,12 +5,12 @@
 //
 // O arquivo app_database.g.dart é gerado automaticamente.
 
-
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import '../media/exercise_catalog.dart';
 import 'database_helper.dart'
     if (dart.library.js_interop) 'database_helper_web.dart';
+import '../utils/session_resume.dart';
 
 export 'package:drift/drift.dart' hide Column, Table;
 
@@ -24,8 +24,10 @@ part 'app_database.g.dart';
 /// O peso e as repetições ficam no ExerciseLog para preservar histórico.
 @DataClassName('Exercise')
 class Exercises extends Table {
-  TextColumn get trainingMode => text().withDefault(const Constant('musculacao'))();
-  TextColumn get measurementType => text().withDefault(const Constant('reps'))();
+  TextColumn get trainingMode =>
+      text().withDefault(const Constant('musculacao'))();
+  TextColumn get measurementType =>
+      text().withDefault(const Constant('reps'))();
   TextColumn get referenceImage => text().nullable()();
   IntColumn get id => integer().autoIncrement()();
 
@@ -41,11 +43,12 @@ class Exercises extends Table {
   /// Impacta o cálculo de volume: peso × reps × 2 quando lado = 'ambos'.
   BoolColumn get isUnilateral => boolean().withDefault(const Constant(false))();
 
-  /// Livre | Barra | Haltere | Cabo | Máquina | Peso Corporal | Smith  
+  /// Livre | Barra | Haltere | Cabo | Máquina | Peso Corporal | Smith
   TextColumn get equipamento => text().withDefault(const Constant('Livre'))();
 
   /// Tempo de descanso padrão em segundos (padrão 90s)
-  IntColumn get tempoDescansoSegundos => integer().withDefault(const Constant(90))();
+  IntColumn get tempoDescansoSegundos =>
+      integer().withDefault(const Constant(90))();
 
   /// Volume recomendado (ex: "3x12")
   TextColumn get volume => text().nullable()();
@@ -203,7 +206,8 @@ class Goals extends Table {
   TextColumn get id => text()();
   TextColumn get tipo => text()(); // "peso" | "carga"
   TextColumn get exercicioNome => text().nullable()();
-  IntColumn get exercicioId => integer().nullable().references(Exercises, #id)();
+  IntColumn get exercicioId =>
+      integer().nullable().references(Exercises, #id)();
   RealColumn get valorAlvo => real()();
   RealColumn get valorInicial => real().nullable()();
   TextColumn get dataCriacao => text()();
@@ -218,7 +222,7 @@ class Goals extends Table {
 class BodyMeasurements extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get data => text()(); // ISO 8601 ex: "2026-06-12"
-  
+
   // Health Connect aligned fields
   RealColumn get peso => real().nullable()();
   RealColumn get gorduraPercentual => real().nullable()();
@@ -244,7 +248,8 @@ class BodyMeasurements extends Table {
 class Cardios extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get data => text()(); // ISO 8601 ex: "2026-06-12T14:00:00"
-  TextColumn get tipo => text()(); // Esteira, Bicicleta, Escada, Elíptico, Corrida de Rua, Outro
+  TextColumn get tipo =>
+      text()(); // Esteira, Bicicleta, Escada, Elíptico, Corrida de Rua, Outro
   IntColumn get duracaoSegundos => integer()();
   RealColumn get distanciaKm => real().nullable()();
   IntColumn get calorias => integer().nullable()();
@@ -290,13 +295,22 @@ class ExerciseDao extends DatabaseAccessor<AppDatabase>
         result.add(exercise);
         continue;
       }
-      final reference = catalog.enrich({'nome': exercise.nome, 'equipamento': exercise.equipamento})['link'] as String?;
-      if (reference == null) { result.add(exercise); continue; }
-      final changed = await (update(exercises)..where((e) =>
-          e.id.equals(exercise.id) & (e.link.isNull() | e.link.equals(exercise.link ?? ''))))
+      final reference = catalog.enrich({
+        'nome': exercise.nome,
+        'equipamento': exercise.equipamento
+      })['link'] as String?;
+      if (reference == null) {
+        result.add(exercise);
+        continue;
+      }
+      final changed = await (update(exercises)
+            ..where((e) =>
+                e.id.equals(exercise.id) &
+                (e.link.isNull() | e.link.equals(exercise.link ?? ''))))
           .write(ExercisesCompanion(link: Value(reference)));
-      result.add(changed > 0 ? exercise.copyWith(link: Value(reference)) :
-          (await getById(exercise.id) ?? exercise));
+      result.add(changed > 0
+          ? exercise.copyWith(link: Value(reference))
+          : (await getById(exercise.id) ?? exercise));
     }
     return result;
   }
@@ -359,7 +373,14 @@ class ExerciseDao extends DatabaseAccessor<AppDatabase>
 }
 
 @DriftAccessor(
-  tables: [WorkoutSplits, WorkoutDays, WorkoutDayExercises, WorkoutSessions, ExerciseLogs, WeeklySchedules],
+  tables: [
+    WorkoutSplits,
+    WorkoutDays,
+    WorkoutDayExercises,
+    WorkoutSessions,
+    ExerciseLogs,
+    WeeklySchedules
+  ],
 )
 class WorkoutDao extends DatabaseAccessor<AppDatabase> with _$WorkoutDaoMixin {
   WorkoutDao(super.db);
@@ -402,7 +423,8 @@ class WorkoutDao extends DatabaseAccessor<AppDatabase> with _$WorkoutDaoMixin {
 
   Future<WorkoutDay?> getDayById(int? id) {
     if (id == null) return Future.value(null);
-    return (select(workoutDays)..where((d) => d.id.equals(id))).getSingleOrNull();
+    return (select(workoutDays)..where((d) => d.id.equals(id)))
+        .getSingleOrNull();
   }
 
   Future<int> insertDay(WorkoutDaysCompanion entry) =>
@@ -420,7 +442,8 @@ class WorkoutDao extends DatabaseAccessor<AppDatabase> with _$WorkoutDaoMixin {
     await (update(workoutSessions)..where((s) => s.id.equals(sessionId)))
         .write(WorkoutSessionsCompanion(
       status: const Value('concluido'),
-      duracaoSegundos: Value(durationSeconds),
+      // Teto defensivo: dias corridos nunca viram duracao de treino.
+      duracaoSegundos: Value(clampFinishedDuration(durationSeconds)),
     ));
   }
 
@@ -429,25 +452,33 @@ class WorkoutDao extends DatabaseAccessor<AppDatabase> with _$WorkoutDaoMixin {
         .write(const WorkoutSessionsCompanion(status: Value('cancelado')));
   }
 
-  Future<WorkoutSession?> getActiveSession() =>
-      (select(workoutSessions)..where((s) => s.status.equals('em_andamento'))..limit(1))
-          .getSingleOrNull();
+  Future<WorkoutSession?> getActiveSession() => (select(workoutSessions)
+        ..where((s) => s.status.equals('em_andamento'))
+        ..limit(1))
+      .getSingleOrNull();
 
-  Future<WorkoutSession?> getPreviousCompletedSession(int dayId, int currentSessionId) =>
+  Future<WorkoutSession?> getPreviousCompletedSession(
+          int dayId, int currentSessionId) =>
       (select(workoutSessions)
-            ..where((s) => s.dayId.equals(dayId) & s.status.equals('concluido') & s.id.equals(currentSessionId).not())
+            ..where((s) =>
+                s.dayId.equals(dayId) &
+                s.status.equals('concluido') &
+                s.id.equals(currentSessionId).not())
             ..orderBy([(s) => OrderingTerm.desc(s.data)])
             ..limit(1))
           .getSingleOrNull();
 
-  Stream<WorkoutSession?> watchActiveSession() =>
-      (select(workoutSessions)..where((s) => s.status.equals('em_andamento'))..limit(1))
-          .watchSingleOrNull();
+  Stream<WorkoutSession?> watchActiveSession() => (select(workoutSessions)
+        ..where((s) => s.status.equals('em_andamento'))
+        ..limit(1))
+      .watchSingleOrNull();
 
   Future<void> deleteSession(int sessionId) async {
     await transaction(() async {
-      await (delete(exerciseLogs)..where((l) => l.sessionId.equals(sessionId))).go();
-      await (delete(workoutSessions)..where((s) => s.id.equals(sessionId))).go();
+      await (delete(exerciseLogs)..where((l) => l.sessionId.equals(sessionId)))
+          .go();
+      await (delete(workoutSessions)..where((s) => s.id.equals(sessionId)))
+          .go();
     });
   }
 
@@ -463,7 +494,6 @@ class WorkoutDao extends DatabaseAccessor<AppDatabase> with _$WorkoutDaoMixin {
             ..orderBy([(s) => OrderingTerm.desc(s.data)]))
           .watch();
 
-
   Future<List<WorkoutSession>> getRecentSessions({int limit = 20}) =>
       (select(workoutSessions)
             ..orderBy([(s) => OrderingTerm.desc(s.data)])
@@ -472,22 +502,28 @@ class WorkoutDao extends DatabaseAccessor<AppDatabase> with _$WorkoutDaoMixin {
 
   Future<void> deleteSplit(int splitId) async {
     await transaction(() async {
-      final days = await (select(workoutDays)..where((d) => d.splitId.equals(splitId))).get();
+      final days = await (select(workoutDays)
+            ..where((d) => d.splitId.equals(splitId)))
+          .get();
       final dayIds = days.map((d) => d.id).toList();
 
       if (dayIds.isNotEmpty) {
         // Remove referências a estes dias no planejamento semanal
-        await (update(weeklySchedules)..where((s) => s.dayId.isIn(dayIds))).write(
+        await (update(weeklySchedules)..where((s) => s.dayId.isIn(dayIds)))
+            .write(
           const WeeklySchedulesCompanion(dayId: Value(null)),
         );
       }
 
       for (final day in days) {
         // Dissocia as sessões concluídas deste dia para preservá-las no histórico e calendário
-        await (update(workoutSessions)..where((s) => s.dayId.equals(day.id))).write(
+        await (update(workoutSessions)..where((s) => s.dayId.equals(day.id)))
+            .write(
           const WorkoutSessionsCompanion(dayId: Value(null)),
         );
-        await (delete(workoutDayExercises)..where((de) => de.dayId.equals(day.id))).go();
+        await (delete(workoutDayExercises)
+              ..where((de) => de.dayId.equals(day.id)))
+            .go();
         await (delete(workoutDays)..where((d) => d.id.equals(day.id))).go();
       }
       await (delete(workoutSplits)..where((s) => s.id.equals(splitId))).go();
@@ -504,13 +540,17 @@ class WorkoutDao extends DatabaseAccessor<AppDatabase> with _$WorkoutDaoMixin {
       } else if (type == 'ABCDE') {
         name = 'Divisão ABCDE (Avançado)';
       } else {
-        final existingCustom = await (select(workoutSplits)..where((s) => s.tipo.equals('CUSTOM'))).get();
+        final existingCustom = await (select(workoutSplits)
+              ..where((s) => s.tipo.equals('CUSTOM')))
+            .get();
         name = 'Personalizado ${existingCustom.length + 1}';
       }
 
       // Se já existir esse tipo (exceto CUSTOM), apenas ativa e retorna
       if (type != 'CUSTOM') {
-        final existing = await (select(workoutSplits)..where((s) => s.tipo.equals(type))).getSingleOrNull();
+        final existing = await (select(workoutSplits)
+              ..where((s) => s.tipo.equals(type)))
+            .getSingleOrNull();
         if (existing != null) {
           await setActiveSplit(existing.id);
           return existing.id;
@@ -518,7 +558,8 @@ class WorkoutDao extends DatabaseAccessor<AppDatabase> with _$WorkoutDaoMixin {
       }
 
       // Desativa os outros splits
-      await update(workoutSplits).write(const WorkoutSplitsCompanion(ativo: Value(false)));
+      await update(workoutSplits)
+          .write(const WorkoutSplitsCompanion(ativo: Value(false)));
 
       final splitId = await into(workoutSplits).insert(
         WorkoutSplitsCompanion.insert(
@@ -533,163 +574,254 @@ class WorkoutDao extends DatabaseAccessor<AppDatabase> with _$WorkoutDaoMixin {
 
       if (type == 'ABC') {
         final dayA = await into(workoutDays).insert(
-          WorkoutDaysCompanion.insert(splitId: splitId, letra: 'A', nome: 'Peito, Ombro e Tríceps'),
+          WorkoutDaysCompanion.insert(
+              splitId: splitId, letra: 'A', nome: 'Peito, Ombro e Tríceps'),
         );
-        final abcAExercises = ['Supino Reto', 'Supino Inclinado', 'Desenvolvimento', 'Elevação Lateral', 'Tríceps Corda'];
+        final abcAExercises = [
+          'Supino Reto',
+          'Supino Inclinado',
+          'Desenvolvimento',
+          'Elevação Lateral',
+          'Tríceps Corda'
+        ];
         for (var i = 0; i < abcAExercises.length; i++) {
           final exId = exerciseMap[abcAExercises[i]];
           if (exId != null) {
             await into(workoutDayExercises).insert(
-              WorkoutDayExercisesCompanion.insert(dayId: dayA, exerciseId: exId, ordem: i),
+              WorkoutDayExercisesCompanion.insert(
+                  dayId: dayA, exerciseId: exId, ordem: i),
             );
           }
         }
 
         final dayB = await into(workoutDays).insert(
-          WorkoutDaysCompanion.insert(splitId: splitId, letra: 'B', nome: 'Costas e Bíceps'),
+          WorkoutDaysCompanion.insert(
+              splitId: splitId, letra: 'B', nome: 'Costas e Bíceps'),
         );
-        final abcBExercises = ['Puxada Alta', 'Remada Curvada', 'Remada Unilateral (Serrote)', 'Rosca Direta', 'Rosca Martelo'];
+        final abcBExercises = [
+          'Puxada Alta',
+          'Remada Curvada',
+          'Remada Unilateral (Serrote)',
+          'Rosca Direta',
+          'Rosca Martelo'
+        ];
         for (var i = 0; i < abcBExercises.length; i++) {
           final exId = exerciseMap[abcBExercises[i]];
           if (exId != null) {
             await into(workoutDayExercises).insert(
-              WorkoutDayExercisesCompanion.insert(dayId: dayB, exerciseId: exId, ordem: i),
+              WorkoutDayExercisesCompanion.insert(
+                  dayId: dayB, exerciseId: exId, ordem: i),
             );
           }
         }
 
         final dayC = await into(workoutDays).insert(
-          WorkoutDaysCompanion.insert(splitId: splitId, letra: 'C', nome: 'Perna e Core'),
+          WorkoutDaysCompanion.insert(
+              splitId: splitId, letra: 'C', nome: 'Perna e Core'),
         );
-        final abcCExercises = ['Agachamento Livre', 'Leg Press', 'Cadeira Extensora', 'Mesa Flexora', 'Abdominal Supra'];
+        final abcCExercises = [
+          'Agachamento Livre',
+          'Leg Press',
+          'Cadeira Extensora',
+          'Mesa Flexora',
+          'Abdominal Supra'
+        ];
         for (var i = 0; i < abcCExercises.length; i++) {
           final exId = exerciseMap[abcCExercises[i]];
           if (exId != null) {
             await into(workoutDayExercises).insert(
-              WorkoutDayExercisesCompanion.insert(dayId: dayC, exerciseId: exId, ordem: i),
+              WorkoutDayExercisesCompanion.insert(
+                  dayId: dayC, exerciseId: exId, ordem: i),
             );
           }
         }
       } else if (type == 'ABCD') {
         final dayA = await into(workoutDays).insert(
-          WorkoutDaysCompanion.insert(splitId: splitId, letra: 'A', nome: 'Peito e Tríceps'),
+          WorkoutDaysCompanion.insert(
+              splitId: splitId, letra: 'A', nome: 'Peito e Tríceps'),
         );
-        final abcdAExercises = ['Supino Reto', 'Supino Inclinado', 'Crucifixo Máquina', 'Tríceps Corda', 'Tríceps Testa'];
+        final abcdAExercises = [
+          'Supino Reto',
+          'Supino Inclinado',
+          'Crucifixo Máquina',
+          'Tríceps Corda',
+          'Tríceps Testa'
+        ];
         for (var i = 0; i < abcdAExercises.length; i++) {
           final exId = exerciseMap[abcdAExercises[i]];
           if (exId != null) {
             await into(workoutDayExercises).insert(
-              WorkoutDayExercisesCompanion.insert(dayId: dayA, exerciseId: exId, ordem: i),
+              WorkoutDayExercisesCompanion.insert(
+                  dayId: dayA, exerciseId: exId, ordem: i),
             );
           }
         }
 
         final dayB = await into(workoutDays).insert(
-          WorkoutDaysCompanion.insert(splitId: splitId, letra: 'B', nome: 'Costas e Bíceps'),
+          WorkoutDaysCompanion.insert(
+              splitId: splitId, letra: 'B', nome: 'Costas e Bíceps'),
         );
-        final abcdBExercises = ['Puxada Alta', 'Remada Curvada', 'Remada Unilateral (Serrote)', 'Rosca Direta', 'Rosca Martelo'];
+        final abcdBExercises = [
+          'Puxada Alta',
+          'Remada Curvada',
+          'Remada Unilateral (Serrote)',
+          'Rosca Direta',
+          'Rosca Martelo'
+        ];
         for (var i = 0; i < abcdBExercises.length; i++) {
           final exId = exerciseMap[abcdBExercises[i]];
           if (exId != null) {
             await into(workoutDayExercises).insert(
-              WorkoutDayExercisesCompanion.insert(dayId: dayB, exerciseId: exId, ordem: i),
+              WorkoutDayExercisesCompanion.insert(
+                  dayId: dayB, exerciseId: exId, ordem: i),
             );
           }
         }
 
         final dayC = await into(workoutDays).insert(
-          WorkoutDaysCompanion.insert(splitId: splitId, letra: 'C', nome: 'Ombro e Core'),
+          WorkoutDaysCompanion.insert(
+              splitId: splitId, letra: 'C', nome: 'Ombro e Core'),
         );
-        final abcdCExercises = ['Desenvolvimento', 'Elevação Lateral', 'Crucifixo Invertido', 'Abdominal Supra', 'Prancha'];
+        final abcdCExercises = [
+          'Desenvolvimento',
+          'Elevação Lateral',
+          'Crucifixo Invertido',
+          'Abdominal Supra',
+          'Prancha'
+        ];
         for (var i = 0; i < abcdCExercises.length; i++) {
           final exId = exerciseMap[abcdCExercises[i]];
           if (exId != null) {
             await into(workoutDayExercises).insert(
-              WorkoutDayExercisesCompanion.insert(dayId: dayC, exerciseId: exId, ordem: i),
+              WorkoutDayExercisesCompanion.insert(
+                  dayId: dayC, exerciseId: exId, ordem: i),
             );
           }
         }
 
         final dayD = await into(workoutDays).insert(
-          WorkoutDaysCompanion.insert(splitId: splitId, letra: 'D', nome: 'Perna Completa'),
+          WorkoutDaysCompanion.insert(
+              splitId: splitId, letra: 'D', nome: 'Perna Completa'),
         );
-        final abcdDExercises = ['Agachamento Livre', 'Leg Press', 'Cadeira Extensora', 'Mesa Flexora', 'Gêmeos Sentado'];
+        final abcdDExercises = [
+          'Agachamento Livre',
+          'Leg Press',
+          'Cadeira Extensora',
+          'Mesa Flexora',
+          'Gêmeos Sentado'
+        ];
         for (var i = 0; i < abcdDExercises.length; i++) {
           final exId = exerciseMap[abcdDExercises[i]];
           if (exId != null) {
             await into(workoutDayExercises).insert(
-              WorkoutDayExercisesCompanion.insert(dayId: dayD, exerciseId: exId, ordem: i),
+              WorkoutDayExercisesCompanion.insert(
+                  dayId: dayD, exerciseId: exId, ordem: i),
             );
           }
         }
       } else if (type == 'ABCDE') {
         final dayA = await into(workoutDays).insert(
-          WorkoutDaysCompanion.insert(splitId: splitId, letra: 'A', nome: 'Peito'),
+          WorkoutDaysCompanion.insert(
+              splitId: splitId, letra: 'A', nome: 'Peito'),
         );
-        final abcdeAExercises = ['Supino Reto', 'Supino Inclinado', 'Crucifixo Máquina'];
+        final abcdeAExercises = [
+          'Supino Reto',
+          'Supino Inclinado',
+          'Crucifixo Máquina'
+        ];
         for (var i = 0; i < abcdeAExercises.length; i++) {
           final exId = exerciseMap[abcdeAExercises[i]];
           if (exId != null) {
             await into(workoutDayExercises).insert(
-              WorkoutDayExercisesCompanion.insert(dayId: dayA, exerciseId: exId, ordem: i),
+              WorkoutDayExercisesCompanion.insert(
+                  dayId: dayA, exerciseId: exId, ordem: i),
             );
           }
         }
 
         final dayB = await into(workoutDays).insert(
-          WorkoutDaysCompanion.insert(splitId: splitId, letra: 'B', nome: 'Costas'),
+          WorkoutDaysCompanion.insert(
+              splitId: splitId, letra: 'B', nome: 'Costas'),
         );
-        final abcdeBExercises = ['Puxada Alta', 'Remada Curvada', 'Remada Unilateral (Serrote)'];
+        final abcdeBExercises = [
+          'Puxada Alta',
+          'Remada Curvada',
+          'Remada Unilateral (Serrote)'
+        ];
         for (var i = 0; i < abcdeBExercises.length; i++) {
           final exId = exerciseMap[abcdeBExercises[i]];
           if (exId != null) {
             await into(workoutDayExercises).insert(
-              WorkoutDayExercisesCompanion.insert(dayId: dayB, exerciseId: exId, ordem: i),
+              WorkoutDayExercisesCompanion.insert(
+                  dayId: dayB, exerciseId: exId, ordem: i),
             );
           }
         }
 
         final dayC = await into(workoutDays).insert(
-          WorkoutDaysCompanion.insert(splitId: splitId, letra: 'C', nome: 'Ombro'),
+          WorkoutDaysCompanion.insert(
+              splitId: splitId, letra: 'C', nome: 'Ombro'),
         );
-        final abcdeCExercises = ['Desenvolvimento', 'Elevação Lateral', 'Crucifixo Invertido'];
+        final abcdeCExercises = [
+          'Desenvolvimento',
+          'Elevação Lateral',
+          'Crucifixo Invertido'
+        ];
         for (var i = 0; i < abcdeCExercises.length; i++) {
           final exId = exerciseMap[abcdeCExercises[i]];
           if (exId != null) {
             await into(workoutDayExercises).insert(
-              WorkoutDayExercisesCompanion.insert(dayId: dayC, exerciseId: exId, ordem: i),
+              WorkoutDayExercisesCompanion.insert(
+                  dayId: dayC, exerciseId: exId, ordem: i),
             );
           }
         }
 
         final dayD = await into(workoutDays).insert(
-          WorkoutDaysCompanion.insert(splitId: splitId, letra: 'D', nome: 'Perna'),
+          WorkoutDaysCompanion.insert(
+              splitId: splitId, letra: 'D', nome: 'Perna'),
         );
-        final abcdeDExercises = ['Agachamento Livre', 'Leg Press', 'Cadeira Extensora', 'Mesa Flexora', 'Gêmeos Sentado'];
+        final abcdeDExercises = [
+          'Agachamento Livre',
+          'Leg Press',
+          'Cadeira Extensora',
+          'Mesa Flexora',
+          'Gêmeos Sentado'
+        ];
         for (var i = 0; i < abcdeDExercises.length; i++) {
           final exId = exerciseMap[abcdeDExercises[i]];
           if (exId != null) {
             await into(workoutDayExercises).insert(
-              WorkoutDayExercisesCompanion.insert(dayId: dayD, exerciseId: exId, ordem: i),
+              WorkoutDayExercisesCompanion.insert(
+                  dayId: dayD, exerciseId: exId, ordem: i),
             );
           }
         }
 
         final dayE = await into(workoutDays).insert(
-          WorkoutDaysCompanion.insert(splitId: splitId, letra: 'E', nome: 'Braços (Bíceps e Tríceps)'),
+          WorkoutDaysCompanion.insert(
+              splitId: splitId, letra: 'E', nome: 'Braços (Bíceps e Tríceps)'),
         );
-        final abcdeEExercises = ['Rosca Direta', 'Rosca Martelo', 'Tríceps Corda', 'Tríceps Testa', 'Abdominal Supra'];
+        final abcdeEExercises = [
+          'Rosca Direta',
+          'Rosca Martelo',
+          'Tríceps Corda',
+          'Tríceps Testa',
+          'Abdominal Supra'
+        ];
         for (var i = 0; i < abcdeEExercises.length; i++) {
           final exId = exerciseMap[abcdeEExercises[i]];
           if (exId != null) {
             await into(workoutDayExercises).insert(
-              WorkoutDayExercisesCompanion.insert(dayId: dayE, exerciseId: exId, ordem: i),
+              WorkoutDayExercisesCompanion.insert(
+                  dayId: dayE, exerciseId: exId, ordem: i),
             );
           }
         }
       } else if (type == 'CUSTOM') {
         await into(workoutDays).insert(
-          WorkoutDaysCompanion.insert(splitId: splitId, letra: 'A', nome: 'Meu Treino A'),
+          WorkoutDaysCompanion.insert(
+              splitId: splitId, letra: 'A', nome: 'Meu Treino A'),
         );
       }
 
@@ -706,7 +838,8 @@ class WorkoutDao extends DatabaseAccessor<AppDatabase> with _$WorkoutDaoMixin {
       select(weeklySchedules).watch();
 
   Future<void> updateWeeklyDay(int scheduleId, int? dayId) async {
-    await (update(weeklySchedules)..where((s) => s.id.equals(scheduleId))).write(
+    await (update(weeklySchedules)..where((s) => s.id.equals(scheduleId)))
+        .write(
       WeeklySchedulesCompanion(
         dayId: Value(dayId),
       ),
@@ -739,7 +872,9 @@ class WorkoutDao extends DatabaseAccessor<AppDatabase> with _$WorkoutDaoMixin {
   // ── Import / Export Rotina (JSON) ──────────────────────────────
 
   Future<Map<String, dynamic>> exportWorkoutSplit(int splitId) async {
-    final split = await (select(workoutSplits)..where((s) => s.id.equals(splitId))).getSingle();
+    final split = await (select(workoutSplits)
+          ..where((s) => s.id.equals(splitId)))
+        .getSingle();
     final days = await (select(workoutDays)
           ..where((d) => d.splitId.equals(splitId))
           ..orderBy([(d) => OrderingTerm.asc(d.letra)]))
@@ -780,7 +915,8 @@ class WorkoutDao extends DatabaseAccessor<AppDatabase> with _$WorkoutDaoMixin {
     };
   }
 
-  Future<int> importWorkoutSplit(Map<String, dynamic> data, {bool preservePrescription = false}) async {
+  Future<int> importWorkoutSplit(Map<String, dynamic> data,
+      {bool preservePrescription = false}) async {
     final catalog = await ExerciseCatalog.load();
     return await transaction(() async {
       final nome = data['nome'] ?? 'Treino Importado';
@@ -811,10 +947,19 @@ class WorkoutDao extends DatabaseAccessor<AppDatabase> with _$WorkoutDaoMixin {
 
         final exercises = dayData['exercises'] as List<dynamic>? ?? [];
         for (var i = 0; i < exercises.length; i++) {
-          final exData = catalog.enrich(Map<String, dynamic>.from(exercises[i]));
+          final exData =
+              catalog.enrich(Map<String, dynamic>.from(exercises[i]));
           final exNome = exData['nome'] ?? '';
-          final requestedMode = exData['trainingMode']=='calistenia' || (exData['trainingMode']==null && (data['focus']=='calistenia' || data['modalidade']=='calistenia')) ? 'calistenia' : 'musculacao';
-          final requestedMeasure = ['reps','seconds','meters'].contains(exData['measurementType']) ? exData['measurementType'] as String : 'reps';
+          final requestedMode = exData['trainingMode'] == 'calistenia' ||
+                  (exData['trainingMode'] == null &&
+                      (data['focus'] == 'calistenia' ||
+                          data['modalidade'] == 'calistenia'))
+              ? 'calistenia'
+              : 'musculacao';
+          final requestedMeasure =
+              ['reps', 'seconds', 'meters'].contains(exData['measurementType'])
+                  ? exData['measurementType'] as String
+                  : 'reps';
           if (exNome.isEmpty) continue;
 
           // Verificar se o exercício já existe pelo nome exato (case insensitive)
@@ -823,12 +968,27 @@ class WorkoutDao extends DatabaseAccessor<AppDatabase> with _$WorkoutDaoMixin {
                 ..limit(1))
               .getSingleOrNull();
 
-          if(preservePrescription && existingEx!=null && (existingEx.volume!=exData['volume'] || existingEx.tempoDescansoSegundos!=(exData['tempoDescansoSegundos'] ?? 90) || existingEx.equipamento!=(exData['equipamento'] ?? 'Livre') || existingEx.observacoes!=exData['observacoes'])) {
-            existingEx=null;
+          if (preservePrescription &&
+              existingEx != null &&
+              (existingEx.volume != exData['volume'] ||
+                  existingEx.tempoDescansoSegundos !=
+                      (exData['tempoDescansoSegundos'] ?? 90) ||
+                  existingEx.equipamento !=
+                      (exData['equipamento'] ?? 'Livre') ||
+                  existingEx.observacoes != exData['observacoes'])) {
+            existingEx = null;
           }
-          if(existingEx!=null && exData['referenceImage']!=null && existingEx.referenceImage!=exData['referenceImage']) existingEx=null;
-          if(existingEx!=null && (existingEx.trainingMode!=requestedMode || existingEx.measurementType!=requestedMeasure))existingEx=null;
-          if(existingEx!=null && exData['link']!=null && existingEx.link!=exData['link']) existingEx=null;
+          if (existingEx != null &&
+              exData['referenceImage'] != null &&
+              existingEx.referenceImage != exData['referenceImage'])
+            existingEx = null;
+          if (existingEx != null &&
+              (existingEx.trainingMode != requestedMode ||
+                  existingEx.measurementType != requestedMeasure))
+            existingEx = null;
+          if (existingEx != null &&
+              exData['link'] != null &&
+              existingEx.link != exData['link']) existingEx = null;
           int exId;
           if (existingEx != null) {
             exId = existingEx.id;
@@ -843,7 +1003,8 @@ class WorkoutDao extends DatabaseAccessor<AppDatabase> with _$WorkoutDaoMixin {
                 referenceImage: Value(exData['referenceImage'] as String?),
                 isUnilateral: Value(exData['isUnilateral'] ?? false),
                 equipamento: Value(exData['equipamento'] ?? 'Livre'),
-                tempoDescansoSegundos: Value(exData['tempoDescansoSegundos'] ?? 90),
+                tempoDescansoSegundos:
+                    Value(exData['tempoDescansoSegundos'] ?? 90),
                 volume: Value(exData['volume']),
                 observacoes: Value(exData['observacoes']),
               ),
@@ -875,9 +1036,9 @@ class LogDao extends DatabaseAccessor<AppDatabase> with _$LogDaoMixin {
 
   Future<List<ExerciseLog>> getLogsForSession(int sessionId) =>
       (select(exerciseLogs)
-        ..where((l) => l.sessionId.equals(sessionId))
-        ..orderBy([(l) => OrderingTerm.asc(l.serie)]))
-      .get();
+            ..where((l) => l.sessionId.equals(sessionId))
+            ..orderBy([(l) => OrderingTerm.asc(l.serie)]))
+          .get();
 
   Future<List<ExerciseLog>> getLogsForExerciseLastWeeks(
     int exerciseId, {
@@ -886,28 +1047,37 @@ class LogDao extends DatabaseAccessor<AppDatabase> with _$LogDaoMixin {
     final cutoff =
         DateTime.now().subtract(Duration(days: weeks * 7)).toIso8601String();
     final query = select(exerciseLogs).join([
-      innerJoin(db.workoutSessions, db.workoutSessions.id.equalsExp(exerciseLogs.sessionId))
-    ])..where(
-      exerciseLogs.exerciseId.equals(exerciseId) &
-      exerciseLogs.data.isBiggerOrEqualValue(cutoff) &
-      exerciseLogs.concluido.equals(true) &
-      db.workoutSessions.status.equals('concluido')
-    )..orderBy([OrderingTerm.asc(exerciseLogs.data), OrderingTerm.asc(exerciseLogs.serie)]);
+      innerJoin(db.workoutSessions,
+          db.workoutSessions.id.equalsExp(exerciseLogs.sessionId))
+    ])
+      ..where(exerciseLogs.exerciseId.equals(exerciseId) &
+          exerciseLogs.data.isBiggerOrEqualValue(cutoff) &
+          exerciseLogs.concluido.equals(true) &
+          db.workoutSessions.status.equals('concluido'))
+      ..orderBy([
+        OrderingTerm.asc(exerciseLogs.data),
+        OrderingTerm.asc(exerciseLogs.serie)
+      ]);
 
     final rows = await query.get();
     return rows.map((row) => row.readTable(exerciseLogs)).toList();
   }
 
-  Future<List<ExerciseLog>> getLastLogsForExercise(int exerciseId, {int? excludeSessionId}) async {
+  Future<List<ExerciseLog>> getLastLogsForExercise(int exerciseId,
+      {int? excludeSessionId}) async {
     // Busca a sessão mais recente onde esse exercício foi executado e concluído, excluindo a sessão atual se fornecida
     final query = select(exerciseLogs).join([
-      innerJoin(db.workoutSessions, db.workoutSessions.id.equalsExp(exerciseLogs.sessionId))
-    ])..where(
-      exerciseLogs.exerciseId.equals(exerciseId) &
-      exerciseLogs.concluido.equals(true) &
-      db.workoutSessions.status.equals('concluido') &
-      (excludeSessionId != null ? exerciseLogs.sessionId.equals(excludeSessionId).not() : const Constant(true))
-    )..orderBy([OrderingTerm.desc(exerciseLogs.data)])..limit(1);
+      innerJoin(db.workoutSessions,
+          db.workoutSessions.id.equalsExp(exerciseLogs.sessionId))
+    ])
+      ..where(exerciseLogs.exerciseId.equals(exerciseId) &
+          exerciseLogs.concluido.equals(true) &
+          db.workoutSessions.status.equals('concluido') &
+          (excludeSessionId != null
+              ? exerciseLogs.sessionId.equals(excludeSessionId).not()
+              : const Constant(true)))
+      ..orderBy([OrderingTerm.desc(exerciseLogs.data)])
+      ..limit(1);
 
     final row = await query.getSingleOrNull();
     if (row == null) return [];
@@ -926,20 +1096,27 @@ class LogDao extends DatabaseAccessor<AppDatabase> with _$LogDaoMixin {
 
   Stream<List<ExerciseLog>> watchExerciseLogs(int exerciseId) {
     final query = select(exerciseLogs).join([
-      innerJoin(db.workoutSessions, db.workoutSessions.id.equalsExp(exerciseLogs.sessionId))
-    ])..where(
-      exerciseLogs.exerciseId.equals(exerciseId) &
-      exerciseLogs.concluido.equals(true) &
-      db.workoutSessions.status.equals('concluido')
-    )..orderBy([OrderingTerm.asc(exerciseLogs.data), OrderingTerm.asc(exerciseLogs.serie)]);
+      innerJoin(db.workoutSessions,
+          db.workoutSessions.id.equalsExp(exerciseLogs.sessionId))
+    ])
+      ..where(exerciseLogs.exerciseId.equals(exerciseId) &
+          exerciseLogs.concluido.equals(true) &
+          db.workoutSessions.status.equals('concluido'))
+      ..orderBy([
+        OrderingTerm.asc(exerciseLogs.data),
+        OrderingTerm.asc(exerciseLogs.serie)
+      ]);
 
-    return query.watch().map((rows) => rows.map((row) => row.readTable(exerciseLogs)).toList());
+    return query
+        .watch()
+        .map((rows) => rows.map((row) => row.readTable(exerciseLogs)).toList());
   }
 
   Future<int> deleteLog(int logId) =>
       (delete(exerciseLogs)..where((l) => l.id.equals(logId))).go();
 
-  Future<int> updateLog(int logId, double peso, int reps, String? observacoes, {double? rpe, int? rir, String? equipamento}) =>
+  Future<int> updateLog(int logId, double peso, int reps, String? observacoes,
+          {double? rpe, int? rir, String? equipamento}) =>
       (update(exerciseLogs)..where((l) => l.id.equals(logId))).write(
         ExerciseLogsCompanion(
           peso: Value(peso),
@@ -960,18 +1137,20 @@ class LogDao extends DatabaseAccessor<AppDatabase> with _$LogDaoMixin {
 
   Future<void> deleteLogsForSessionExercise(int sessionId, int exerciseId) =>
       (delete(exerciseLogs)
-            ..where((l) => l.sessionId.equals(sessionId) & l.exerciseId.equals(exerciseId)))
+            ..where((l) =>
+                l.sessionId.equals(sessionId) &
+                l.exerciseId.equals(exerciseId)))
           .go();
 
   /// Retorna o maior 1RM estimado (Epley) registrado anteriormente para o exercício.
   Future<double> getMax1RMForExercise(int exerciseId) async {
     final query = select(exerciseLogs).join([
-      innerJoin(db.workoutSessions, db.workoutSessions.id.equalsExp(exerciseLogs.sessionId))
-    ])..where(
-      exerciseLogs.exerciseId.equals(exerciseId) &
-      exerciseLogs.concluido.equals(true) &
-      db.workoutSessions.status.equals('concluido')
-    );
+      innerJoin(db.workoutSessions,
+          db.workoutSessions.id.equalsExp(exerciseLogs.sessionId))
+    ])
+      ..where(exerciseLogs.exerciseId.equals(exerciseId) &
+          exerciseLogs.concluido.equals(true) &
+          db.workoutSessions.status.equals('concluido'));
 
     final rows = await query.get();
     if (rows.isEmpty) return 0.0;
@@ -979,7 +1158,7 @@ class LogDao extends DatabaseAccessor<AppDatabase> with _$LogDaoMixin {
     double max1RM = 0.0;
     for (final row in rows) {
       final log = row.readTable(exerciseLogs);
-      if(log.trainingMetrics!=null)continue;
+      if (log.trainingMetrics != null) continue;
       final oneRM = log.repeticoes == 1
           ? log.peso
           : log.peso * (1 + log.repeticoes / 30.0);
@@ -993,12 +1172,12 @@ class LogDao extends DatabaseAccessor<AppDatabase> with _$LogDaoMixin {
   /// Retorna o registro correspondente ao maior 1RM estimado (Epley) registrado para o exercício.
   Future<ExerciseLog?> getMax1RMLogForExercise(int exerciseId) async {
     final query = select(exerciseLogs).join([
-      innerJoin(db.workoutSessions, db.workoutSessions.id.equalsExp(exerciseLogs.sessionId))
-    ])..where(
-      exerciseLogs.exerciseId.equals(exerciseId) &
-      exerciseLogs.concluido.equals(true) &
-      db.workoutSessions.status.equals('concluido')
-    );
+      innerJoin(db.workoutSessions,
+          db.workoutSessions.id.equalsExp(exerciseLogs.sessionId))
+    ])
+      ..where(exerciseLogs.exerciseId.equals(exerciseId) &
+          exerciseLogs.concluido.equals(true) &
+          db.workoutSessions.status.equals('concluido'));
 
     final rows = await query.get();
     if (rows.isEmpty) return null;
@@ -1007,7 +1186,7 @@ class LogDao extends DatabaseAccessor<AppDatabase> with _$LogDaoMixin {
     ExerciseLog? bestLog;
     for (final row in rows) {
       final log = row.readTable(exerciseLogs);
-      if(log.trainingMetrics!=null)continue;
+      if (log.trainingMetrics != null) continue;
       final oneRM = log.repeticoes == 1
           ? log.peso
           : log.peso * (1 + log.repeticoes / 30.0);
@@ -1028,7 +1207,7 @@ class LogDao extends DatabaseAccessor<AppDatabase> with _$LogDaoMixin {
     ExerciseLog log, {
     bool isUnilateral = false,
   }) {
-    if(log.trainingMetrics!=null)return 0;
+    if (log.trainingMetrics != null) return 0;
     final base = log.peso * log.repeticoes;
     return (isUnilateral && log.lado == 'ambos') ? base * 2 : base;
   }
@@ -1059,7 +1238,8 @@ class ProfileDao {
   // ── Weekly weights ─────────────────────────────────────────────
 
   Stream<List<WeeklyWeight>> watchWeeklyWeights() =>
-      (db.select(db.weeklyWeights)..orderBy([(w) => OrderingTerm.asc(w.semana)]))
+      (db.select(db.weeklyWeights)
+            ..orderBy([(w) => OrderingTerm.asc(w.semana)]))
           .watch();
 
   Future<WeeklyWeight?> getWeightForWeek(String weekKey) =>
@@ -1069,26 +1249,29 @@ class ProfileDao {
   Future<void> upsertWeeklyWeight(String weekKey, double peso) async {
     final now = DateTime.now().toIso8601String();
     await db.into(db.weeklyWeights).insert(
-      WeeklyWeightsCompanion.insert(
-        semana: weekKey,
-        peso: peso,
-        data: now,
-      ),
-    );
+          WeeklyWeightsCompanion.insert(
+            semana: weekKey,
+            peso: peso,
+            data: now,
+          ),
+        );
   }
 
   // ── Body measurements ──────────────────────────────────────────
 
   Stream<List<BodyMeasurement>> watchAllMeasurements() =>
-      (db.select(db.bodyMeasurements)..orderBy([(m) => OrderingTerm.desc(m.data)]))
+      (db.select(db.bodyMeasurements)
+            ..orderBy([(m) => OrderingTerm.desc(m.data)]))
           .watch();
 
   Future<List<BodyMeasurement>> getAllMeasurements() =>
-      (db.select(db.bodyMeasurements)..orderBy([(m) => OrderingTerm.desc(m.data)]))
+      (db.select(db.bodyMeasurements)
+            ..orderBy([(m) => OrderingTerm.desc(m.data)]))
           .get();
 
   Future<BodyMeasurement?> getMeasurementById(int id) =>
-      (db.select(db.bodyMeasurements)..where((m) => m.id.equals(id))).getSingleOrNull();
+      (db.select(db.bodyMeasurements)..where((m) => m.id.equals(id)))
+          .getSingleOrNull();
 
   Future<BodyMeasurement?> getLatestMeasurement() =>
       (db.select(db.bodyMeasurements)
@@ -1116,7 +1299,8 @@ class CardioDao extends DatabaseAccessor<AppDatabase> with _$CardioDaoMixin {
   Future<List<Cardio>> getAllCardios() =>
       (select(cardios)..orderBy([(c) => OrderingTerm.desc(c.data)])).get();
 
-  Future<int> insertCardio(CardiosCompanion entry) => into(cardios).insert(entry);
+  Future<int> insertCardio(CardiosCompanion entry) =>
+      into(cardios).insert(entry);
 
   Future<void> updateCardio(Cardio entry) => update(cardios).replace(entry);
 
@@ -1161,8 +1345,15 @@ class AppDatabase extends _$AppDatabase {
           await _seedDatabase(this);
         },
         onUpgrade: (m, from, to) async {
-          if(from < 16) {await m.addColumn(exercises,exercises.trainingMode);await m.addColumn(exercises,exercises.measurementType);await m.addColumn(exerciseLogs,exerciseLogs.trainingMetrics);}
-          if(from < 15) {await m.addColumn(exercises,exercises.referenceImage);await m.addColumn(workoutDays,workoutDays.coverImage);}
+          if (from < 16) {
+            await m.addColumn(exercises, exercises.trainingMode);
+            await m.addColumn(exercises, exercises.measurementType);
+            await m.addColumn(exerciseLogs, exerciseLogs.trainingMetrics);
+          }
+          if (from < 15) {
+            await m.addColumn(exercises, exercises.referenceImage);
+            await m.addColumn(workoutDays, workoutDays.coverImage);
+          }
 
           if (from < 3) {
             // Recria todas as tabelas para garantir compatibilidade com as novas colunas e nomes de tabelas
@@ -1181,12 +1372,12 @@ class AppDatabase extends _$AppDatabase {
             if (from < 5) {
               // Migração para remover a constraint UNIQUE de weekly_weights.semana
               await customStatement('PRAGMA foreign_keys = OFF;');
-              await customStatement('ALTER TABLE weekly_weights RENAME TO weekly_weights_old;');
+              await customStatement(
+                  'ALTER TABLE weekly_weights RENAME TO weekly_weights_old;');
               await m.createTable(weeklyWeights);
               await customStatement(
-                'INSERT INTO weekly_weights (id, semana, peso, data) '
-                'SELECT id, semana, peso, data FROM weekly_weights_old;'
-              );
+                  'INSERT INTO weekly_weights (id, semana, peso, data) '
+                  'SELECT id, semana, peso, data FROM weekly_weights_old;');
               await customStatement('DROP TABLE weekly_weights_old;');
               await customStatement('PRAGMA foreign_keys = ON;');
             }
@@ -1200,21 +1391,21 @@ class AppDatabase extends _$AppDatabase {
               // Migração para tornar dayId em workout_sessions nullable
               // Também recria a tabela exercise_logs para restaurar a constraint que aponta para workout_sessions
               await customStatement('PRAGMA foreign_keys = OFF;');
-              await customStatement('ALTER TABLE workout_sessions RENAME TO workout_sessions_old;');
-              await customStatement('ALTER TABLE exercise_logs RENAME TO exercise_logs_old;');
-              
+              await customStatement(
+                  'ALTER TABLE workout_sessions RENAME TO workout_sessions_old;');
+              await customStatement(
+                  'ALTER TABLE exercise_logs RENAME TO exercise_logs_old;');
+
               await m.createTable(workoutSessions);
               await m.createTable(exerciseLogs);
-              
+
               await customStatement(
-                'INSERT INTO workout_sessions (id, day_id, data, status, duracao_segundos) '
-                'SELECT id, day_id, data, status, duracao_segundos FROM workout_sessions_old;'
-              );
+                  'INSERT INTO workout_sessions (id, day_id, data, status, duracao_segundos) '
+                  'SELECT id, day_id, data, status, duracao_segundos FROM workout_sessions_old;');
               await customStatement(
-                'INSERT INTO exercise_logs (id, exercise_id, session_id, data, peso, repeticoes, serie, lado, concluido, equipamento, observacoes) '
-                'SELECT id, exercise_id, session_id, data, peso, repeticoes, serie, lado, concluido, equipamento, observacoes FROM exercise_logs_old;'
-              );
-              
+                  'INSERT INTO exercise_logs (id, exercise_id, session_id, data, peso, repeticoes, serie, lado, concluido, equipamento, observacoes) '
+                  'SELECT id, exercise_id, session_id, data, peso, repeticoes, serie, lado, concluido, equipamento, observacoes FROM exercise_logs_old;');
+
               await customStatement('DROP TABLE workout_sessions_old;');
               await customStatement('DROP TABLE exercise_logs_old;');
               await customStatement('PRAGMA foreign_keys = ON;');
@@ -1223,12 +1414,12 @@ class AppDatabase extends _$AppDatabase {
               // Correção para bancos que atualizaram para a versão 8 e ficaram com a constraint da exercise_logs quebrada
               await customStatement('PRAGMA foreign_keys = OFF;');
               await customStatement('DROP TABLE IF EXISTS exercise_logs_old;');
-              await customStatement('ALTER TABLE exercise_logs RENAME TO exercise_logs_old;');
+              await customStatement(
+                  'ALTER TABLE exercise_logs RENAME TO exercise_logs_old;');
               await m.createTable(exerciseLogs);
               await customStatement(
-                'INSERT INTO exercise_logs (id, exercise_id, session_id, data, peso, repeticoes, serie, lado, concluido, equipamento, observacoes) '
-                'SELECT id, exercise_id, session_id, data, peso, repeticoes, serie, lado, concluido, equipamento, observacoes FROM exercise_logs_old;'
-              );
+                  'INSERT INTO exercise_logs (id, exercise_id, session_id, data, peso, repeticoes, serie, lado, concluido, equipamento, observacoes) '
+                  'SELECT id, exercise_id, session_id, data, peso, repeticoes, serie, lado, concluido, equipamento, observacoes FROM exercise_logs_old;');
               await customStatement('DROP TABLE exercise_logs_old;');
               await customStatement('PRAGMA foreign_keys = ON;');
             }
@@ -1241,28 +1432,21 @@ class AppDatabase extends _$AppDatabase {
             if (from < 12) {
               // Migra exercícios existentes de 'Perna' para os novos subgrupos específicos de forma inteligente
               await customStatement(
-                "UPDATE exercises SET grupo_muscular = 'Quadríceps' WHERE grupo_muscular = 'Perna' AND nome IN ('Agachamento Livre', 'Leg Press', 'Cadeira Extensora');"
-              );
+                  "UPDATE exercises SET grupo_muscular = 'Quadríceps' WHERE grupo_muscular = 'Perna' AND nome IN ('Agachamento Livre', 'Leg Press', 'Cadeira Extensora');");
               await customStatement(
-                "UPDATE exercises SET grupo_muscular = 'Posterior' WHERE grupo_muscular = 'Perna' AND nome IN ('Mesa Flexora');"
-              );
+                  "UPDATE exercises SET grupo_muscular = 'Posterior' WHERE grupo_muscular = 'Perna' AND nome IN ('Mesa Flexora');");
               await customStatement(
-                "UPDATE exercises SET grupo_muscular = 'Panturrilha' WHERE grupo_muscular = 'Perna' AND nome IN ('Gêmeos Sentado');"
-              );
+                  "UPDATE exercises SET grupo_muscular = 'Panturrilha' WHERE grupo_muscular = 'Perna' AND nome IN ('Gêmeos Sentado');");
               // Correspondência inteligente para exercícios customizados criados pelo usuário
               await customStatement(
-                "UPDATE exercises SET grupo_muscular = 'Panturrilha' WHERE grupo_muscular = 'Perna' AND (nome LIKE '%panturrilha%' OR nome LIKE '%gêmeos%' OR nome LIKE '%gemeos%' OR nome LIKE '%calf%');"
-              );
+                  "UPDATE exercises SET grupo_muscular = 'Panturrilha' WHERE grupo_muscular = 'Perna' AND (nome LIKE '%panturrilha%' OR nome LIKE '%gêmeos%' OR nome LIKE '%gemeos%' OR nome LIKE '%calf%');");
               await customStatement(
-                "UPDATE exercises SET grupo_muscular = 'Posterior' WHERE grupo_muscular = 'Perna' AND (nome LIKE '%flexor%' OR nome LIKE '%stiff%' OR nome LIKE '%posterior%' OR nome LIKE '%hamstring%' OR nome LIKE '%terra%');"
-              );
+                  "UPDATE exercises SET grupo_muscular = 'Posterior' WHERE grupo_muscular = 'Perna' AND (nome LIKE '%flexor%' OR nome LIKE '%stiff%' OR nome LIKE '%posterior%' OR nome LIKE '%hamstring%' OR nome LIKE '%terra%');");
               await customStatement(
-                "UPDATE exercises SET grupo_muscular = 'Glúteo' WHERE grupo_muscular = 'Perna' AND (nome LIKE '%gluteo%' OR nome LIKE '%glúteo%' OR nome LIKE '%pélvica%' OR nome LIKE '%pelvica%' OR nome LIKE '%elevação%' OR nome LIKE '%elevacao%');"
-              );
+                  "UPDATE exercises SET grupo_muscular = 'Glúteo' WHERE grupo_muscular = 'Perna' AND (nome LIKE '%gluteo%' OR nome LIKE '%glúteo%' OR nome LIKE '%pélvica%' OR nome LIKE '%pelvica%' OR nome LIKE '%elevação%' OR nome LIKE '%elevacao%');");
               // Fallback para os restantes
               await customStatement(
-                "UPDATE exercises SET grupo_muscular = 'Quadríceps' WHERE grupo_muscular = 'Perna';"
-              );
+                  "UPDATE exercises SET grupo_muscular = 'Quadríceps' WHERE grupo_muscular = 'Perna';");
             }
             if (from < 13) {
               await m.addColumn(exerciseLogs, exerciseLogs.rpe);
@@ -1323,50 +1507,170 @@ Future<void> _seedDatabase(AppDatabase db) async {
   await db.transaction(() async {
     // 1. Cadastra Exercícios
     final exerciseIds = <String, int>{};
-    
+
     final exercisesToInsert = [
       // Peito
-      (nome: 'Supino Reto', grupo: 'Peito', equip: 'Barra', unilateral: false, descanso: 120),
-      (nome: 'Supino Inclinado', grupo: 'Peito', equip: 'Haltere', unilateral: false, descanso: 90),
-      (nome: 'Crucifixo Máquina', grupo: 'Peito', equip: 'Máquina', unilateral: false, descanso: 90),
+      (
+        nome: 'Supino Reto',
+        grupo: 'Peito',
+        equip: 'Barra',
+        unilateral: false,
+        descanso: 120
+      ),
+      (
+        nome: 'Supino Inclinado',
+        grupo: 'Peito',
+        equip: 'Haltere',
+        unilateral: false,
+        descanso: 90
+      ),
+      (
+        nome: 'Crucifixo Máquina',
+        grupo: 'Peito',
+        equip: 'Máquina',
+        unilateral: false,
+        descanso: 90
+      ),
       // Costas
-      (nome: 'Puxada Alta', grupo: 'Costas', equip: 'Máquina', unilateral: false, descanso: 90),
-      (nome: 'Remada Curvada', grupo: 'Costas', equip: 'Barra', unilateral: false, descanso: 90),
-      (nome: 'Remada Unilateral (Serrote)', grupo: 'Costas', equip: 'Haltere', unilateral: true, descanso: 90),
+      (
+        nome: 'Puxada Alta',
+        grupo: 'Costas',
+        equip: 'Máquina',
+        unilateral: false,
+        descanso: 90
+      ),
+      (
+        nome: 'Remada Curvada',
+        grupo: 'Costas',
+        equip: 'Barra',
+        unilateral: false,
+        descanso: 90
+      ),
+      (
+        nome: 'Remada Unilateral (Serrote)',
+        grupo: 'Costas',
+        equip: 'Haltere',
+        unilateral: true,
+        descanso: 90
+      ),
       // Ombro
-      (nome: 'Desenvolvimento', grupo: 'Ombro', equip: 'Haltere', unilateral: false, descanso: 90),
-      (nome: 'Elevação Lateral', grupo: 'Ombro', equip: 'Haltere', unilateral: true, descanso: 60),
-      (nome: 'Crucifixo Invertido', grupo: 'Ombro', equip: 'Haltere', unilateral: true, descanso: 60),
+      (
+        nome: 'Desenvolvimento',
+        grupo: 'Ombro',
+        equip: 'Haltere',
+        unilateral: false,
+        descanso: 90
+      ),
+      (
+        nome: 'Elevação Lateral',
+        grupo: 'Ombro',
+        equip: 'Haltere',
+        unilateral: true,
+        descanso: 60
+      ),
+      (
+        nome: 'Crucifixo Invertido',
+        grupo: 'Ombro',
+        equip: 'Haltere',
+        unilateral: true,
+        descanso: 60
+      ),
       // Bíceps
-      (nome: 'Rosca Direta', grupo: 'Bíceps', equip: 'Barra', unilateral: false, descanso: 60),
-      (nome: 'Rosca Martelo', grupo: 'Bíceps', equip: 'Haltere', unilateral: true, descanso: 60),
+      (
+        nome: 'Rosca Direta',
+        grupo: 'Bíceps',
+        equip: 'Barra',
+        unilateral: false,
+        descanso: 60
+      ),
+      (
+        nome: 'Rosca Martelo',
+        grupo: 'Bíceps',
+        equip: 'Haltere',
+        unilateral: true,
+        descanso: 60
+      ),
       // Tríceps
-      (nome: 'Tríceps Corda', grupo: 'Tríceps', equip: 'Cabo', unilateral: false, descanso: 60),
-      (nome: 'Tríceps Testa', grupo: 'Tríceps', equip: 'Barra', unilateral: false, descanso: 60),
+      (
+        nome: 'Tríceps Corda',
+        grupo: 'Tríceps',
+        equip: 'Cabo',
+        unilateral: false,
+        descanso: 60
+      ),
+      (
+        nome: 'Tríceps Testa',
+        grupo: 'Tríceps',
+        equip: 'Barra',
+        unilateral: false,
+        descanso: 60
+      ),
       // Quadríceps
-      (nome: 'Agachamento Livre', grupo: 'Quadríceps', equip: 'Barra', unilateral: false, descanso: 120),
-      (nome: 'Leg Press', grupo: 'Quadríceps', equip: 'Máquina', unilateral: false, descanso: 120),
-      (nome: 'Cadeira Extensora', grupo: 'Quadríceps', equip: 'Máquina', unilateral: true, descanso: 90),
+      (
+        nome: 'Agachamento Livre',
+        grupo: 'Quadríceps',
+        equip: 'Barra',
+        unilateral: false,
+        descanso: 120
+      ),
+      (
+        nome: 'Leg Press',
+        grupo: 'Quadríceps',
+        equip: 'Máquina',
+        unilateral: false,
+        descanso: 120
+      ),
+      (
+        nome: 'Cadeira Extensora',
+        grupo: 'Quadríceps',
+        equip: 'Máquina',
+        unilateral: true,
+        descanso: 90
+      ),
       // Posterior
-      (nome: 'Mesa Flexora', grupo: 'Posterior', equip: 'Máquina', unilateral: true, descanso: 90),
+      (
+        nome: 'Mesa Flexora',
+        grupo: 'Posterior',
+        equip: 'Máquina',
+        unilateral: true,
+        descanso: 90
+      ),
       // Panturrilha
-      (nome: 'Gêmeos Sentado', grupo: 'Panturrilha', equip: 'Máquina', unilateral: false, descanso: 60),
+      (
+        nome: 'Gêmeos Sentado',
+        grupo: 'Panturrilha',
+        equip: 'Máquina',
+        unilateral: false,
+        descanso: 60
+      ),
       // Core
-      (nome: 'Abdominal Supra', grupo: 'Core', equip: 'Peso Corporal', unilateral: false, descanso: 45),
-      (nome: 'Prancha', grupo: 'Core', equip: 'Peso Corporal', unilateral: false, descanso: 45),
+      (
+        nome: 'Abdominal Supra',
+        grupo: 'Core',
+        equip: 'Peso Corporal',
+        unilateral: false,
+        descanso: 45
+      ),
+      (
+        nome: 'Prancha',
+        grupo: 'Core',
+        equip: 'Peso Corporal',
+        unilateral: false,
+        descanso: 45
+      ),
     ];
 
     for (final e in exercisesToInsert) {
       final id = await db.into(db.exercises).insert(
-        ExercisesCompanion.insert(
-          nome: e.nome,
-          grupoMuscular: e.grupo,
-          equipamento: Value(e.equip),
-          isUnilateral: Value(e.unilateral),
-          tempoDescansoSegundos: Value(e.descanso),
-          vezesFeito: const Value(0),
-        ),
-      );
+            ExercisesCompanion.insert(
+              nome: e.nome,
+              grupoMuscular: e.grupo,
+              equipamento: Value(e.equip),
+              isUnilateral: Value(e.unilateral),
+              tempoDescansoSegundos: Value(e.descanso),
+              vezesFeito: const Value(0),
+            ),
+          );
       exerciseIds[e.nome] = id;
     }
 
@@ -1381,11 +1685,11 @@ Future<void> _seedDatabase(AppDatabase db) async {
     ];
     for (final dia in dias) {
       await db.into(db.weeklySchedules).insert(
-        WeeklySchedulesCompanion.insert(
-          diaSemana: dia,
-          dayId: const Value(null),
-        ),
-      );
+            WeeklySchedulesCompanion.insert(
+              diaSemana: dia,
+              dayId: const Value(null),
+            ),
+          );
     }
   });
 }

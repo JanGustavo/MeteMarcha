@@ -957,8 +957,6 @@ class _StoryCardState extends State<_StoryCard> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(authorName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                             fontSize: 14, fontWeight: FontWeight.w700)),
                     Text(_storyRelativeTime(s),

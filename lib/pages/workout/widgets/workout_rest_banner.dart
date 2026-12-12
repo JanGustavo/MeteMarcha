@@ -7,38 +7,25 @@ class WorkoutRestBanner extends StatelessWidget {
   final VoidCallback onSkip;
   final Function(int) onAdjust;
 
+  /// Nome do próximo exercício (próximo da lista), se houver.
+  final String? nextExerciseName;
+
   const WorkoutRestBanner({
     super.key,
     required this.left,
     required this.total,
     required this.onSkip,
     required this.onAdjust,
+    this.nextExerciseName,
   });
 
   Widget _buildAdjustButton(BuildContext context, String label, int seconds) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 4),
-      height: 28,
+      height: 40,
       child: OutlinedButton(
         onPressed: () => onAdjust(seconds),
-        style: OutlinedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          side: BorderSide(
-            color: AppColors.primary.withValues(alpha: 0.3),
-            width: 1,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadii.md),
-          ),
-        ),
-        child: Text(
-          label,
-          style: const TextStyle(
-            fontSize: 11,
-            fontWeight: FontWeight.bold,
-            color: AppColors.primaryLight,
-          ),
-        ),
+        child: Text(label),
       ),
     );
   }
@@ -60,61 +47,57 @@ class WorkoutRestBanner extends StatelessWidget {
         children: [
           Row(
             children: [
+              // Tempo restante em mono grande, sempre visivel.
+              Text(
+                '$m:$s',
+                style: AppTextStyles.mono(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w700,
+                  color: context.accent,
+                ),
+              ),
+              const SizedBox(width: 4),
               SizedBox(
                 width: 44,
                 height: 44,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    CircularProgressIndicator(
-                      value: progress,
-                      strokeWidth: 3,
-                      backgroundColor: context.divider,
-                      valueColor: const AlwaysStoppedAnimation(
-                        AppColors.primary,
-                      ),
-                    ),
-                    Text(
-                      '$m:$s',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: context.onBackground,
-                      ),
-                    ),
-                  ],
+                child: CircularProgressIndicator(
+                  value: progress,
+                  strokeWidth: 3,
+                  backgroundColor: context.divider,
+                  valueColor: AlwaysStoppedAnimation(context.accent),
                 ),
               ),
               const SizedBox(width: 14),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'DESCANSO',
-                    style: TextStyle(
-                      color: context.onSurface,
-                      fontSize: 10,
-                      letterSpacing: 1.5,
-                      fontWeight: FontWeight.w600,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'DESCANSO',
+                      style: AppTextStyles.descriptor(context.onSurface),
                     ),
-                  ),
-                  Text(
-                    'Próxima série quando pronto',
-                    style: TextStyle(color: context.onSurface, fontSize: 12),
-                  ),
-                ],
-              ),
-              const Spacer(),
-              TextButton(onPressed: onSkip, child: const Text('Pular')),
-              IconButton(
-                icon: Icon(
-                  Icons.close_rounded,
-                  color: context.onSurface,
-                  size: 20,
+                    const SizedBox(height: 2),
+                    if (nextExerciseName != null &&
+                        nextExerciseName!.isNotEmpty)
+                      Text(
+                        'Próximo: $nextExerciseName',
+                        maxLines: 2,
+                        style: TextStyle(
+                            color: context.onBackground,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600),
+                      )
+                    else
+                      Text(
+                        'Próxima série quando pronto',
+                        style:
+                            TextStyle(color: context.onSurface, fontSize: 12),
+                      ),
+                  ],
                 ),
-                onPressed: onSkip,
-                tooltip: 'Fechar',
               ),
+              TextButton(onPressed: onSkip, child: const Text('Pular')),
             ],
           ),
           const SizedBox(height: 8),

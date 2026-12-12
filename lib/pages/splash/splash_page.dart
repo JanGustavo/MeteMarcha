@@ -23,64 +23,76 @@ class SplashPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Spacer(flex: 2),
-              // Marca oficial CARTADA (assets/nova_logo) em branco quente.
-              Image.asset(
-                'assets/images/cartada_logo_claro.png',
-                height: 92,
-                fit: BoxFit.contain,
-              ),
-              const SizedBox(height: 36),
-              Text.rich(
-                TextSpan(
-                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                        fontSize: 52,
-                        height: 0.95,
-                        letterSpacing: -1.5,
-                        color: AppColors.warmWhite,
+              Expanded(
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Marca oficial CARTADA (assets/nova_logo) em branco quente.
+                      Image.asset(
+                        'assets/images/cartada_logo_claro.png',
+                        height: 92,
+                        fit: BoxFit.contain,
                       ),
-                  children: const [
-                    TextSpan(
-                      text: 'METE\n',
-                      style: TextStyle(fontWeight: FontWeight.w900),
-                    ),
-                    TextSpan(
-                      text: 'MARCHA',
-                      style: TextStyle(
-                        color: AppColors.primaryLight,
-                        fontWeight: FontWeight.w900,
+                      const SizedBox(height: 36),
+                      Text.rich(
+                        TextSpan(
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayLarge
+                              ?.copyWith(
+                                fontSize: 52,
+                                height: 0.95,
+                                letterSpacing: -1.5,
+                                color: AppColors.warmWhite,
+                              ),
+                          children: const [
+                            TextSpan(
+                              text: 'METE\n',
+                              style: TextStyle(fontWeight: FontWeight.w900),
+                            ),
+                            TextSpan(
+                              text: 'MARCHA',
+                              style: TextStyle(
+                                color: AppColors.primaryLight,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 12),
+                      Text(
+                        'Treine. Registre. Evolua.',
+                        style: AppTextStyles.descriptor(
+                          AppColors.onSurface,
+                          fontSize: 13,
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _motivationalItem(
+                            Icons.bolt_rounded,
+                            'Sem desculpas. Apenas resultados.',
+                          ),
+                          _motivationalItem(
+                            Icons.fitness_center_rounded,
+                            'Cargas, séries e intensidade máxima.',
+                          ),
+                          _motivationalItem(
+                            Icons.trending_up_rounded,
+                            'Consistência é a chave da evolução.',
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              const SizedBox(height: 12),
-              Text(
-                'Treine. Registre. Evolua.',
-                style: AppTextStyles.descriptor(
-                  AppColors.onSurface,
-                  fontSize: 13,
-                ),
-              ),
-              const SizedBox(height: 24),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _motivationalItem(
-                    Icons.bolt_rounded,
-                    'Sem desculpas. Apenas resultados.',
-                  ),
-                  _motivationalItem(
-                    Icons.fitness_center_rounded,
-                    'Cargas, séries e intensidade máxima.',
-                  ),
-                  _motivationalItem(
-                    Icons.trending_up_rounded,
-                    'Consistência é a chave da evolução.',
-                  ),
-                ],
-              ),
-              const Spacer(flex: 1),
+              const SizedBox(height: 32),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(

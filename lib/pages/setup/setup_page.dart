@@ -326,8 +326,6 @@ class _ExercisesSetupTabState extends ConsumerState<_ExercisesSetupTab> {
                                                   decoration:
                                                       TextDecoration.underline,
                                                 ),
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
                                               ),
                                             ),
                                           ],
@@ -855,8 +853,6 @@ class _RoutineExercisesListState extends ConsumerState<_RoutineExercisesList> {
                                             decoration:
                                                 TextDecoration.underline,
                                           ),
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
                                         ),
                                       ),
                                     ],
@@ -1932,7 +1928,6 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
           Flexible(
             child: Text(
               label,
-              overflow: TextOverflow.ellipsis,
               maxLines: 1,
               style: const TextStyle(
                 color: AppColors.onPrimary,

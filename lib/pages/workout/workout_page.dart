@@ -52,6 +52,7 @@ import 'package:gym_tracker/pages/workout/widgets/workout_action_bar.dart';
 import 'package:gym_tracker/pages/workout/widgets/workout_info_chip.dart';
 import 'package:gym_tracker/pages/workout/widgets/workout_badge_tag.dart';
 import 'package:gym_tracker/pages/workout/widgets/workout_reference_panel.dart';
+import 'package:gym_tracker/core/utils/session_resume.dart';
 
 class WorkoutPage extends ConsumerStatefulWidget {
   final int dayId;
@@ -220,17 +221,46 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
         db.workoutSessions,
       )..where((s) => s.id.equals(widget.sessionId)))
           .getSingleOrNull();
-      if (session != null) {
-        final startTime = DateTime.tryParse(session.data);
-        if (startTime != null) {
-          final diff = DateTime.now().difference(startTime).inSeconds;
-          if (mounted) {
-            setState(() {
-              _sessionSecs = diff >= 0 ? diff : 0;
-            });
-          }
+      if (session == null || !mounted) return;
+      final startTime = DateTime.tryParse(session.data);
+      if (startTime == null) return;
+      final now = DateTime.now();
+
+      if (isStaleSession(startTime, now)) {
+        // Sessao esquecida aberta (>12h): o usuario decide. Descartar
+        // cancela a sessao (logs fora das estatisticas, que so leem
+        // 'concluido'); continuar zera a base do cronometro.
+        final discard = await showDialog<bool>(
+          context: context,
+          barrierDismissible: false,
+          builder: (ctx) => AlertDialog(
+            title: const Text('Treino antigo aberto'),
+            content: Text(
+                'Este treino começou ${describeElapsed(startTime, now)} e ficou aberto. Continuar de onde parou ou descartar?'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child:
+                    Text('Descartar', style: TextStyle(color: context.error)),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('Continuar'),
+              ),
+            ],
+          ),
+        );
+        if (!mounted) return;
+        if (discard == true) {
+          await ref.read(workoutDaoProvider).cancelSession(widget.sessionId);
+          if (mounted) Navigator.of(context).pop();
+          return;
         }
+        setState(() => _sessionSecs = 0);
+        return;
       }
+
+      setState(() => _sessionSecs = resumedSessionSeconds(startTime, now));
     } catch (e) {
       debugPrint('Erro ao carregar duracao da sessao: $e');
     }
@@ -2070,13 +2100,6 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                               ),
                             );
                           },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.success,
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppRadii.md),
-                            ),
-                          ),
                           child: const Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -2200,8 +2223,6 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
               Expanded(
                 child: Text(
                   label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 10,
                     color: context.onSurface,
@@ -2215,8 +2236,6 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
           const SizedBox(height: 6),
           Text(
             value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w900,
@@ -2319,7 +2338,10 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(widget.dayName),
+          title: Text(widget.dayName,
+              maxLines: 2,
+              style:
+                  const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           actions: [
             // Cronômetro da sessão
             Center(
@@ -2402,6 +2424,9 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
               WorkoutRestBanner(
                 left: restLeft,
                 total: restTotal,
+                nextExerciseName: _exercises.length > 1
+                    ? _exercises[(_currentIndex + 1) % _exercises.length].nome
+                    : null,
                 onSkip: _skipRest,
                 onAdjust: (sec) =>
                     ref.read(restTimerProvider.notifier).adjustTime(sec),
@@ -3049,13 +3074,13 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                 ),
               ),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: Text(
                   'Recorde Pessoal (PR)',
                   style: TextStyle(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w800,
                     fontSize: 18,
-                    color: AppColors.warning,
+                    color: context.onBackground,
                   ),
                 ),
               ),
