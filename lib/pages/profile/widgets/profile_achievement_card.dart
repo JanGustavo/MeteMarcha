@@ -33,52 +33,29 @@ class ProfileAchievementCard extends StatelessWidget {
       );
     }
 
-    Gradient borderGradient;
-    Gradient bgGradient;
+    // Medalha contida CARTADA: cor solida dessaturada por nivel, sem brilho.
+    final Color bgColor;
+    final Color borderColor;
     String badgeEmoji;
     String? levelName;
 
     if (isLocked) {
-      bgGradient = const LinearGradient(
-        colors: [Color(0xFF2C2C2C), Color(0xFF1E1E1E)],
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-      );
-      borderGradient = const LinearGradient(
-        colors: [Color(0xFF444444), Color(0xFF333333)],
-      );
+      bgColor = context.surfaceColor;
+      borderColor = context.divider;
       badgeEmoji = '🔒';
     } else {
       final currentLevel = ach.levels[levelIdx];
       levelName = currentLevel.name;
       badgeEmoji = ach.emoji;
       if (levelName == 'Bronze') {
-        bgGradient = const LinearGradient(
-          colors: [Color(0xFF8C5230), Color(0xFFE2A785), Color(0xFF8C5230)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        );
-        borderGradient = const LinearGradient(
-          colors: [Color(0xFFCD7F32), Color(0xFFFFE5D9), Color(0xFFCD7F32)],
-        );
+        bgColor = AppColors.medalBronze;
+        borderColor = AppColors.medalBronzeLight;
       } else if (levelName == 'Prata') {
-        bgGradient = const LinearGradient(
-          colors: [Color(0xFF6B7B8C), Color(0xFFEBF3FA), Color(0xFF6B7B8C)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        );
-        borderGradient = const LinearGradient(
-          colors: [Color(0xFFB0B8C0), Color(0xFFFFFFFF), Color(0xFFB0B8C0)],
-        );
+        bgColor = AppColors.medalSilver;
+        borderColor = AppColors.medalSilverLight;
       } else {
-        bgGradient = const LinearGradient(
-          colors: [Color(0xFFB59410), Color(0xFFFFFAAF), Color(0xFFB59410)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        );
-        borderGradient = const LinearGradient(
-          colors: [Color(0xFFFFD700), Color(0xFFFFFFE0), Color(0xFFFFD700)],
-        );
+        bgColor = AppColors.medalGold;
+        borderColor = AppColors.medalGoldLight;
       }
     }
 
@@ -90,12 +67,12 @@ class ProfileAchievementCard extends StatelessWidget {
       child: Container(
         width: width,
         height: height,
-        decoration: BoxDecoration(gradient: borderGradient),
+        decoration: BoxDecoration(color: borderColor),
         padding: const EdgeInsets.all(2.0),
         child: ClipPath(
           clipper: HexagonClipper(),
           child: Container(
-            decoration: BoxDecoration(gradient: bgGradient),
+            decoration: BoxDecoration(color: bgColor),
             child: Center(
               child: AchievementImage(
                 achievementId: ach.id,
@@ -118,21 +95,21 @@ class ProfileAchievementCard extends StatelessWidget {
     final levelIdx = status.unlockedLevelIndex;
     final isLocked = levelIdx == -1;
 
-    Color barColor = Colors.grey;
+    Color barColor = context.onSurface;
     if (!isLocked) {
       final levelName = ach.levels[levelIdx].name;
       if (levelName == 'Bronze') {
-        barColor = const Color(0xFFCD7F32);
+        barColor = AppColors.medalBronzeLight;
       } else if (levelName == 'Prata') {
-        barColor = const Color(0xFFB0B8C0);
+        barColor = AppColors.medalSilverLight;
       } else {
-        barColor = const Color(0xFFFFD700);
+        barColor = AppColors.medalGoldLight;
       }
     }
 
     return InkWell(
       onTap: () => _showAchievementDetail(context),
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppRadii.md),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 2.0),
         child: Column(
@@ -161,7 +138,7 @@ class ProfileAchievementCard extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: status.progress,
                   minHeight: 3,
-                  backgroundColor: isDark ? Colors.white10 : Colors.black12,
+                  backgroundColor: isDark ? AppColors.onPrimary.withValues(alpha: 0.10) : AppColors.scrim.withValues(alpha: 0.12),
                   valueColor: AlwaysStoppedAnimation<Color>(
                     isLocked ? AppColors.primary : barColor,
                   ),
@@ -185,7 +162,7 @@ class ProfileAchievementCard extends StatelessWidget {
       context: context,
       backgroundColor: context.cardColor,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
       ),
       builder: (ctx) {
         return SafeArea(
@@ -200,8 +177,8 @@ class ProfileAchievementCard extends StatelessWidget {
                     width: 40,
                     height: 5,
                     decoration: BoxDecoration(
-                      color: Colors.grey.withValues(alpha: 0.3),
-                      borderRadius: BorderRadius.circular(10),
+                      color: context.onSurface.withValues(alpha: 0.3),
+                      borderRadius: BorderRadius.circular(AppRadii.md),
                     ),
                   ),
                 ),
@@ -237,9 +214,9 @@ class ProfileAchievementCard extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             ach.description,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
-                              color: Colors.grey,
+                              color: context.onSurface,
                             ),
                           ),
                         ],
@@ -256,9 +233,9 @@ class ProfileAchievementCard extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: isDark
-                        ? Colors.white.withValues(alpha: 0.03)
-                        : Colors.black.withValues(alpha: 0.03),
-                    borderRadius: BorderRadius.circular(12),
+                        ? AppColors.onPrimary.withValues(alpha: 0.03)
+                        : AppColors.scrim.withValues(alpha: 0.03),
+                    borderRadius: BorderRadius.circular(AppRadii.md),
                     border: Border.all(
                       color: context.divider.withValues(alpha: 0.3),
                     ),
@@ -302,11 +279,11 @@ class ProfileAchievementCard extends StatelessWidget {
 
                     Color color;
                     if (level.name == 'Bronze') {
-                      color = const Color(0xFFCD7F32);
+                      color = AppColors.medalBronzeLight;
                     } else if (level.name == 'Prata') {
-                      color = const Color(0xFFB0B8C0);
+                      color = AppColors.medalSilverLight;
                     } else {
-                      color = const Color(0xFFFFD700);
+                      color = AppColors.medalGoldLight;
                     }
 
                     return Container(
@@ -319,7 +296,7 @@ class ProfileAchievementCard extends StatelessWidget {
                         color: isUnlocked
                             ? color.withValues(alpha: 0.05)
                             : Colors.transparent,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(AppRadii.md),
                         border: Border.all(
                           color: isUnlocked
                               ? color.withValues(alpha: 0.3)
@@ -360,9 +337,9 @@ class ProfileAchievementCard extends StatelessWidget {
                                 const SizedBox(height: 2),
                                 Text(
                                   'Exige: ${_formatValue(level.value, ach.type)}',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 11,
-                                    color: Colors.grey,
+                                    color: context.onSurface,
                                   ),
                                 ),
                               ],
@@ -382,7 +359,7 @@ class ProfileAchievementCard extends StatelessWidget {
                               ),
                               decoration: BoxDecoration(
                                 color: AppColors.primary.withValues(alpha: 0.1),
-                                borderRadius: BorderRadius.circular(6),
+                                borderRadius: BorderRadius.circular(AppRadii.sm),
                               ),
                               child: const Text(
                                 'Próximo',
@@ -394,9 +371,9 @@ class ProfileAchievementCard extends StatelessWidget {
                               ),
                             )
                           else
-                            const Icon(
+                            Icon(
                               Icons.lock_outline_rounded,
-                              color: Colors.grey,
+                              color: context.onSurface,
                               size: 16,
                             ),
                         ],
@@ -434,7 +411,7 @@ class ProfileAchievementCard extends StatelessWidget {
 
     showDialog(
       context: context,
-      barrierColor: Colors.black.withValues(
+      barrierColor: AppColors.scrim.withValues(
         alpha: 0.9,
       ), // Fundo preto opaco elegante
       builder: (ctx) {
@@ -444,13 +421,6 @@ class ProfileAchievementCard extends StatelessWidget {
             color: Colors.transparent,
             child: Stack(
               children: [
-                // Glow de fundo animado (efeito premium pulsante)
-                Center(
-                  child: _AchievementGlowBackground(
-                    isLocked: isLocked,
-                    levelName: levelName,
-                  ),
-                ),
                 // Conteúdo principal
                 Center(
                   child: Column(
@@ -461,7 +431,7 @@ class ProfileAchievementCard extends StatelessWidget {
                       Text(
                         ach.title,
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: AppColors.onPrimary,
                           fontSize: 24,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 0.8,
@@ -477,9 +447,9 @@ class ProfileAchievementCard extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: isLocked
-                              ? Colors.white24
+                              ? AppColors.onPrimary.withValues(alpha: 0.24)
                               : AppColors.primary.withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(AppRadii.lg),
                           border: Border.all(
                             color: isLocked
                                 ? Colors.white30
@@ -491,7 +461,7 @@ class ProfileAchievementCard extends StatelessWidget {
                           isLocked ? 'Bloqueado' : 'Nível: $levelName',
                           style: TextStyle(
                             color: isLocked
-                                ? Colors.white70
+                                ? AppColors.onPrimary.withValues(alpha: 0.7)
                                 : AppColors.primaryLight,
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
@@ -523,8 +493,8 @@ class ProfileAchievementCard extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 40.0),
                         child: Text(
                           ach.description,
-                          style: const TextStyle(
-                            color: Colors.white70,
+                          style: TextStyle(
+                            color: AppColors.onPrimary.withValues(alpha: 0.7),
                             fontSize: 14,
                             height: 1.4,
                           ),
@@ -538,8 +508,8 @@ class ProfileAchievementCard extends StatelessWidget {
                         isLocked
                             ? 'Alvo: ${_formatValue(ach.levels[0].value, ach.type)}'
                             : 'Progresso: ${_formatValue(status.currentValue, ach.type)}',
-                        style: const TextStyle(
-                          color: Colors.white54,
+                        style: TextStyle(
+                          color: AppColors.onPrimary.withValues(alpha: 0.54),
                           fontSize: 12,
                         ),
                       ),
@@ -563,9 +533,9 @@ class ProfileAchievementCard extends StatelessWidget {
                   top: 40,
                   left: 20,
                   child: IconButton(
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.share_rounded,
-                      color: Colors.white70,
+                      color: AppColors.onPrimary.withValues(alpha: 0.7),
                       size: 28,
                     ),
                     onPressed: isLocked
@@ -604,83 +574,14 @@ class ProfileAchievementCard extends StatelessWidget {
                   top: 40,
                   right: 20,
                   child: IconButton(
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.close_rounded,
-                      color: Colors.white70,
+                      color: AppColors.onPrimary.withValues(alpha: 0.7),
                       size: 28,
                     ),
                     onPressed: () => Navigator.pop(ctx),
                   ),
                 ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _AchievementGlowBackground extends StatefulWidget {
-  final bool isLocked;
-  final String levelName;
-  const _AchievementGlowBackground({
-    required this.isLocked,
-    required this.levelName,
-  });
-
-  @override
-  State<_AchievementGlowBackground> createState() =>
-      _AchievementGlowBackgroundState();
-}
-
-class _AchievementGlowBackgroundState extends State<_AchievementGlowBackground>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 4),
-    )..repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (widget.isLocked) return const SizedBox.shrink();
-
-    Color glowColor;
-    if (widget.levelName == 'Bronze') {
-      glowColor = const Color(0xFFCD7F32);
-    } else if (widget.levelName == 'Prata') {
-      glowColor = const Color(0xFFB0B8C0);
-    } else {
-      glowColor = const Color(0xFFFFD700);
-    }
-
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) {
-        final scale = 1.0 + (_controller.value * 0.15);
-        final opacity = 0.15 + (_controller.value * 0.1);
-
-        return Container(
-          width: 320 * scale,
-          height: 320 * scale,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: RadialGradient(
-              colors: [
-                glowColor.withValues(alpha: opacity),
-                glowColor.withValues(alpha: 0.0),
               ],
             ),
           ),

@@ -155,7 +155,7 @@ class _AddReferencePanelState extends State<WorkoutReferencePanel>
               margin: const EdgeInsets.only(bottom: 16),
               decoration: BoxDecoration(
                 color: context.divider,
-                borderRadius: BorderRadius.circular(2),
+                borderRadius: BorderRadius.circular(AppRadii.sm),
               ),
             ),
           ),
@@ -180,20 +180,20 @@ class _AddReferencePanelState extends State<WorkoutReferencePanel>
                   onPressed: _searchYouTube,
                   icon: const Icon(
                     Icons.play_circle_fill,
-                    color: Colors.white,
+                    color: AppColors.onPrimary,
                     size: 18,
                   ),
                   label: const Text('YouTube'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFF0000),
-                    foregroundColor: Colors.white,
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: AppColors.onPrimary,
                     elevation: 0,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    side: const BorderSide(color: Colors.white10, width: 1),
+                    side: BorderSide(color: AppColors.onPrimary.withValues(alpha: 0.10), width: 1),
                     shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(12),
-                        bottomLeft: Radius.circular(12),
+                        topLeft: Radius.circular(AppRadii.md),
+                        bottomLeft: Radius.circular(AppRadii.md),
                       ),
                     ),
                   ),
@@ -204,20 +204,20 @@ class _AddReferencePanelState extends State<WorkoutReferencePanel>
                   onPressed: _searchTikTok,
                   icon: const Icon(
                     Icons.music_note,
-                    color: Colors.white,
+                    color: AppColors.onPrimary,
                     size: 18,
                   ),
                   label: const Text('TikTok'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF010101),
-                    foregroundColor: Colors.white,
+                    backgroundColor: AppColors.scrim,
+                    foregroundColor: AppColors.onPrimary,
                     elevation: 0,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    side: const BorderSide(color: Colors.white10, width: 1),
+                    side: BorderSide(color: AppColors.onPrimary.withValues(alpha: 0.10), width: 1),
                     shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.only(
-                        topRight: Radius.circular(12),
-                        bottomRight: Radius.circular(12),
+                        topRight: Radius.circular(AppRadii.md),
+                        bottomRight: Radius.circular(AppRadii.md),
                       ),
                     ),
                   ),
@@ -231,7 +231,7 @@ class _AddReferencePanelState extends State<WorkoutReferencePanel>
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: AppColors.primary.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadii.md),
                 border: Border.all(
                   color: AppColors.primary.withValues(alpha: 0.3),
                 ),

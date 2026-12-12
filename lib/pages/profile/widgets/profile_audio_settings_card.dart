@@ -23,7 +23,7 @@ class _AudioSettingsCardState extends State<ProfileAudioSettingsCard> {
     return Card(
       margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadii.lg),
         side: BorderSide(color: context.divider.withValues(alpha: 0.3)),
       ),
       child: Padding(
@@ -37,7 +37,7 @@ class _AudioSettingsCardState extends State<ProfileAudioSettingsCard> {
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     color: AppColors.primary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadii.md),
                   ),
                   child: const Icon(
                     Icons.volume_up_rounded,
@@ -55,9 +55,9 @@ class _AudioSettingsCardState extends State<ProfileAudioSettingsCard> {
                         style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(fontWeight: FontWeight.bold),
                       ),
-                      const Text(
+                      Text(
                         'Configurações de som e feedback tátil do aplicativo',
-                        style: TextStyle(fontSize: 12, color: Colors.grey),
+                        style: TextStyle(fontSize: 12, color: context.onSurface),
                       ),
                     ],
                   ),

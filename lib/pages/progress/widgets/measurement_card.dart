@@ -210,7 +210,7 @@ class _MeasurementCardState extends State<MeasurementCard> {
                         );
                       },
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(AppRadii.sm),
                         child: Container(
                           height: 200,
                           width: double.infinity,
@@ -226,20 +226,20 @@ class _MeasurementCardState extends State<MeasurementCard> {
                                 height: double.infinity,
                                 fit: BoxFit.cover,
                                 errorBuilder: (context, error, stackTrace) {
-                                  return const Column(
+                                  return Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Icon(
                                         Icons.broken_image_rounded,
                                         size: 48,
-                                        color: Colors.grey,
+                                        color: context.onSurface,
                                       ),
                                       SizedBox(height: 8),
                                       Text(
                                         'Imagem não encontrada',
                                         style: TextStyle(
                                           fontSize: 12,
-                                          color: Colors.grey,
+                                          color: context.onSurface,
                                         ),
                                       ),
                                     ],
@@ -255,8 +255,8 @@ class _MeasurementCardState extends State<MeasurementCard> {
                                     vertical: 4,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: Colors.black.withValues(alpha: 0.6),
-                                    borderRadius: BorderRadius.circular(4),
+                                    color: AppColors.scrim.withValues(alpha: 0.6),
+                                    borderRadius: BorderRadius.circular(AppRadii.sm),
                                   ),
                                   child: const Row(
                                     mainAxisSize: MainAxisSize.min,
@@ -264,13 +264,13 @@ class _MeasurementCardState extends State<MeasurementCard> {
                                       Icon(
                                         Icons.zoom_in_rounded,
                                         size: 14,
-                                        color: Colors.white,
+                                        color: AppColors.onPrimary,
                                       ),
                                       SizedBox(width: 4),
                                       Text(
                                         'Toque para ampliar',
                                         style: TextStyle(
-                                          color: Colors.white,
+                                          color: AppColors.onPrimary,
                                           fontSize: 10,
                                         ),
                                       ),
@@ -375,9 +375,9 @@ class _MeasurementCardState extends State<MeasurementCard> {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: isDark
-            ? Colors.white.withValues(alpha: 0.05)
-            : Colors.black.withValues(alpha: 0.04),
-        borderRadius: BorderRadius.circular(6),
+            ? AppColors.onPrimary.withValues(alpha: 0.05)
+            : AppColors.scrim.withValues(alpha: 0.04),
+        borderRadius: BorderRadius.circular(AppRadii.sm),
       ),
       child: Text.rich(
         TextSpan(
@@ -441,9 +441,9 @@ class _MeasurementCardState extends State<MeasurementCard> {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: isDark
-            ? Colors.white.withValues(alpha: 0.03)
-            : Colors.black.withValues(alpha: 0.02),
-        borderRadius: BorderRadius.circular(6),
+            ? AppColors.onPrimary.withValues(alpha: 0.03)
+            : AppColors.scrim.withValues(alpha: 0.02),
+        borderRadius: BorderRadius.circular(AppRadii.sm),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

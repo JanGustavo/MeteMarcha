@@ -35,7 +35,7 @@ class ProfileBmiBanner extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
         color: cor.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppRadii.md),
         border: Border.all(color: cor.withValues(alpha: 0.25)),
       ),
       child: Row(

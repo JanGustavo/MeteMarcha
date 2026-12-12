@@ -17,7 +17,7 @@ class ProfileWeightRow extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadii.md),
         side: BorderSide(
           color: isCurrentWeek
               ? AppColors.primary.withValues(alpha: 0.4)

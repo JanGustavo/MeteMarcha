@@ -16,7 +16,7 @@ class ProfileOverlayPermissionCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadii.lg),
         side: BorderSide(color: context.divider),
       ),
       child: Padding(

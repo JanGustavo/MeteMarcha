@@ -36,8 +36,8 @@ class GlobalRestTimerOverlay extends ConsumerWidget {
               onTap: () => NotificationService.openActiveWorkout(),
               child: Container(
                 decoration: BoxDecoration(
-                  color: const Color(0xEC1E0D0D), // Vermelho escuro semi-transparente
-                  borderRadius: BorderRadius.circular(12),
+                  color: AppColors.graphite.withValues(alpha: 0.92), // Vermelho escuro semi-transparente
+                  borderRadius: BorderRadius.circular(AppRadii.md),
                   border: Border.all(color: AppColors.primary, width: 1.5),
                   boxShadow: [
                     BoxShadow(
@@ -48,7 +48,7 @@ class GlobalRestTimerOverlay extends ConsumerWidget {
                   ],
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadii.md),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -80,7 +80,7 @@ class GlobalRestTimerOverlay extends ConsumerWidget {
                                   Text(
                                     timerState.dayName ?? 'Treino',
                                     style: const TextStyle(
-                                      color: Colors.white,
+                                      color: AppColors.onPrimary,
                                       fontSize: 13,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -91,15 +91,15 @@ class GlobalRestTimerOverlay extends ConsumerWidget {
                             Text(
                               timeStr,
                               style: const TextStyle(
-                                color: Colors.white,
+                                color: AppColors.onPrimary,
                                 fontSize: 18,
                                 fontWeight: FontWeight.w900,
-                                fontFamily: 'monospace',
+                                fontFamily: AppTextStyles.monoFamily,
                               ),
                             ),
                             const SizedBox(width: 12),
                             IconButton(
-                              icon: const Icon(Icons.close_rounded, color: Colors.white70, size: 18),
+                              icon: Icon(Icons.close_rounded, color: AppColors.onPrimary.withValues(alpha: 0.7), size: 18),
                               onPressed: () {
                                 ref.read(restTimerProvider.notifier).cancelRest();
                               },
@@ -111,7 +111,7 @@ class GlobalRestTimerOverlay extends ConsumerWidget {
                       ),
                       LinearProgressIndicator(
                         value: progress,
-                        backgroundColor: Colors.white10,
+                        backgroundColor: AppColors.onPrimary.withValues(alpha: 0.10),
                         valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primaryLight),
                         minHeight: 3,
                       ),

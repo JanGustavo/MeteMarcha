@@ -15,15 +15,8 @@ class PlateauWarningCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
       child: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              AppColors.warning.withValues(alpha: 0.08),
-              AppColors.warning.withValues(alpha: 0.03),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(16),
+          color: AppColors.warning.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(AppRadii.lg),
           border: Border.all(
             color: AppColors.warning.withValues(alpha: 0.35),
             width: 1.5,
@@ -55,22 +48,22 @@ class PlateauWarningCard extends StatelessWidget {
                       children: [
                         Text(
                           'Alerta de Platô & Deload ⚠️',
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(
-                                color: AppColors.warning,
-                                fontWeight: FontWeight.bold,
-                                letterSpacing: 0.2,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.titleMedium?.copyWith(
+                                    color: AppColors.warning,
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 0.2,
+                                  ),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           'Identificamos estagnação nas últimas 3 sessões:',
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(
-                                color: context.onBackground.withValues(
-                                  alpha: 0.8,
-                                ),
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodySmall?.copyWith(
+                                    color: context.onBackground.withValues(
+                                      alpha: 0.8,
+                                    ),
+                                  ),
                         ),
                       ],
                     ),
@@ -121,7 +114,7 @@ class PlateauWarningCard extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: context.cardColor,
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(AppRadii.sm),
                         ),
                         child: Row(
                           children: [
@@ -134,7 +127,9 @@ class PlateauWarningCard extends StatelessWidget {
                             Expanded(
                               child: RichText(
                                 text: TextSpan(
-                                  style: Theme.of(context).textTheme.bodySmall
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
                                       ?.copyWith(
                                         color: context.onBackground.withValues(
                                           alpha: 0.9,
@@ -152,7 +147,8 @@ class PlateauWarningCard extends StatelessWidget {
                                       ),
                                     ),
                                     const TextSpan(
-                                      text: '. Use no próximo treino a carga máxima de ',
+                                      text:
+                                          '. Use no próximo treino a carga máxima de ',
                                     ),
                                     TextSpan(
                                       text:

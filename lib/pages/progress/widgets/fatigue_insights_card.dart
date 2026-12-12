@@ -15,23 +15,23 @@ class FatigueInsightsCard extends ConsumerWidget {
     IconData statusIcon;
     switch (fatigue.status) {
       case 'Crítico':
-        statusColor = Colors.redAccent;
+        statusColor = AppColors.primaryLight;
         statusIcon = Icons.warning_amber_rounded;
         break;
       case 'Atenção':
-        statusColor = Colors.orangeAccent;
+        statusColor = AppColors.warning;
         statusIcon = Icons.info_outline;
         break;
       case 'Ideal':
-        statusColor = Colors.greenAccent;
+        statusColor = AppColors.success;
         statusIcon = Icons.check_circle_outline;
         break;
       case 'Estímulo Leve':
-        statusColor = Colors.blueAccent;
+        statusColor = AppColors.info;
         statusIcon = Icons.trending_up_rounded;
         break;
       default:
-        statusColor = Colors.grey;
+        statusColor = context.onSurface;
         statusIcon = Icons.help_outline_rounded;
     }
 
@@ -53,7 +53,7 @@ class FatigueInsightsCard extends ConsumerWidget {
                   ),
                   decoration: BoxDecoration(
                     color: statusColor.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(AppRadii.lg),
                     border: Border.all(
                       color: statusColor.withValues(alpha: 0.4),
                       width: 1,
@@ -146,7 +146,7 @@ class FatigueInsightsCard extends ConsumerWidget {
                           '${(fatigue.failureRatio * 100).toStringAsFixed(0)}%',
                           Icons.flash_on_rounded,
                           valueColor: fatigue.failureRatio >= 0.45
-                              ? Colors.redAccent
+                              ? AppColors.primaryLight
                               : null,
                         ),
                       ],
@@ -170,10 +170,10 @@ class FatigueInsightsCard extends ConsumerWidget {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: Colors.redAccent.withValues(alpha: 0.05),
-                    borderRadius: BorderRadius.circular(8),
+                    color: AppColors.primaryLight.withValues(alpha: 0.05),
+                    borderRadius: BorderRadius.circular(AppRadii.sm),
                     border: Border.all(
-                      color: Colors.redAccent.withValues(alpha: 0.15),
+                      color: AppColors.primaryLight.withValues(alpha: 0.15),
                     ),
                   ),
                   child: Column(
@@ -184,7 +184,7 @@ class FatigueInsightsCard extends ConsumerWidget {
                           const Icon(
                             Icons.warning_amber_rounded,
                             size: 16,
-                            color: Colors.redAccent,
+                            color: AppColors.primaryLight,
                           ),
                           const SizedBox(width: 6),
                           Text(
@@ -192,7 +192,7 @@ class FatigueInsightsCard extends ConsumerWidget {
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
-                              color: Colors.redAccent.withValues(alpha: 0.9),
+                              color: AppColors.primaryLight.withValues(alpha: 0.9),
                             ),
                           ),
                         ],
@@ -207,7 +207,7 @@ class FatigueInsightsCard extends ConsumerWidget {
                               Text(
                                 '• ',
                                 style: TextStyle(
-                                  color: Colors.redAccent.withValues(
+                                  color: AppColors.primaryLight.withValues(
                                     alpha: 0.9,
                                   ),
                                   fontSize: 13,

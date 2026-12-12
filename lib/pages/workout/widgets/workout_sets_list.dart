@@ -29,7 +29,7 @@ class WorkoutSetsList extends StatelessWidget {
         color: isDark
             ? AppColors.primary.withValues(red: 0.08)
             : AppColors.primary.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppRadii.md),
         border: Border.all(
           color: isDark
               ? AppColors.primary.withValues(alpha: 0.2)
@@ -57,7 +57,7 @@ class WorkoutSetsList extends StatelessWidget {
               final serieNum = group.first.serie;
               return InkWell(
                 onTap: () => onTapSeries(serieNum),
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(AppRadii.sm),
                 child: Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,
@@ -65,7 +65,7 @@ class WorkoutSetsList extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: AppColors.primary.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(AppRadii.sm),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,

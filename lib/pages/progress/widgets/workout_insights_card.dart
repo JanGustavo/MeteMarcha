@@ -22,19 +22,19 @@ class WorkoutInsightsCard extends ConsumerWidget {
       String type;
       if (fatigue.status == 'Crítico') {
         icon = Icons.warning_amber_rounded;
-        color = Colors.redAccent;
+        color = AppColors.primaryLight;
         type = 'warning';
       } else if (fatigue.status == 'Atenção') {
         icon = Icons.info_outline;
-        color = Colors.orangeAccent;
+        color = AppColors.warning;
         type = 'warning';
       } else if (fatigue.status == 'Ideal') {
         icon = Icons.check_circle_outline;
-        color = Colors.greenAccent;
+        color = AppColors.success;
         type = 'positive';
       } else {
         icon = Icons.trending_up_rounded;
-        color = Colors.blueAccent;
+        color = AppColors.info;
         type = 'neutral';
       }
 
@@ -89,7 +89,7 @@ class WorkoutInsightsCard extends ConsumerWidget {
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: insight.color.withValues(alpha: 0.06),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadii.md),
                     border: Border.all(
                       color: insight.color.withValues(alpha: 0.25),
                       width: 1.0,

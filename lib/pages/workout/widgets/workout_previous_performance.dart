@@ -27,7 +27,7 @@ class WorkoutPreviousPerformance extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: context.surfaceColor,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppRadii.md),
         border: Border.all(color: context.divider),
       ),
       child: Column(
@@ -74,7 +74,7 @@ class WorkoutPreviousPerformance extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: context.cardColor,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(AppRadii.sm),
                 ),
                 child: Text(
                   'S${l.serie}: ${l.peso}kg × ${l.repeticoes}$ladoStr$eqStr',

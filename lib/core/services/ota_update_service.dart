@@ -135,12 +135,12 @@ class OtaUpdateService {
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.card,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.lg)),
         title: const Row(
           children: [
             Icon(Icons.system_update_rounded, color: AppColors.primaryLight),
             SizedBox(width: 10),
-            Text('Nova Versão!', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            Text('Nova Versão!', style: TextStyle(color: AppColors.onPrimary, fontWeight: FontWeight.bold)),
           ],
         ),
         content: Text(
@@ -159,9 +159,9 @@ class OtaUpdateService {
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.md)),
             ),
-            child: const Text('Atualizar', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            child: const Text('Atualizar', style: TextStyle(color: AppColors.onPrimary, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -275,8 +275,8 @@ class _DownloadProgressDialogState extends State<_DownloadProgressDialog> {
     final double percent = double.tryParse(_progress) ?? 0.0;
     return AlertDialog(
       backgroundColor: AppColors.card,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: const Text('Baixando Atualização', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.lg)),
+      title: const Text('Baixando Atualização', style: TextStyle(color: AppColors.onPrimary, fontWeight: FontWeight.bold)),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -297,7 +297,7 @@ class _DownloadProgressDialogState extends State<_DownloadProgressDialog> {
                 ),
                 Text(
                   '${percent.toInt()}%',
-                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                  style: const TextStyle(color: AppColors.onPrimary, fontWeight: FontWeight.bold, fontSize: 16),
                 ),
               ],
             ),

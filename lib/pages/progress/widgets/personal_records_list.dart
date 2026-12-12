@@ -98,7 +98,7 @@ class _RecordItem extends StatelessWidget {
           style: TextStyle(fontSize: 11, color: context.onSurface),
         ),
         trailing: InkWell(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadii.sm),
           onTap: () {
             ScaffoldMessenger.of(context).hideCurrentSnackBar();
 

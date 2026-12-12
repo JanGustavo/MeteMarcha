@@ -67,11 +67,11 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                       height: 44,
                       decoration: BoxDecoration(
                         color: AppColors.primary,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(AppRadii.md),
                       ),
                       child: const Icon(
                         Icons.fitness_center_rounded,
-                        color: Colors.white,
+                        color: AppColors.onPrimary,
                         size: 24,
                       ),
                     ),
@@ -82,7 +82,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                         fontSize: 18,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 0.5,
-                        color: Colors.white,
+                        color: AppColors.onPrimary,
                       ),
                     ),
                   ],
@@ -97,7 +97,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                         fontWeight: FontWeight.w800,
                         height: 1.1,
                         letterSpacing: -1.5,
-                        color: Colors.white,
+                        color: AppColors.onPrimary,
                       ),
                 ),
                 const SizedBox(height: 24),
@@ -164,14 +164,14 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                             children: [
                               TextSpan(
                                   text: 'A',
-                                  style: TextStyle(color: Colors.white)),
+                                  style: TextStyle(color: AppColors.onPrimary)),
                               TextSpan(
                                   text: 'B',
                                   style:
                                       TextStyle(color: AppColors.primaryLight)),
                               TextSpan(
                                   text: 'C',
-                                  style: TextStyle(color: Colors.white)),
+                                  style: TextStyle(color: AppColors.onPrimary)),
                             ],
                           ),
                         ),
@@ -200,14 +200,14 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                             children: [
                               TextSpan(
                                   text: 'A',
-                                  style: TextStyle(color: Colors.white)),
+                                  style: TextStyle(color: AppColors.onPrimary)),
                               TextSpan(
                                   text: 'B',
                                   style:
                                       TextStyle(color: AppColors.primaryLight)),
                               TextSpan(
                                   text: 'C',
-                                  style: TextStyle(color: Colors.white)),
+                                  style: TextStyle(color: AppColors.onPrimary)),
                               TextSpan(
                                   text: 'D',
                                   style:
@@ -241,14 +241,14 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                             children: [
                               TextSpan(
                                   text: 'A',
-                                  style: TextStyle(color: Colors.white)),
+                                  style: TextStyle(color: AppColors.onPrimary)),
                               TextSpan(
                                   text: 'B',
                                   style:
                                       TextStyle(color: AppColors.primaryLight)),
                               TextSpan(
                                   text: 'C',
-                                  style: TextStyle(color: Colors.white)),
+                                  style: TextStyle(color: AppColors.onPrimary)),
                               TextSpan(
                                   text: 'D',
                                   style:
@@ -282,7 +282,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                           fontSize: 26,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 1,
-                          color: Colors.white,
+                          color: AppColors.onPrimary,
                         ),
                       ),
                       subtitle: 'Crie sua própria rotina',
@@ -308,7 +308,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                           side: const BorderSide(
                               color: AppColors.primary, width: 1.2),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16)),
+                              borderRadius: BorderRadius.circular(AppRadii.lg)),
                           padding: const EdgeInsets.symmetric(vertical: 16),
                         ),
                         onPressed: () => _showImportJsonDialog(context, ref),
@@ -333,7 +333,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                           side: const BorderSide(
                               color: AppColors.primary, width: 1.2),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16)),
+                              borderRadius: BorderRadius.circular(AppRadii.lg)),
                           padding: const EdgeInsets.symmetric(vertical: 16),
                         ),
                         onPressed: () => _importBackup(context, ref),
@@ -397,7 +397,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
       margin: EdgeInsets.zero,
       color: context.cardColor,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.lg),
         side: BorderSide(color: context.divider, width: 1),
       ),
       child: InkWell(
@@ -455,7 +455,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
       backgroundColor: context.cardColor,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
       ),
       builder: (ctx) => SafeArea(
         child: Padding(
@@ -472,7 +472,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
               children: [
                 // Imagem do Treino como Banner
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadii.md),
                   child: AspectRatio(
                       aspectRatio: _photoRatio(assetPath),
                       child: Image.asset(assetPath, fit: BoxFit.cover)),
@@ -513,7 +513,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                 Text(
                   desc,
                   style: const TextStyle(
-                      color: Colors.white, fontSize: 14, height: 1.4),
+                      color: AppColors.onPrimary, fontSize: 14, height: 1.4),
                 ),
                 const SizedBox(height: 16),
                 const Text(
@@ -611,7 +611,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
           : 3;
 
   Widget _buildWorkoutCardImage(String assetPath) => ClipRRect(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppRadii.md),
       child: AspectRatio(
           aspectRatio: _photoRatio(assetPath),
           child: Image.asset(assetPath, fit: BoxFit.cover)));
@@ -637,7 +637,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
         builder: (ctx) => AlertDialog(
           backgroundColor: context.cardColor,
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.lg)),
           title: const Text('Restaurar Backup?'),
           content: const Text(
             'ATENÇÃO: Isso irá substituir todos os dados atuais do aplicativo pelo arquivo selecionado. Esta ação não pode ser desfeita.',
@@ -764,7 +764,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
           return AlertDialog(
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.lg)),
             title: Row(
               children: [
                 Icon(
@@ -800,7 +800,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
                           color: context.cardColor,
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadii.md),
                           border: Border.all(color: context.divider),
                         ),
                         child: Text(
@@ -829,7 +829,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                                   foregroundColor: AppColors.primaryLight,
                                   elevation: 0,
                                   shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(10)),
+                                      borderRadius: BorderRadius.circular(AppRadii.md)),
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 12),
                                 ),
@@ -891,7 +891,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                               },
                               style: OutlinedButton.styleFrom(
                                 shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(10)),
+                                    borderRadius: BorderRadius.circular(AppRadii.md)),
                                 side: BorderSide(color: context.divider),
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 12),
@@ -913,7 +913,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                         controller: textCtrl,
                         maxLines: 8,
                         style: TextStyle(
-                            fontFamily: 'monospace',
+                            fontFamily: AppTextStyles.monoFamily,
                             fontSize: 11,
                             color: context.onBackground),
                         decoration: InputDecoration(
@@ -921,7 +921,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                           alignLabelWithHint: true,
                           contentPadding: const EdgeInsets.all(12),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadii.md),
                             borderSide: BorderSide(color: context.divider),
                           ),
                           filled: true,
@@ -935,7 +935,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                             clearUnused = !clearUnused;
                           });
                         },
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(AppRadii.sm),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
                               vertical: 6, horizontal: 4),
@@ -990,7 +990,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                           alignLabelWithHint: true,
                           contentPadding: const EdgeInsets.all(12),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadii.md),
                             borderSide: BorderSide(color: context.divider),
                           ),
                           filled: true,
@@ -1002,22 +1002,22 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: Colors.redAccent.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(8),
+                            color: AppColors.primaryLight.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(AppRadii.sm),
                             border: Border.all(
-                                color: Colors.redAccent.withValues(alpha: 0.3)),
+                                color: AppColors.primaryLight.withValues(alpha: 0.3)),
                           ),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Icon(Icons.error_outline_rounded,
-                                  color: Colors.redAccent, size: 16),
+                                  color: AppColors.primaryLight, size: 16),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   errorMessage,
                                   style: const TextStyle(
-                                      color: Colors.redAccent,
+                                      color: AppColors.primaryLight,
                                       fontSize: 11,
                                       height: 1.3),
                                 ),
@@ -1139,14 +1139,14 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 20, vertical: 12),
                               shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10)),
+                                  borderRadius: BorderRadius.circular(AppRadii.md)),
                             ),
                             child: isLoading
                                 ? const SizedBox(
                                     width: 16,
                                     height: 16,
                                     child: CircularProgressIndicator(
-                                        strokeWidth: 2, color: Colors.white),
+                                        strokeWidth: 2, color: AppColors.onPrimary),
                                   )
                                 : const Row(
                                     mainAxisSize: MainAxisSize.min,

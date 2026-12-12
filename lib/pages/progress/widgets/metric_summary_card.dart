@@ -33,7 +33,7 @@ class MetricSummaryCard extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: cardBgColor,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadii.md),
         border: Border.all(color: borderColor),
       ),
       child: Column(
@@ -98,9 +98,9 @@ class MetricSummaryCard extends StatelessWidget {
               ],
             )
           else
-            const Text(
+            Text(
               'Sem histórico',
-              style: TextStyle(fontSize: 9, color: Colors.grey),
+              style: TextStyle(fontSize: 9, color: context.onSurface),
             ),
         ],
       ),

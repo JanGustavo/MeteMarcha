@@ -773,7 +773,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('As repetições devem ser maiores que zero.'),
-          backgroundColor: Colors.redAccent,
+          backgroundColor: AppColors.primaryLight,
         ),
       );
       return;
@@ -784,7 +784,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('A carga deve ser maior que zero.'),
-          backgroundColor: Colors.redAccent,
+          backgroundColor: AppColors.primaryLight,
         ),
       );
       return;
@@ -853,7 +853,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Erro ao salvar no banco: $e'),
-            backgroundColor: Colors.redAccent,
+            backgroundColor: AppColors.primaryLight,
             duration: const Duration(seconds: 8),
           ),
         );
@@ -1050,7 +1050,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
             return AlertDialog(
               backgroundColor: context.cardColor,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadii.lg),
               ),
               titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
               contentPadding: const EdgeInsets.symmetric(horizontal: 20),
@@ -1104,7 +1104,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                               : AppColors.lightBackground.withValues(
                                   alpha: 0.5,
                                 ),
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadii.md),
                           border: Border.all(
                             color: context.divider.withValues(alpha: 0.5),
                           ),
@@ -1125,7 +1125,8 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                                               ? AppColors.info
                                               : AppColors.success)
                                           .withValues(alpha: 0.12),
-                                      borderRadius: BorderRadius.circular(6),
+                                      borderRadius:
+                                          BorderRadius.circular(AppRadii.sm),
                                     ),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
@@ -1249,13 +1250,13 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                           builder: (cConfirm) => AlertDialog(
                             backgroundColor: context.cardColor,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: BorderRadius.circular(AppRadii.lg),
                             ),
                             title: const Row(
                               children: [
                                 Icon(
                                   Icons.warning_amber_rounded,
-                                  color: Colors.redAccent,
+                                  color: AppColors.primaryLight,
                                   size: 24,
                                 ),
                                 SizedBox(width: 8),
@@ -1273,8 +1274,8 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                               FilledButton(
                                 onPressed: () => Navigator.pop(cConfirm, true),
                                 style: FilledButton.styleFrom(
-                                  backgroundColor: Colors.redAccent,
-                                  foregroundColor: Colors.white,
+                                  backgroundColor: AppColors.primaryLight,
+                                  foregroundColor: AppColors.onPrimary,
                                 ),
                                 child: const Text('Excluir'),
                               ),
@@ -1288,7 +1289,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                       },
                       icon: const Icon(
                         Icons.delete_outline_rounded,
-                        color: Colors.redAccent,
+                        color: AppColors.primaryLight,
                       ),
                       tooltip: 'Excluir',
                     ),
@@ -1321,7 +1322,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                                       content: Text(
                                         'Carga e repetições devem ser maiores que zero.',
                                       ),
-                                      backgroundColor: Colors.redAccent,
+                                      backgroundColor: AppColors.primaryLight,
                                     ),
                                   );
                                 }
@@ -1455,15 +1456,15 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                       margin: const EdgeInsets.symmetric(vertical: 4),
                       decoration: BoxDecoration(
                         color: context.isDark
-                            ? Colors.white.withValues(alpha: 0.03)
-                            : Colors.black.withValues(alpha: 0.03),
-                        borderRadius: BorderRadius.circular(12),
+                            ? AppColors.onPrimary.withValues(alpha: 0.03)
+                            : AppColors.scrim.withValues(alpha: 0.03),
+                        borderRadius: BorderRadius.circular(AppRadii.md),
                         border: Border.all(color: context.divider, width: 1),
                       ),
                       child: Material(
                         color: Colors.transparent,
                         child: InkWell(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadii.md),
                           onTap: () async {
                             Navigator.pop(ctx);
                             setState(() {
@@ -1484,7 +1485,8 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                                     color: AppColors.warning.withValues(
                                       alpha: 0.12,
                                     ),
-                                    borderRadius: BorderRadius.circular(8),
+                                    borderRadius:
+                                        BorderRadius.circular(AppRadii.sm),
                                   ),
                                   child: const Icon(
                                     Icons.fitness_center_rounded,
@@ -1736,7 +1738,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Erro ao gerar imagem: $e'),
-            backgroundColor: Colors.redAccent,
+            backgroundColor: AppColors.primaryLight,
           ),
         );
       }
@@ -1766,7 +1768,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                   ? Icons.trending_up_rounded
                   : Icons.trending_down_rounded,
               size: 11,
-              color: isOverload ? Colors.greenAccent : Colors.orangeAccent,
+              color: isOverload ? AppColors.success : AppColors.warning,
             ),
             const SizedBox(width: 2),
             Text(
@@ -1776,7 +1778,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
               style: TextStyle(
                 fontSize: 9,
                 fontWeight: FontWeight.bold,
-                color: isOverload ? Colors.greenAccent : Colors.orangeAccent,
+                color: isOverload ? AppColors.success : AppColors.warning,
               ),
             ),
           ],
@@ -1790,8 +1792,8 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
       context: context,
       barrierDismissible: false,
       barrierColor: isDark
-          ? Colors.black.withValues(alpha: 0.85)
-          : Colors.white.withValues(alpha: 0.9),
+          ? AppColors.scrim.withValues(alpha: 0.85)
+          : AppColors.onPrimary.withValues(alpha: 0.9),
       transitionDuration: const Duration(milliseconds: 300),
       pageBuilder: (context, anim1, anim2) => const SizedBox.shrink(),
       transitionBuilder: (context, anim1, anim2, child) {
@@ -1812,26 +1814,12 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                       key: _shareCardKey,
                       child: Container(
                         decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              context.cardColor,
-                              context.cardColor.withValues(alpha: 0.95),
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          borderRadius: BorderRadius.circular(24),
+                          color: context.cardColor,
+                          borderRadius: BorderRadius.circular(AppRadii.lg),
                           border: Border.all(
-                            color: AppColors.primary.withValues(alpha: 0.35),
+                            color: context.divider,
                             width: 1.5,
                           ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.primary.withValues(alpha: 0.15),
-                              blurRadius: 24,
-                              spreadRadius: 4,
-                            ),
-                          ],
                         ),
                         padding: const EdgeInsets.symmetric(
                           horizontal: 20,
@@ -1840,33 +1828,18 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            // Glowing circular Trophy/Cup Container
+                            // Circulo solido CARTADA com o trofeu do PR
                             Container(
                               width: 76,
                               height: 76,
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: [
-                                    Colors.amber.shade300,
-                                    Colors.orange.shade600,
-                                  ],
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                ),
+                              decoration: const BoxDecoration(
+                                color: AppColors.primary,
                                 shape: BoxShape.circle,
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.orange.withValues(alpha: 0.4),
-                                    blurRadius: 16,
-                                    spreadRadius: 2,
-                                    offset: const Offset(0, 4),
-                                  ),
-                                ],
                               ),
                               child: const Icon(
                                 Icons.emoji_events_rounded,
                                 size: 40,
-                                color: Colors.white,
+                                color: AppColors.onPrimary,
                               ),
                             ),
                             const SizedBox(height: 20),
@@ -1903,7 +1876,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                                 Expanded(
                                   child: _buildFinishStatCard(
                                     icon: Icons.timer_rounded,
-                                    iconColor: Colors.blueAccent,
+                                    iconColor: AppColors.info,
                                     label: 'Duração',
                                     value: WeekUtils.formatDuration(
                                       _sessionSecs,
@@ -1927,7 +1900,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                                 Expanded(
                                   child: _buildFinishStatCard(
                                     icon: Icons.view_headline_rounded,
-                                    iconColor: Colors.purpleAccent,
+                                    iconColor: AppColors.info,
                                     label: 'Séries',
                                     value: '$totalSets',
                                   ),
@@ -1936,7 +1909,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                                 Expanded(
                                   child: _buildFinishStatCard(
                                     icon: Icons.flash_on_rounded,
-                                    iconColor: Colors.greenAccent,
+                                    iconColor: AppColors.success,
                                     label: 'Volume Total',
                                     value: (totalVolume > 0
                                         ? '${totalVolume.toStringAsFixed(0)} kg'
@@ -1987,7 +1960,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                       width: double.infinity,
                       child: Container(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(AppRadii.lg),
                           boxShadow: [
                             BoxShadow(
                               color: AppColors.primary.withValues(alpha: 0.25),
@@ -2002,7 +1975,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                             backgroundColor: AppColors.primary,
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: BorderRadius.circular(AppRadii.lg),
                             ),
                           ),
                           child: const Row(
@@ -2011,7 +1984,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                               Icon(
                                 Icons.image_rounded,
                                 size: 18,
-                                color: Colors.white,
+                                color: AppColors.onPrimary,
                               ),
                               SizedBox(width: 8),
                               Text(
@@ -2020,7 +1993,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                                   fontWeight: FontWeight.bold,
                                   fontSize: 13,
                                   letterSpacing: 0.5,
-                                  color: Colors.white,
+                                  color: AppColors.onPrimary,
                                 ),
                               ),
                             ],
@@ -2054,7 +2027,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                           ),
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(AppRadii.lg),
                           ),
                         ),
                         child: const Row(
@@ -2101,7 +2074,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                             backgroundColor: AppColors.success,
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: BorderRadius.circular(AppRadii.lg),
                             ),
                           ),
                           child: const Row(
@@ -2110,7 +2083,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                               Icon(
                                 Icons.analytics_rounded,
                                 size: 18,
-                                color: Colors.white,
+                                color: AppColors.onPrimary,
                               ),
                               SizedBox(width: 8),
                               Text(
@@ -2119,7 +2092,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                                   fontWeight: FontWeight.bold,
                                   fontSize: 13,
                                   letterSpacing: 0.5,
-                                  color: Colors.white,
+                                  color: AppColors.onPrimary,
                                 ),
                               ),
                             ],
@@ -2140,13 +2113,13 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                         style: OutlinedButton.styleFrom(
                           side: BorderSide(
                             color: isDark
-                                ? Colors.white.withValues(alpha: 0.12)
-                                : Colors.black.withValues(alpha: 0.12),
+                                ? AppColors.onPrimary.withValues(alpha: 0.12)
+                                : AppColors.scrim.withValues(alpha: 0.12),
                             width: 1,
                           ),
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(AppRadii.lg),
                           ),
                         ),
                         child: Row(
@@ -2206,13 +2179,13 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: isDark
-            ? Colors.white.withValues(alpha: 0.04)
-            : Colors.black.withValues(alpha: 0.04),
-        borderRadius: BorderRadius.circular(16),
+            ? AppColors.onPrimary.withValues(alpha: 0.04)
+            : AppColors.scrim.withValues(alpha: 0.04),
+        borderRadius: BorderRadius.circular(AppRadii.lg),
         border: Border.all(
           color: isDark
-              ? Colors.white.withValues(alpha: 0.06)
-              : Colors.black.withValues(alpha: 0.08),
+              ? AppColors.onPrimary.withValues(alpha: 0.06)
+              : AppColors.scrim.withValues(alpha: 0.08),
           width: 1,
         ),
       ),
@@ -2262,7 +2235,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
       backgroundColor: context.cardColor,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
       ),
       builder: (ctx) => const WorkoutMusicPanel(),
     );
@@ -2274,7 +2247,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
       backgroundColor: context.cardColor,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
       ),
       builder: (ctx) => WorkoutReferencePanel(
         exercise: ex,
@@ -2364,22 +2337,22 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.greenAccent.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(8),
+                  color: AppColors.success.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(AppRadii.sm),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(
                       Icons.flash_on_rounded,
-                      color: Colors.greenAccent,
+                      color: AppColors.success,
                       size: 14,
                     ),
                     const SizedBox(width: 4),
                     Text(
                       '${_sessionVolume.toStringAsFixed(0)} kg',
                       style: const TextStyle(
-                        color: Colors.greenAccent,
+                        color: AppColors.success,
                         fontWeight: FontWeight.bold,
                         fontSize: 12,
                       ),
@@ -2593,7 +2566,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                           child: WorkoutBadgeTag(
                             label: 'PR: ${_max1RM.toStringAsFixed(1)} kg',
                             icon: Icons.emoji_events_rounded,
-                            color: Colors.amber,
+                            color: AppColors.warning,
                           ),
                         ),
                       GestureDetector(
@@ -2675,7 +2648,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         color: context.cardColor,
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(AppRadii.sm),
                         border: Border.all(
                           color: context.divider.withValues(alpha: 0.5),
                         ),
@@ -3055,7 +3028,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
         return AlertDialog(
           backgroundColor: context.cardColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadii.lg),
           ),
           titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
           contentPadding: const EdgeInsets.symmetric(horizontal: 20),
@@ -3065,13 +3038,14 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: Colors.amber.withValues(alpha: isDark ? 0.15 : 0.08),
+                  color:
+                      AppColors.warning.withValues(alpha: isDark ? 0.15 : 0.08),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   Icons.emoji_events_rounded,
                   size: 24,
-                  color: Colors.amber,
+                  color: AppColors.warning,
                 ),
               ),
               const SizedBox(width: 12),
@@ -3081,7 +3055,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 18,
-                    color: Colors.amber,
+                    color: AppColors.warning,
                   ),
                 ),
               ),
@@ -3105,7 +3079,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                     color: isDark
                         ? AppColors.surface.withValues(alpha: 0.5)
                         : AppColors.lightBackground.withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadii.md),
                     border: Border.all(
                       color: context.divider.withValues(alpha: 0.5),
                     ),
@@ -3117,16 +3091,16 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                         style: const TextStyle(
                           fontSize: 32,
                           fontWeight: FontWeight.bold,
-                          color: Colors.amber,
+                          color: AppColors.warning,
                         ),
                       ),
                       const SizedBox(height: 4),
-                      const Text(
+                      Text(
                         '1RM Estimada (One-Rep Max)',
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
-                          color: Colors.grey,
+                          color: context.onSurface,
                         ),
                       ),
                     ],
@@ -3185,16 +3159,16 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: isDark
-                        ? Colors.black.withValues(alpha: 0.15)
-                        : Colors.grey.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(8),
+                        ? AppColors.scrim.withValues(alpha: 0.15)
+                        : context.onSurface.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(AppRadii.sm),
                   ),
                   child: Text(
                     log != null && log.repeticoes == 1
                         ? '1RM = Carga (pois foi realizada 1 repetição)'
                         : '1RM = Carga × (1 + Repetições / 30)',
                     style: const TextStyle(
-                      fontFamily: 'monospace',
+                      fontFamily: AppTextStyles.monoFamily,
                       fontSize: 11,
                     ),
                     textAlign: TextAlign.center,
@@ -3207,13 +3181,6 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
           actions: [
             FilledButton(
               onPressed: () => Navigator.pop(ctx),
-              style: FilledButton.styleFrom(
-                backgroundColor: Colors.amber,
-                foregroundColor: Colors.black87,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
               child: const Text(
                 'Entendi',
                 style: TextStyle(fontWeight: FontWeight.bold),
@@ -3231,7 +3198,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: const TextStyle(fontSize: 13, color: Colors.grey)),
+          Text(label, style: TextStyle(fontSize: 13, color: context.onSurface)),
           Text(
             value,
             style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),

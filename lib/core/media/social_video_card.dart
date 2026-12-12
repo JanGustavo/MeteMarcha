@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'social_video.dart';
 import 'embedded_video_native.dart'
     if (dart.library.js_interop) 'embedded_video_web.dart';
+import '../theme/app_theme.dart';
 
 class SocialVideoCard extends StatefulWidget {
   const SocialVideoCard(
@@ -32,14 +33,14 @@ class _SocialVideoCardState extends State<SocialVideoCard> {
         AspectRatio(
             aspectRatio: video.provider == 'YouTube' ? 16 / 9 : 9 / 16,
             child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadii.lg),
                 child: EmbeddedVideo(video: video)))
       else
         Semantics(
           button: true,
           label: 'Assistir vídeo do ${video.provider}',
           child: InkWell(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadii.lg),
             onTap: () async {
               await widget.beforePlay?.call();
               if (mounted) setState(() => opened = true);
@@ -47,7 +48,7 @@ class _SocialVideoCardState extends State<SocialVideoCard> {
             child: AspectRatio(
               aspectRatio: 16 / 9,
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadii.lg),
                 child: Stack(fit: StackFit.expand, children: [
                   ColoredBox(
                       color: Theme.of(context)
@@ -61,14 +62,14 @@ class _SocialVideoCardState extends State<SocialVideoCard> {
                   const ColoredBox(color: Color(0x33000000)),
                   const Center(
                       child: Icon(Icons.play_circle_fill,
-                          size: 64, color: Colors.white)),
+                          size: 64, color: AppColors.onPrimary)),
                   Positioned(
                       left: 16,
                       bottom: 12,
                       child: Text(video.provider,
-                          style: const TextStyle(
-                              color: Colors.white,
-                              backgroundColor: Colors.black54)))
+                          style: TextStyle(
+                              color: AppColors.onPrimary,
+                              backgroundColor: AppColors.scrim.withValues(alpha: 0.54))))
                 ]),
               ),
             ),

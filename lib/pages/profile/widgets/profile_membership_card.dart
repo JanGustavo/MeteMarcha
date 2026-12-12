@@ -58,7 +58,7 @@ class ProfileMembershipCard extends StatelessWidget {
         return Card(
           margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadii.lg),
             side: BorderSide(color: context.divider),
           ),
           child: Padding(
@@ -71,12 +71,12 @@ class ProfileMembershipCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: Colors.amber.withValues(alpha: 0.12),
+                        color: AppColors.warning.withValues(alpha: 0.12),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
                         Icons.credit_card_rounded,
-                        color: Colors.amber,
+                        color: AppColors.warning,
                         size: 24,
                       ),
                     ),
@@ -307,7 +307,7 @@ class ProfileMembershipCard extends StatelessWidget {
                           vertical: 12,
                         ),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadii.md),
                           borderSide: BorderSide(
                             color: context.divider,
                           ),
@@ -418,7 +418,7 @@ class ProfileMembershipCard extends StatelessWidget {
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         color: context.divider.withValues(alpha: 0.05),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(AppRadii.md),
                         border: Border.all(
                           color: context.divider.withValues(alpha: 0.1),
                         ),
@@ -502,7 +502,7 @@ class ProfileMembershipCard extends StatelessWidget {
                               content: Text(
                                 'Mensalidade de R\$ ${membership.value.toStringAsFixed(2)} paga! Próximo vencimento: ${dateFormatter.format(ref.read(membershipSettingsProvider).nextDueDate)}',
                               ),
-                              backgroundColor: Colors.green,
+                              backgroundColor: AppColors.success,
                             ),
                           );
                         }
@@ -510,13 +510,13 @@ class ProfileMembershipCard extends StatelessWidget {
                       icon: const Icon(Icons.check_circle_rounded),
                       label: const Text('Marcar como Pago'),
                       style: FilledButton.styleFrom(
-                        backgroundColor: Colors.green,
-                        foregroundColor: Colors.white,
+                        backgroundColor: AppColors.success,
+                        foregroundColor: AppColors.onPrimary,
                         padding: const EdgeInsets.symmetric(
                           vertical: 14,
                         ),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadii.md),
                         ),
                       ),
                     ),

@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../core/database/app_database.dart';
+import '../../core/theme/app_theme.dart';
 
 Future<Map<String, dynamic>> snapshotWorkout(
     AppDatabase db, WorkoutSession session) async {
@@ -78,7 +79,7 @@ Future<XFile> reportCover(Map<String, dynamic> report) async {
       Paint()..color = const Color(0xff101622));
   canvas.drawRRect(
       RRect.fromRectAndRadius(
-          const Rect.fromLTWH(48, 48, 64, 6), const Radius.circular(3)),
+          const Rect.fromLTWH(48, 48, 64, 6), const Radius.circular(AppRadii.sm)),
       Paint()..color = accent);
   void text(String value, double x, double y, double size, Color color,
       {double width = 624, int lines = 1}) {
@@ -88,7 +89,7 @@ Future<XFile> reportCover(Map<String, dynamic> report) async {
             style: TextStyle(
                 color: color,
                 fontSize: size,
-                fontFamily: 'Roboto',
+                fontFamily: AppTextStyles.uiFamily,
                 fontWeight: FontWeight.w600,
                 height: 1.25)),
         textDirection: TextDirection.ltr,
@@ -118,7 +119,7 @@ Future<XFile> reportCover(Map<String, dynamic> report) async {
   }
   canvas.drawRRect(
       RRect.fromRectAndRadius(
-          const Rect.fromLTWH(48, 587, 624, 76), const Radius.circular(16)),
+          const Rect.fromLTWH(48, 587, 624, 76), const Radius.circular(AppRadii.lg)),
       Paint()..color = const Color(0xff29263f));
   text('VER RELATÓRIO COMPLETO', 70, 612, 20, accent);
   final arrow = Paint()
@@ -177,7 +178,7 @@ class WorkoutReportPage extends StatelessWidget {
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
                       color: colors.primaryContainer.withValues(alpha: .35),
-                      borderRadius: BorderRadius.circular(20)),
+                      borderRadius: BorderRadius.circular(AppRadii.lg)),
                   child: Row(children: [
                     _Metric(
                         value:
@@ -201,7 +202,7 @@ class WorkoutReportPage extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                         border: Border.all(color: colors.outlineVariant),
-                        borderRadius: BorderRadius.circular(20)),
+                        borderRadius: BorderRadius.circular(AppRadii.lg)),
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

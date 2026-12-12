@@ -24,10 +24,10 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
   final Stopwatch _stopwatch = Stopwatch();
   Timer? _timer;
   late final PageController _pageController;
-  
+
   String _selectedType = 'Esteira';
   String _selectedIntensity = 'Moderada';
-  
+
   final List<Map<String, dynamic>> _cardioTypes = [
     {'name': 'Esteira', 'icon': Icons.directions_run_rounded},
     {'name': 'Bicicleta', 'icon': Icons.pedal_bike_rounded},
@@ -62,15 +62,16 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
         final elapsed = _stopwatch.elapsed;
         final minutes = elapsed.inMinutes;
         final seconds = elapsed.inSeconds % 60;
-        final timeStr = '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
+        final timeStr =
+            '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
         ForegroundTaskService.update(
-          '🏃 Cárdio Ativo: $_selectedType',
+          'Cárdio ativo: $_selectedType',
           'Tempo decorrido: $timeStr',
         );
       });
     });
     ForegroundTaskService.start(
-      '🏃 Cárdio Ativo: $_selectedType',
+      'Cárdio ativo: $_selectedType',
       'Tempo decorrido: 00:00',
     );
   }
@@ -82,7 +83,7 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
       _timer?.cancel();
     });
     ForegroundTaskService.update(
-      '🏃 Cárdio Pausado',
+      'Cárdio pausado',
       'Atividade: $_selectedType',
     );
   }
@@ -100,7 +101,8 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
         builder: (ctx) => AlertDialog(
           backgroundColor: context.cardColor,
           title: const Text('Tempo muito curto'),
-          content: const Text('Sua sessão de cárdio deve ter pelo menos 5 segundos para ser registrada.'),
+          content: const Text(
+              'Sua sessão de cárdio deve ter pelo menos 5 segundos para ser registrada.'),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
@@ -117,11 +119,11 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
 
   void _showSaveDialog(int elapsedSeconds) {
     final distanceController = TextEditingController();
-    
+
     final userProfile = ref.read(profileProvider).value;
     final peso = userProfile?.pesoAtual ?? 70.0;
     final hours = elapsedSeconds / 3600.0;
-    
+
     double getMetValue(String type, String intensity) {
       switch (type) {
         case 'Esteira':
@@ -148,16 +150,17 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
           return 5.0; // Moderada
       }
     }
-    
+
     final met = getMetValue(_selectedType, _selectedIntensity);
     final estimatedCalories = (met * peso * hours).round();
     final caloriesController = TextEditingController(
       text: estimatedCalories > 0 ? estimatedCalories.toString() : '',
     );
-    
+
     final minutes = elapsedSeconds ~/ 60;
     final seconds = elapsedSeconds % 60;
-    final timeStr = '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
+    final timeStr =
+        '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
 
     showDialog(
       context: context,
@@ -168,11 +171,12 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
           width: double.infinity,
           decoration: BoxDecoration(
             color: context.cardColor,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: context.divider.withValues(alpha: 0.8), width: 1.5),
+            borderRadius: BorderRadius.circular(AppRadii.lg),
+            border: Border.all(
+                color: context.divider.withValues(alpha: 0.8), width: 1.5),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.3),
+                color: AppColors.scrim.withValues(alpha: 0.3),
                 blurRadius: 16,
                 spreadRadius: 2,
               ),
@@ -181,28 +185,26 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Header com gradiente premium
+              // Header solido CARTADA (vermelho profundo, texto branco quente)
               Container(
-                padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [AppColors.primary, AppColors.primaryLight],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(22),
-                    topRight: Radius.circular(22),
+                    topLeft: Radius.circular(AppRadii.lg),
+                    topRight: Radius.circular(AppRadii.lg),
                   ),
                 ),
                 child: Column(
                   children: [
-                    const Icon(Icons.emoji_events_rounded, color: Colors.white, size: 44),
+                    const Icon(Icons.emoji_events_rounded,
+                        color: AppColors.onPrimary, size: 44),
                     const SizedBox(height: 8),
                     const Text(
                       'CÁRDIO CONCLUÍDO!',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: AppColors.onPrimary,
                         fontWeight: FontWeight.w900,
                         fontSize: 18,
                         letterSpacing: 1.5,
@@ -213,14 +215,14 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                       'Excelente esforço, continue superando seus limites!',
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.85),
+                        color: AppColors.onPrimary.withValues(alpha: 0.85),
                         fontSize: 11,
                       ),
                     ),
                   ],
                 ),
               ),
-              
+
               Padding(
                 padding: const EdgeInsets.all(20),
                 child: Column(
@@ -258,14 +260,16 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                             value: _selectedIntensity,
                             icon: Icons.flash_on_rounded,
                             valueColor: _selectedIntensity == 'Leve'
-                                ? Colors.teal
-                                : (_selectedIntensity == 'Alta' ? Colors.red : Colors.orange),
+                                ? AppColors.success
+                                : (_selectedIntensity == 'Alta'
+                                    ? AppColors.primaryLight
+                                    : AppColors.warning),
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 20),
-                    
+
                     Text(
                       'REGISTRE OS DADOS DE HOJE',
                       style: TextStyle(
@@ -278,7 +282,8 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                     const SizedBox(height: 10),
                     TextField(
                       controller: distanceController,
-                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      keyboardType:
+                          const TextInputType.numberWithOptions(decimal: true),
                       decoration: InputDecoration(
                         labelText: 'Distância (Km) - Opcional',
                         hintText: 'ex: 5.20',
@@ -286,12 +291,13 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                         filled: true,
                         fillColor: context.divider.withValues(alpha: 0.05),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadii.md),
                           borderSide: BorderSide(color: context.divider),
                         ),
                         focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: AppColors.primaryLight, width: 2),
+                          borderRadius: BorderRadius.circular(AppRadii.md),
+                          borderSide: const BorderSide(
+                              color: AppColors.primaryLight, width: 2),
                         ),
                       ),
                     ),
@@ -302,22 +308,25 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                       decoration: InputDecoration(
                         labelText: 'Calorias (kcal) - Opcional',
                         hintText: 'ex: 350',
-                        helperText: 'Estimativa sugerida: $estimatedCalories kcal',
-                        prefixIcon: const Icon(Icons.local_fire_department_rounded),
+                        helperText:
+                            'Estimativa sugerida: $estimatedCalories kcal',
+                        prefixIcon:
+                            const Icon(Icons.local_fire_department_rounded),
                         filled: true,
                         fillColor: context.divider.withValues(alpha: 0.05),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadii.md),
                           borderSide: BorderSide(color: context.divider),
                         ),
                         focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: AppColors.primaryLight, width: 2),
+                          borderRadius: BorderRadius.circular(AppRadii.md),
+                          borderSide: const BorderSide(
+                              color: AppColors.primaryLight, width: 2),
                         ),
                       ),
                     ),
                     const SizedBox(height: 24),
-                    
+
                     // Ações
                     Row(
                       children: [
@@ -328,7 +337,8 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                               Navigator.pop(ctx);
                               setState(() {
                                 _stopwatch.start();
-                                _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+                                _timer = Timer.periodic(
+                                    const Duration(seconds: 1), (timer) {
                                   setState(() {});
                                 });
                               });
@@ -336,32 +346,42 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                             style: OutlinedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 14),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius:
+                                    BorderRadius.circular(AppRadii.md),
                               ),
                             ),
-                            child: const Text('VOLTAR', style: TextStyle(fontSize: 11)),
+                            child: const Text('VOLTAR',
+                                style: TextStyle(fontSize: 11)),
                           ),
                         ),
                         const SizedBox(width: 8),
                         OutlinedButton(
                           onPressed: () {
                             final durationStr = timeStr;
-                            final distanceStr = distanceController.text.isNotEmpty ? '${distanceController.text} km' : 'Não informada';
-                            final calStr = caloriesController.text.isNotEmpty ? '${caloriesController.text} kcal' : 'Não informada';
-                            final shareText = '🔥 METE MARCHA FIT — CÁRDIO CONCLUÍDO! 🔥\n'
+                            final distanceStr =
+                                distanceController.text.isNotEmpty
+                                    ? '${distanceController.text} km'
+                                    : 'Não informada';
+                            final calStr = caloriesController.text.isNotEmpty
+                                ? '${caloriesController.text} kcal'
+                                : 'Não informada';
+                            final shareText =
+                                '🔥 METE MARCHA FIT — CÁRDIO CONCLUÍDO! 🔥\n'
                                 'Acabei de completar uma sessão de cárdio!\n\n'
-                                '🏃 Atividade: $_selectedType\n'
+                                'Atividade: $_selectedType\n'
                                 '⚡ Intensidade: $_selectedIntensity\n'
                                 '⏱️ Duração: $durationStr\n'
                                 '🏁 Distância: $distanceStr\n'
                                 '🔥 Calorias: $calStr\n\n'
                                 '#MeteMarchaFit #Foco #Constancia #GymLife';
-                            SharePlus.instance.share(ShareParams(text: shareText));
+                            SharePlus.instance
+                                .share(ShareParams(text: shareText));
                           },
                           style: OutlinedButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 14, horizontal: 16),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(AppRadii.md),
                             ),
                           ),
                           child: const Icon(Icons.share_rounded, size: 20),
@@ -371,9 +391,11 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                           flex: 4,
                           child: FilledButton(
                             onPressed: () async {
-                              final distance = double.tryParse(distanceController.text.replaceAll(',', '.'));
-                              final calories = int.tryParse(caloriesController.text);
-                              
+                              final distance = double.tryParse(
+                                  distanceController.text.replaceAll(',', '.'));
+                              final calories =
+                                  int.tryParse(caloriesController.text);
+
                               final entry = CardiosCompanion.insert(
                                 data: DateTime.now().toIso8601String(),
                                 tipo: _selectedType,
@@ -384,37 +406,47 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                               );
 
                               final nav = Navigator.of(context);
-                              final scaffoldMessenger = ScaffoldMessenger.of(context);
+                              final scaffoldMessenger =
+                                  ScaffoldMessenger.of(context);
 
                               try {
-                                await ref.read(cardioDaoProvider).insertCardio(entry);
-                                
+                                await ref
+                                    .read(cardioDaoProvider)
+                                    .insertCardio(entry);
+
                                 // Sincroniza cardio finalizado com o Health Connect
                                 try {
                                   final now = DateTime.now();
-                                  final start = now.subtract(Duration(seconds: elapsedSeconds));
-                                  
+                                  final start = now.subtract(
+                                      Duration(seconds: elapsedSeconds));
+
                                   HealthWorkoutActivityType activityType;
                                   switch (_selectedType) {
                                     case 'Esteira':
                                     case 'Corrida de Rua':
-                                      activityType = HealthWorkoutActivityType.RUNNING;
+                                      activityType =
+                                          HealthWorkoutActivityType.RUNNING;
                                       break;
                                     case 'Bicicleta':
-                                      activityType = HealthWorkoutActivityType.BIKING;
+                                      activityType =
+                                          HealthWorkoutActivityType.BIKING;
                                       break;
                                     case 'Escada':
-                                      activityType = HealthWorkoutActivityType.STAIR_CLIMBING;
+                                      activityType = HealthWorkoutActivityType
+                                          .STAIR_CLIMBING;
                                       break;
                                     case 'Elíptico':
-                                      activityType = HealthWorkoutActivityType.ELLIPTICAL;
+                                      activityType =
+                                          HealthWorkoutActivityType.ELLIPTICAL;
                                       break;
                                     default:
-                                      activityType = HealthWorkoutActivityType.OTHER;
+                                      activityType =
+                                          HealthWorkoutActivityType.OTHER;
                                   }
 
                                   final calVal = calories ?? estimatedCalories;
-                                  await HealthConnectService.instance.syncWorkout(
+                                  await HealthConnectService.instance
+                                      .syncWorkout(
                                     title: 'Cárdio - $_selectedType',
                                     start: start,
                                     end: now,
@@ -422,7 +454,8 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                                     activityType: activityType,
                                   );
                                 } catch (e) {
-                                  debugPrint('Erro ao sincronizar cardio com Health Connect: $e');
+                                  debugPrint(
+                                      'Erro ao sincronizar cardio com Health Connect: $e');
                                 }
 
                                 // Toca som de treino concluído
@@ -437,16 +470,18 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
 
                                 scaffoldMessenger.showSnackBar(
                                   const SnackBar(
-                                    content: Text('Sessão de cárdio salva com sucesso! 🏃'),
-                                    backgroundColor: Colors.green,
+                                    content: Text(
+                                        'Sessão de cardio salva com sucesso!'),
+                                    backgroundColor: AppColors.success,
                                   ),
                                 );
                               } catch (e) {
-                                debugPrint('Erro ao salvar cárdio no banco: $e');
+                                debugPrint(
+                                    'Erro ao salvar cárdio no banco: $e');
                                 scaffoldMessenger.showSnackBar(
                                   SnackBar(
                                     content: Text('Erro ao salvar: $e'),
-                                    backgroundColor: Colors.red,
+                                    backgroundColor: AppColors.primaryLight,
                                   ),
                                 );
                               }
@@ -454,9 +489,10 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                             style: FilledButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 14),
                               backgroundColor: AppColors.primary,
-                              foregroundColor: Colors.white,
+                              foregroundColor: AppColors.onPrimary,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius:
+                                    BorderRadius.circular(AppRadii.md),
                               ),
                             ),
                             child: const Text('SALVAR'),
@@ -485,7 +521,7 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: context.divider.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadii.lg),
         border: Border.all(color: context.divider.withValues(alpha: 0.1)),
       ),
       child: Row(
@@ -529,7 +565,9 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
     final hours = twoDigits(duration.inHours);
     final minutes = twoDigits(duration.inMinutes.remainder(60));
     final seconds = twoDigits(duration.inSeconds.remainder(60));
-    return duration.inHours > 0 ? '$hours:$minutes:$seconds' : '$minutes:$seconds';
+    return duration.inHours > 0
+        ? '$hours:$minutes:$seconds'
+        : '$minutes:$seconds';
   }
 
   @override
@@ -539,7 +577,7 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Cronômetro de Cárdio 🏃'),
+        title: const Text('Cronômetro de cardio'),
       ),
       body: SafeArea(
         child: Column(
@@ -586,30 +624,19 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                         );
                       },
                       child: Container(
-                        margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+                        margin: const EdgeInsets.symmetric(
+                            vertical: 4, horizontal: 4),
                         decoration: BoxDecoration(
-                          gradient: isSelected
-                              ? const LinearGradient(
-                                  colors: [AppColors.primary, AppColors.primaryLight],
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                )
-                              : null,
-                          color: isSelected ? null : context.cardColor,
-                          borderRadius: BorderRadius.circular(16),
+                          color: isSelected
+                              ? AppColors.primary
+                              : context.cardColor,
+                          borderRadius: BorderRadius.circular(AppRadii.lg),
                           border: Border.all(
-                            color: isSelected ? Colors.transparent : context.divider,
+                            color: isSelected
+                                ? Colors.transparent
+                                : context.divider,
                             width: 1.5,
                           ),
-                          boxShadow: isSelected
-                              ? [
-                                  BoxShadow(
-                                    color: AppColors.primary.withValues(alpha: 0.3),
-                                    blurRadius: 8,
-                                    offset: const Offset(0, 4),
-                                  )
-                                ]
-                              : null,
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -617,15 +644,19 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                             Icon(
                               type['icon'],
                               size: 36,
-                              color: isSelected ? Colors.white : context.onSurface,
+                              color: isSelected
+                                  ? AppColors.onPrimary
+                                  : context.onSurface,
                             ),
                             const SizedBox(height: 8),
                             Text(
                               type['name'],
                               style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold,
-                                  color: isSelected ? Colors.white : context.onBackground,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                color: isSelected
+                                    ? AppColors.onPrimary
+                                    : context.onBackground,
                               ),
                             ),
                           ],
@@ -650,9 +681,11 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                     child: ChoiceChip(
                       label: Text(intensity),
                       selected: isSelected,
-                      selectedColor: intensity == 'Leve' 
-                          ? Colors.teal.shade700 
-                          : (intensity == 'Moderada' ? Colors.orange.shade700 : Colors.red.shade700),
+                      selectedColor: intensity == 'Leve'
+                          ? AppColors.success
+                          : (intensity == 'Moderada'
+                              ? AppColors.warning
+                              : AppColors.primaryLight),
                       onSelected: (selected) {
                         if (selected) {
                           AudioService().playClick();
@@ -680,13 +713,16 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                       shape: BoxShape.circle,
                       color: context.divider.withValues(alpha: 0.05),
                       border: Border.all(
-                        color: isRunning ? AppColors.primaryLight : context.divider,
+                        color: isRunning
+                            ? AppColors.primaryLight
+                            : context.divider,
                         width: 4,
                       ),
                       boxShadow: isRunning
                           ? [
                               BoxShadow(
-                                color: AppColors.primaryLight.withValues(alpha: 0.15),
+                                color: AppColors.primaryLight
+                                    .withValues(alpha: 0.15),
                                 blurRadius: 20,
                                 spreadRadius: 5,
                               )
@@ -696,10 +732,9 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                     child: Center(
                       child: Text(
                         _formatTime(elapsed),
-                        style: const TextStyle(
+                        style: AppTextStyles.mono(
                           fontSize: 48,
-                          fontWeight: FontWeight.w900,
-                          fontFeatures: [FontFeature.tabularFigures()],
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
@@ -708,7 +743,9 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                   Text(
                     isRunning ? 'CÁRDIO EM ANDAMENTO' : 'PAUSADO',
                     style: TextStyle(
-                      color: isRunning ? AppColors.primaryLight : context.onSurface,
+                      color: isRunning
+                          ? AppColors.primaryLight
+                          : context.onSurface,
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
                       letterSpacing: 1.5,
@@ -731,18 +768,23 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                     FloatingActionButton.large(
                       heroTag: 'finish_cardio',
                       onPressed: _stopAndSave,
-                      backgroundColor: Colors.red.shade800,
-                      foregroundColor: Colors.white,
+                      backgroundColor: AppColors.primaryLight,
+                      foregroundColor: AppColors.onPrimary,
                       child: const Icon(Icons.stop_rounded, size: 36),
                     ),
-                  
+
                   // Play / Pause Button
                   FloatingActionButton.large(
                     heroTag: 'play_pause_cardio',
                     onPressed: isRunning ? _pauseStopwatch : _startStopwatch,
-                    backgroundColor: isRunning ? Colors.amber.shade700 : AppColors.primary,
-                    foregroundColor: Colors.white,
-                    child: Icon(isRunning ? Icons.pause_rounded : Icons.play_arrow_rounded, size: 40),
+                    backgroundColor:
+                        isRunning ? AppColors.warning : AppColors.primary,
+                    foregroundColor: AppColors.onPrimary,
+                    child: Icon(
+                        isRunning
+                            ? Icons.pause_rounded
+                            : Icons.play_arrow_rounded,
+                        size: 40),
                   ),
                 ],
               ),

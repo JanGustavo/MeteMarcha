@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'weekly_consistency.dart';
+import '../../core/theme/app_theme.dart';
 
 String rewardCaption(EarnedReward reward) {
   final text = '${reward.title}\n${reward.detail}';
@@ -21,7 +22,7 @@ Future<XFile> rewardCover(EarnedReward reward) async {
         text: TextSpan(
             text: value,
             style: TextStyle(
-                fontFamily: 'Roboto',
+                fontFamily: AppTextStyles.uiFamily,
                 fontSize: size,
                 color: color,
                 fontWeight: FontWeight.w700,
@@ -47,7 +48,7 @@ Future<XFile> rewardCover(EarnedReward reward) async {
       text: TextSpan(
           text: reward.value,
           style: TextStyle(
-              fontFamily: 'Roboto',
+              fontFamily: AppTextStyles.uiFamily,
               fontSize: reward.kind == 'weeks' ? 90 : 48,
               fontWeight: FontWeight.w800,
               color: ink)),

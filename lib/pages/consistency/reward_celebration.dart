@@ -7,6 +7,7 @@ import '../../core/consistency/consistency_provider.dart';
 import '../../core/consistency/reward_sharing.dart';
 import '../../core/services/squad_service.dart';
 import '../squads/squads_page.dart';
+import '../../core/theme/app_theme.dart';
 
 class ConsistencyMedal extends StatelessWidget {
   const ConsistencyMedal(
@@ -22,7 +23,7 @@ class ConsistencyMedal extends StatelessWidget {
           height: size,
           child: CustomPaint(
               painter:
-                  _MedalPainter(locked ? Colors.grey : const Color(0xffefba58)),
+                  _MedalPainter(locked ? context.onSurface : const Color(0xffefba58)),
               child: Center(
                   child: Padding(
                       padding: EdgeInsets.all(size * .2),
@@ -34,7 +35,7 @@ class ConsistencyMedal extends StatelessWidget {
                                   fontSize: size * .29,
                                   fontWeight: FontWeight.w900,
                                   color: locked
-                                      ? Colors.grey
+                                      ? context.onSurface
                                       : const Color(0xffefba58)))))))));
 }
 
@@ -85,7 +86,7 @@ Future<void> showRewardCelebration(
       useSafeArea: true,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.lg))),
       builder: (_) => RewardCelebration(reward: reward));
 }
 

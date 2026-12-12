@@ -58,12 +58,12 @@ class _PlateCalculatorDialogState extends State<PlateCalculatorDialog> {
   }
 
   Color _getPlateColor(double weight) {
-    if (weight >= 25.0) return Colors.red[800]!;
-    if (weight >= 20.0) return Colors.blue[800]!;
-    if (weight >= 15.0) return Colors.yellow[800]!;
-    if (weight >= 10.0) return Colors.green[800]!;
-    if (weight >= 5.0) return Colors.white60;
-    return Colors.grey[700]!;
+    if (weight >= 25.0) return AppColors.primaryLight;
+    if (weight >= 20.0) return AppColors.info;
+    if (weight >= 15.0) return AppColors.warning;
+    if (weight >= 10.0) return AppColors.success;
+    if (weight >= 5.0) return AppColors.onPrimary.withValues(alpha: 0.6);
+    return context.onSurface;
   }
 
   @override
@@ -73,7 +73,7 @@ class _PlateCalculatorDialogState extends State<PlateCalculatorDialog> {
 
     return AlertDialog(
       backgroundColor: context.cardColor,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.lg)),
       title: const Row(
         children: [
           Icon(Icons.calculate_rounded, color: AppColors.primaryLight),
@@ -141,7 +141,7 @@ class _PlateCalculatorDialogState extends State<PlateCalculatorDialog> {
                       selectedColor: AppColors.primary,
                       backgroundColor: context.surfaceColor,
                       labelStyle: TextStyle(
-                        color: isSelected ? Colors.white : context.onBackground,
+                        color: isSelected ? AppColors.onPrimary : context.onBackground,
                         fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                         fontSize: 12,
                       ),
@@ -161,7 +161,7 @@ class _PlateCalculatorDialogState extends State<PlateCalculatorDialog> {
                   padding: EdgeInsets.symmetric(vertical: 16),
                   child: Text(
                     'Insira um peso maior que a barra.',
-                    style: TextStyle(color: Colors.redAccent, fontSize: 13, fontWeight: FontWeight.bold),
+                    style: TextStyle(color: AppColors.primaryLight, fontSize: 13, fontWeight: FontWeight.bold),
                   ),
                 ),
               )
@@ -179,7 +179,7 @@ class _PlateCalculatorDialogState extends State<PlateCalculatorDialog> {
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.w900,
-                        color: Colors.amber[400],
+                        color: AppColors.warning,
                       ),
                     ),
                   ],
@@ -212,16 +212,16 @@ class _PlateCalculatorDialogState extends State<PlateCalculatorDialog> {
                             decoration: BoxDecoration(
                               color: _getPlateColor(weight),
                               shape: BoxShape.circle,
-                              border: Border.all(color: Colors.black38, width: 1),
-                              boxShadow: const [
-                                BoxShadow(color: Colors.black26, blurRadius: 2, offset: Offset(0, 1))
+                              border: Border.all(color: AppColors.scrim.withValues(alpha: 0.38), width: 1),
+                              boxShadow: [
+                                BoxShadow(color: AppColors.scrim.withValues(alpha: 0.26), blurRadius: 2, offset: Offset(0, 1))
                               ]
                             ),
                             child: Center(
                               child: Text(
                                 '${weight % 1 == 0 ? weight.toInt() : weight}',
                                 style: const TextStyle(
-                                  color: Colors.white,
+                                  color: AppColors.onPrimary,
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -260,7 +260,7 @@ class _PlateCalculatorDialogState extends State<PlateCalculatorDialog> {
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,
-              foregroundColor: Colors.white,
+              foregroundColor: AppColors.onPrimary,
             ),
             child: const Text('Aplicar Peso'),
           ),

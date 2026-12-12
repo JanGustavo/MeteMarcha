@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_theme.dart';
 
 class WorkoutSplitSelector extends StatelessWidget {
   const WorkoutSplitSelector(
@@ -17,12 +18,12 @@ class WorkoutSplitSelector extends StatelessWidget {
         color:
             selected ? colors.primary.withValues(alpha: .18) : colors.surface,
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadii.lg),
             side: BorderSide(
                 color: selected ? colors.primary : colors.outlineVariant)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           InkWell(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadii.lg),
               onTap: onSelect,
               child: Padding(
                   padding: const EdgeInsets.fromLTRB(14, 14, 8, 14),

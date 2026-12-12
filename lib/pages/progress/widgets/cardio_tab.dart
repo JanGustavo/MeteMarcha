@@ -37,12 +37,12 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text('Registro de cárdio excluído.'),
-                    backgroundColor: Colors.red,
+                    backgroundColor: AppColors.primaryLight,
                   ),
                 );
               }
             },
-            child: const Text('Excluir', style: TextStyle(color: Colors.red)),
+            child: const Text('Excluir', style: TextStyle(color: AppColors.primaryLight)),
           ),
         ],
       ),
@@ -133,7 +133,7 @@ class _CardioTabState extends ConsumerState<CardioTab> {
             // Card de Meta Semanal
             Card(
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadii.lg),
                 side: BorderSide(color: context.divider),
               ),
               child: Padding(
@@ -175,7 +175,7 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                     ),
                     const SizedBox(height: 12),
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(6),
+                      borderRadius: BorderRadius.circular(AppRadii.sm),
                       child: LinearProgressIndicator(
                         value: percent,
                         minHeight: 10,
@@ -201,7 +201,7 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                             children: [
                               Icon(
                                 Icons.check_circle_rounded,
-                                color: Colors.green,
+                                color: AppColors.success,
                                 size: 14,
                               ),
                               SizedBox(width: 4),
@@ -209,7 +209,7 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                                 'Meta Atingida! 🎉',
                                 style: TextStyle(
                                   fontSize: 11,
-                                  color: Colors.green,
+                                  color: AppColors.success,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -226,7 +226,7 @@ class _CardioTabState extends ConsumerState<CardioTab> {
             // Card de Evolução
             Card(
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadii.lg),
                 side: BorderSide(color: context.divider),
               ),
               child: Padding(
@@ -284,7 +284,7 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     decoration: BoxDecoration(
                       color: context.divider.withValues(alpha: 0.05),
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(AppRadii.md),
                       border: Border.all(
                         color: context.divider.withValues(alpha: 0.1),
                       ),
@@ -332,7 +332,7 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     decoration: BoxDecoration(
                       color: context.divider.withValues(alpha: 0.05),
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(AppRadii.md),
                       border: Border.all(
                         color: context.divider.withValues(alpha: 0.1),
                       ),
@@ -424,19 +424,19 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                   Color intensityColor;
                   switch (c.intensidade) {
                     case 'Leve':
-                      intensityColor = Colors.teal;
+                      intensityColor = AppColors.success;
                       break;
                     case 'Alta':
-                      intensityColor = Colors.red;
+                      intensityColor = AppColors.primaryLight;
                       break;
                     default:
-                      intensityColor = Colors.orange;
+                      intensityColor = AppColors.warning;
                   }
 
                   return Card(
                     margin: const EdgeInsets.only(bottom: 12),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadii.md),
                       side: BorderSide(color: context.divider),
                     ),
                     child: ListTile(
@@ -461,7 +461,7 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                             ),
                             decoration: BoxDecoration(
                               color: intensityColor.withValues(alpha: 0.15),
-                              borderRadius: BorderRadius.circular(6),
+                              borderRadius: BorderRadius.circular(AppRadii.sm),
                             ),
                             child: Text(
                               c.intensidade ?? 'Moderada',
@@ -498,7 +498,7 @@ class _CardioTabState extends ConsumerState<CardioTab> {
                       trailing: IconButton(
                         icon: const Icon(
                           Icons.delete_outline_rounded,
-                          color: Colors.red,
+                          color: AppColors.primaryLight,
                         ),
                         onPressed: () => _confirmDeleteCardio(context, c.id),
                       ),

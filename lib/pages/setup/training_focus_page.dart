@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/providers/training_focus_provider.dart';
 import 'mini_workout_page.dart';
+import '../../core/theme/app_theme.dart';
 
 class TrainingFocusPage extends ConsumerStatefulWidget {
   const TrainingFocusPage({super.key, this.editing = false});
@@ -81,7 +82,7 @@ class _TrainingFocusPageState extends ConsumerState<TrainingFocusPage> {
                 padding: const EdgeInsets.only(bottom: 16),
                 child: Card(
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(AppRadii.lg),
                         side: BorderSide(
                             color: selected == entry.key
                                 ? Theme.of(context).colorScheme.primary

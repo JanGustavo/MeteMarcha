@@ -50,7 +50,7 @@ class _WorkoutMusicPanelState extends ConsumerState<WorkoutMusicPanel> {
       padding: const EdgeInsets.only(top: 8, left: 16, right: 16, bottom: 24),
       decoration: BoxDecoration(
         color: context.cardColor,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
       ),
       child: SafeArea(
         child: Column(
@@ -64,7 +64,7 @@ class _WorkoutMusicPanelState extends ConsumerState<WorkoutMusicPanel> {
                 margin: const EdgeInsets.only(bottom: 16),
                 decoration: BoxDecoration(
                   color: context.divider,
-                  borderRadius: BorderRadius.circular(2),
+                  borderRadius: BorderRadius.circular(AppRadii.sm),
                 ),
               ),
             ),
@@ -97,13 +97,13 @@ class _WorkoutMusicPanelState extends ConsumerState<WorkoutMusicPanel> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: context.surfaceColor,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadii.md),
                 border: Border.all(color: context.divider),
               ),
               child: Row(
                 children: [
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(AppRadii.sm),
                     child: Container(
                       width: 48,
                       height: 48,
@@ -210,7 +210,7 @@ class _WorkoutMusicPanelState extends ConsumerState<WorkoutMusicPanel> {
                     ),
                     child: InkWell(
                       onTap: () => musicNotifier.playChannel(index),
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(AppRadii.md),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             vertical: 10, horizontal: 8),
@@ -218,7 +218,7 @@ class _WorkoutMusicPanelState extends ConsumerState<WorkoutMusicPanel> {
                           color: isSelected
                               ? AppColors.primary.withValues(alpha: 0.1)
                               : context.surfaceColor,
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(AppRadii.md),
                           border: Border.all(
                             color: isSelected
                                 ? AppColors.primary
@@ -335,7 +335,7 @@ class _WorkoutMusicPanelState extends ConsumerState<WorkoutMusicPanel> {
                                 shape: BoxShape.circle,
                               ),
                               child: const Icon(Icons.close,
-                                  size: 12, color: Colors.white),
+                                  size: 12, color: AppColors.onPrimary),
                             ),
                           ),
                         ),
@@ -403,19 +403,19 @@ class MusicAppLinkButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: _launch,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppRadii.md),
       child: Container(
         width: 95,
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
         decoration: BoxDecoration(
           color: context.surfaceColor,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadii.md),
           border: Border.all(color: context.divider),
         ),
         child: Column(
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppRadii.md),
               child: Image.asset(
                 assetPath,
                 width: 40,

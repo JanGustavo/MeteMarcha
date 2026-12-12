@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
+import '../../core/theme/app_theme.dart';
 
 class OverlayControlPanel extends StatefulWidget {
   const OverlayControlPanel({super.key});
@@ -146,17 +147,17 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
           width: 60,
           height: 60,
           decoration: BoxDecoration(
-            color: const Color(0xFFE53935),
+            color: AppColors.primary,
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.3),
+                color: AppColors.scrim.withValues(alpha: 0.3),
                 blurRadius: 8,
                 spreadRadius: 1,
               ),
             ],
             border: Border.all(
-              color: Colors.white.withValues(alpha: 0.8),
+              color: AppColors.onPrimary.withValues(alpha: 0.8),
               width: 2.0,
             ),
           ),
@@ -172,7 +173,7 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                       Text(
                         '${timerSeconds}s',
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: AppColors.onPrimary,
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
                         ),
@@ -181,7 +182,7 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                   )
                 : const Icon(
                     Icons.local_fire_department_rounded,
-                    color: Colors.white,
+                    color: AppColors.onPrimary,
                     size: 32,
                   ),
           ),
@@ -198,23 +199,23 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.4),
+              color: AppColors.scrim.withValues(alpha: 0.4),
               blurRadius: 15,
               spreadRadius: 2,
             ),
           ],
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppRadii.lg),
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
             child: Container(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
               decoration: BoxDecoration(
-                color: const Color(0xFF1E1E1E).withValues(alpha: 0.9),
-                borderRadius: BorderRadius.circular(24),
+                color: AppColors.surface.withValues(alpha: 0.9),
+                borderRadius: BorderRadius.circular(AppRadii.lg),
                 border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.1),
+                  color: AppColors.onPrimary.withValues(alpha: 0.1),
                   width: 1.0,
                 ),
               ),
@@ -244,13 +245,13 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                                 width: 24,
                                 height: 24,
                                 decoration: const BoxDecoration(
-                                  color: Color(0xFFE53935),
+                                  color: AppColors.primary,
                                   shape: BoxShape.circle,
                                 ),
                                 child: const Center(
                                   child: Text(
                                     '🎵',
-                                    style: TextStyle(fontSize: 12, color: Colors.white),
+                                    style: TextStyle(fontSize: 12, color: AppColors.onPrimary),
                                   ),
                                 ),
                               ),
@@ -258,7 +259,7 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                               const Text(
                                 'TREINO EM PROGRESSO',
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: AppColors.onPrimary,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w900,
                                   letterSpacing: 0.5,
@@ -271,7 +272,7 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                             children: [
                               IconButton(
                                 onPressed: _minimize,
-                                icon: const Icon(Icons.remove, color: Colors.grey, size: 18),
+                                icon: Icon(Icons.remove, color: context.onSurface, size: 18),
                                 padding: EdgeInsets.zero,
                                 constraints: const BoxConstraints(),
                               ),
@@ -284,7 +285,7 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                                     debugPrint('Erro ao fechar overlay: $e');
                                   }
                                 },
-                                icon: const Icon(Icons.close, color: Colors.redAccent, size: 18),
+                                icon: const Icon(Icons.close, color: AppColors.primaryLight, size: 18),
                                 padding: EdgeInsets.zero,
                                 constraints: const BoxConstraints(),
                               ),
@@ -307,10 +308,10 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.05),
-                        borderRadius: BorderRadius.circular(16),
+                        color: AppColors.onPrimary.withValues(alpha: 0.05),
+                        borderRadius: BorderRadius.circular(AppRadii.lg),
                         border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.05),
+                          color: AppColors.onPrimary.withValues(alpha: 0.05),
                         ),
                       ),
                       child: Row(
@@ -323,7 +324,7 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                                 Text(
                                   exerciseName,
                                   style: const TextStyle(
-                                    color: Colors.white,
+                                    color: AppColors.onPrimary,
                                     fontSize: 15,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -334,7 +335,7 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                                 Text(
                                   'Série Atual: $currentSerie',
                                   style: TextStyle(
-                                    color: Colors.white.withValues(alpha: 0.5),
+                                    color: AppColors.onPrimary.withValues(alpha: 0.5),
                                     fontSize: 11,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -344,7 +345,7 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                           ),
                           Icon(
                             showExerciseList ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                            color: const Color(0xFFE53935),
+                            color: AppColors.primary,
                             size: 20,
                           ),
                         ],
@@ -358,17 +359,17 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                       child: Container(
                         margin: const EdgeInsets.only(bottom: 12),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF2A2A2A),
-                          borderRadius: BorderRadius.circular(16),
+                          color: AppColors.card,
+                          borderRadius: BorderRadius.circular(AppRadii.lg),
                           border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.1),
+                            color: AppColors.onPrimary.withValues(alpha: 0.1),
                           ),
                         ),
                         child: exercises.isEmpty
-                            ? const Center(
+                            ? Center(
                                 child: Text(
                                   'Nenhum exercício carregado.',
-                                  style: TextStyle(color: Colors.grey),
+                                  style: TextStyle(color: context.onSurface),
                                 ),
                               )
                             : ListView.builder(
@@ -383,13 +384,13 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                                       exercises[index],
                                       style: TextStyle(
                                         color: isCurrent
-                                            ? const Color(0xFFE53935)
-                                            : Colors.white.withValues(alpha: 0.8),
+                                            ? AppColors.primary
+                                            : AppColors.onPrimary.withValues(alpha: 0.8),
                                         fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
                                       ),
                                     ),
                                     trailing: isCompleted
-                                        ? const Icon(Icons.check_circle, color: Colors.green, size: 16)
+                                        ? const Icon(Icons.check_circle, color: AppColors.success, size: 16)
                                         : null,
                                     onTap: () {
                                       _sendAction('select_exercise', {'index': index});
@@ -412,18 +413,18 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                             decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.02),
-                              borderRadius: BorderRadius.circular(16),
+                              color: AppColors.onPrimary.withValues(alpha: 0.02),
+                              borderRadius: BorderRadius.circular(AppRadii.lg),
                               border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.02),
+                                color: AppColors.onPrimary.withValues(alpha: 0.02),
                               ),
                             ),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                const Text(
+                                Text(
                                   'Peso (kg)',
-                                  style: TextStyle(color: Colors.grey, fontSize: 11),
+                                  style: TextStyle(color: context.onSurface, fontSize: 11),
                                 ),
                                 const SizedBox(height: 6),
                                 Row(
@@ -438,17 +439,17 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                                       child: Container(
                                         padding: const EdgeInsets.all(4),
                                         decoration: BoxDecoration(
-                                          color: Colors.white.withValues(alpha: 0.08),
+                                          color: AppColors.onPrimary.withValues(alpha: 0.08),
                                           shape: BoxShape.circle,
                                         ),
-                                        child: const Icon(Icons.remove, color: Colors.white, size: 14),
+                                        child: const Icon(Icons.remove, color: AppColors.onPrimary, size: 14),
                                       ),
                                     ),
                                     const SizedBox(width: 6),
                                     Text(
                                       '${weight.toStringAsFixed(1)} kg',
                                       style: const TextStyle(
-                                        color: Colors.white,
+                                        color: AppColors.onPrimary,
                                         fontSize: 14,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -463,10 +464,10 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                                       child: Container(
                                         padding: const EdgeInsets.all(4),
                                         decoration: BoxDecoration(
-                                          color: Colors.white.withValues(alpha: 0.08),
+                                          color: AppColors.onPrimary.withValues(alpha: 0.08),
                                           shape: BoxShape.circle,
                                         ),
-                                        child: const Icon(Icons.add, color: Colors.white, size: 14),
+                                        child: const Icon(Icons.add, color: AppColors.onPrimary, size: 14),
                                       ),
                                     ),
                                   ],
@@ -482,18 +483,18 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                             decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.02),
-                              borderRadius: BorderRadius.circular(16),
+                              color: AppColors.onPrimary.withValues(alpha: 0.02),
+                              borderRadius: BorderRadius.circular(AppRadii.lg),
                               border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.02),
+                                color: AppColors.onPrimary.withValues(alpha: 0.02),
                               ),
                             ),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                const Text(
+                                Text(
                                   'Repetições',
-                                  style: TextStyle(color: Colors.grey, fontSize: 11),
+                                  style: TextStyle(color: context.onSurface, fontSize: 11),
                                 ),
                                 const SizedBox(height: 6),
                                 Row(
@@ -508,17 +509,17 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                                       child: Container(
                                         padding: const EdgeInsets.all(4),
                                         decoration: BoxDecoration(
-                                          color: Colors.white.withValues(alpha: 0.08),
+                                          color: AppColors.onPrimary.withValues(alpha: 0.08),
                                           shape: BoxShape.circle,
                                         ),
-                                        child: const Icon(Icons.remove, color: Colors.white, size: 14),
+                                        child: const Icon(Icons.remove, color: AppColors.onPrimary, size: 14),
                                       ),
                                     ),
                                     const SizedBox(width: 10),
                                     Text(
                                       '$reps',
                                       style: const TextStyle(
-                                        color: Colors.white,
+                                        color: AppColors.onPrimary,
                                         fontSize: 14,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -533,10 +534,10 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                                       child: Container(
                                         padding: const EdgeInsets.all(4),
                                         decoration: BoxDecoration(
-                                          color: Colors.white.withValues(alpha: 0.08),
+                                          color: AppColors.onPrimary.withValues(alpha: 0.08),
                                           shape: BoxShape.circle,
                                         ),
-                                        child: const Icon(Icons.add, color: Colors.white, size: 14),
+                                        child: const Icon(Icons.add, color: AppColors.onPrimary, size: 14),
                                       ),
                                     ),
                                   ],
@@ -556,19 +557,19 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                       margin: const EdgeInsets.only(bottom: 12),
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
-                        color: Colors.green.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(8),
+                        color: AppColors.success.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(AppRadii.sm),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           const Text(
                             '⏳ Descanso: ',
-                            style: TextStyle(color: Colors.greenAccent, fontSize: 12, fontWeight: FontWeight.bold),
+                            style: TextStyle(color: AppColors.success, fontSize: 12, fontWeight: FontWeight.bold),
                           ),
                           Text(
                             '${timerSeconds}s restantes',
-                            style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                            style: const TextStyle(color: AppColors.onPrimary, fontSize: 12, fontWeight: FontWeight.bold),
                           ),
                           const Spacer(),
                           GestureDetector(
@@ -579,7 +580,7 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                               padding: EdgeInsets.symmetric(horizontal: 4),
                               child: Icon(
                                 Icons.close,
-                                color: Colors.redAccent,
+                                color: AppColors.primaryLight,
                                 size: 16,
                               ),
                             ),
@@ -599,17 +600,17 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                             _sendAction('save_series', {'peso': weight, 'reps': reps});
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.green,
+                            backgroundColor: AppColors.success,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(AppRadii.md),
                             ),
                             padding: const EdgeInsets.symmetric(vertical: 12),
                           ),
-                          icon: const Icon(Icons.check, color: Colors.white, size: 16),
+                          icon: const Icon(Icons.check, color: AppColors.onPrimary, size: 16),
                           label: const Text(
                             'SALVAR SÉRIE',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: AppColors.onPrimary,
                               fontSize: 12,
                               fontWeight: FontWeight.w900,
                             ),
@@ -626,17 +627,17 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                             _sendAction('next_exercise');
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFFE53935),
+                            backgroundColor: AppColors.primary,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(AppRadii.md),
                             ),
                             padding: const EdgeInsets.symmetric(vertical: 12),
                           ),
-                          icon: const Icon(Icons.arrow_forward, color: Colors.white, size: 16),
+                          icon: const Icon(Icons.arrow_forward, color: AppColors.onPrimary, size: 16),
                           label: const Text(
                             'PRÓXIMO',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: AppColors.onPrimary,
                               fontSize: 12,
                               fontWeight: FontWeight.w900,
                             ),
@@ -656,7 +657,7 @@ class _OverlayControlPanelState extends State<OverlayControlPanel> {
                     child: Text(
                       'Clique para abrir o app completo',
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: AppColors.onPrimary.withValues(alpha: 0.4),
                         fontSize: 10,
                         decoration: TextDecoration.underline,
                       ),

@@ -229,7 +229,7 @@ class GoalsManager extends ConsumerWidget {
                           IconButton(
                             icon: const Icon(
                               Icons.delete_outline_rounded,
-                              color: Colors.redAccent,
+                              color: AppColors.primaryLight,
                               size: 20,
                             ),
                             onPressed: () => ref
@@ -261,11 +261,11 @@ class GoalsManager extends ConsumerWidget {
                       ),
                       const SizedBox(height: 8),
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(4),
+                        borderRadius: BorderRadius.circular(AppRadii.sm),
                         child: LinearProgressIndicator(
                           value: progress,
                           minHeight: 6,
-                          backgroundColor: Colors.white10,
+                          backgroundColor: AppColors.onPrimary.withValues(alpha: 0.10),
                           valueColor: AlwaysStoppedAnimation(
                             isCompleted
                                 ? AppColors.success
@@ -334,7 +334,7 @@ class GoalsManager extends ConsumerWidget {
         builder: (context, setStateDialog) => AlertDialog(
           backgroundColor: context.cardColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(AppRadii.lg),
           ),
           title: Row(
             children: [
@@ -342,7 +342,7 @@ class GoalsManager extends ConsumerWidget {
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: AppColors.primary.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadii.md),
                 ),
                 child: const Icon(
                   Icons.emoji_events_rounded,
@@ -357,7 +357,7 @@ class GoalsManager extends ConsumerWidget {
                   fontWeight: FontWeight.w900,
                   fontSize: 20,
                   letterSpacing: 0.5,
-                  color: Colors.white,
+                  color: AppColors.onPrimary,
                 ),
               ),
             ],
@@ -368,27 +368,27 @@ class GoalsManager extends ConsumerWidget {
               DropdownButtonFormField<String>(
                 initialValue: selectedType,
                 dropdownColor: context.cardColor,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadii.lg),
                 decoration: InputDecoration(
                   labelText: 'Tipo de Meta',
                   labelStyle: TextStyle(color: context.onSurface, fontSize: 13),
                   filled: true,
-                  fillColor: Colors.black.withValues(alpha: 0.2),
+                  fillColor: AppColors.scrim.withValues(alpha: 0.2),
                   prefixIcon: Icon(
                     Icons.category_rounded,
                     color: context.onSurface,
                     size: 20,
                   ),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadii.lg),
                     borderSide: BorderSide.none,
                   ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadii.lg),
                     borderSide: BorderSide(color: context.divider, width: 1),
                   ),
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadii.lg),
                     borderSide: const BorderSide(
                       color: AppColors.primary,
                       width: 1.5,
@@ -429,17 +429,17 @@ class GoalsManager extends ConsumerWidget {
                     width: double.infinity,
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.redAccent.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(16),
+                      color: AppColors.primaryLight.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(AppRadii.lg),
                       border: Border.all(
-                        color: Colors.redAccent.withValues(alpha: 0.3),
+                        color: AppColors.primaryLight.withValues(alpha: 0.3),
                       ),
                     ),
                     child: const Row(
                       children: [
                         Icon(
                           Icons.error_outline_rounded,
-                          color: Colors.redAccent,
+                          color: AppColors.primaryLight,
                           size: 20,
                         ),
                         SizedBox(width: 8),
@@ -447,7 +447,7 @@ class GoalsManager extends ConsumerWidget {
                           child: Text(
                             'Cadastre exercícios para definir metas de carga.',
                             style: TextStyle(
-                              color: Colors.redAccent,
+                              color: AppColors.primaryLight,
                               fontSize: 12,
                             ),
                           ),
@@ -461,7 +461,7 @@ class GoalsManager extends ConsumerWidget {
                         ? selectedExercise
                         : null,
                     dropdownColor: context.cardColor,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadii.lg),
                     decoration: InputDecoration(
                       labelText: 'Selecione o Exercício',
                       labelStyle: TextStyle(
@@ -469,25 +469,25 @@ class GoalsManager extends ConsumerWidget {
                         fontSize: 13,
                       ),
                       filled: true,
-                      fillColor: Colors.black.withValues(alpha: 0.2),
+                      fillColor: AppColors.scrim.withValues(alpha: 0.2),
                       prefixIcon: Icon(
                         Icons.fitness_center_rounded,
                         color: context.onSurface,
                         size: 20,
                       ),
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppRadii.lg),
                         borderSide: BorderSide.none,
                       ),
                       enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppRadii.lg),
                         borderSide: BorderSide(
                           color: context.divider,
                           width: 1,
                         ),
                       ),
                       focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppRadii.lg),
                         borderSide: const BorderSide(
                           color: AppColors.primary,
                           width: 1.5,
@@ -536,22 +536,22 @@ class GoalsManager extends ConsumerWidget {
                     fontWeight: FontWeight.bold,
                   ),
                   filled: true,
-                  fillColor: Colors.black.withValues(alpha: 0.2),
+                  fillColor: AppColors.scrim.withValues(alpha: 0.2),
                   prefixIcon: Icon(
                     Icons.ads_click_rounded,
                     color: context.onSurface,
                     size: 20,
                   ),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadii.lg),
                     borderSide: BorderSide.none,
                   ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadii.lg),
                     borderSide: BorderSide(color: context.divider, width: 1),
                   ),
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadii.lg),
                     borderSide: const BorderSide(
                       color: AppColors.primary,
                       width: 1.5,
@@ -620,13 +620,13 @@ class GoalsManager extends ConsumerWidget {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
+                foregroundColor: AppColors.onPrimary,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 20,
                   vertical: 12,
                 ),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadii.md),
                 ),
                 elevation: 2,
               ),

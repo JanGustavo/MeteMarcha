@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/consistency/consistency_provider.dart';
 import '../../core/consistency/weekly_consistency.dart';
 import 'reward_celebration.dart';
+import '../../core/theme/app_theme.dart';
 
 class ConsistencyPage extends ConsumerWidget {
   const ConsistencyPage({super.key});
@@ -66,7 +67,7 @@ class ConsistencyPage extends ConsumerWidget {
                                     return Card(
                                         child: InkWell(
                                             borderRadius:
-                                                BorderRadius.circular(16),
+                                                BorderRadius.circular(AppRadii.lg),
                                             onTap: !earned
                                                 ? null
                                                 : () async {

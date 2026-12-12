@@ -212,7 +212,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
       context: context,
       backgroundColor: context.cardColor,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
       ),
       builder: (ctx) => SafeArea(
         child: Column(
@@ -266,11 +266,11 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
               ListTile(
                 leading: const Icon(
                   Icons.delete_rounded,
-                  color: Colors.redAccent,
+                  color: AppColors.primaryLight,
                 ),
                 title: const Text(
                   'Remover Foto',
-                  style: TextStyle(color: Colors.redAccent),
+                  style: TextStyle(color: AppColors.primaryLight),
                 ),
                 onTap: () async {
                   Navigator.pop(ctx);
@@ -294,7 +294,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: context.cardColor,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.lg)),
         title: const Text('Foto do GitHub ou URL'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -634,7 +634,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
         builder: (ctx) => AlertDialog(
           backgroundColor: context.cardColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppRadii.lg),
           ),
           title: const Text('Restaurar Backup?'),
           content: const Text(
@@ -829,7 +829,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                                   fontWeight: FontWeight.w900,
                                   color: evolution >= 0
                                       ? AppColors.success
-                                      : Colors.redAccent,
+                                      : AppColors.primaryLight,
                                 ),
                               ),
                               const SizedBox(height: 4),
@@ -859,7 +859,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                 children: [
                   const Icon(
                     Icons.emoji_events_rounded,
-                    color: Colors.amber,
+                    color: AppColors.warning,
                     size: 20,
                   ),
                   const SizedBox(width: 8),
@@ -926,7 +926,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
               child: Card(
                 margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadii.lg),
                   side: BorderSide(color: context.divider),
                 ),
                 child: Padding(
@@ -990,7 +990,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                           backgroundColor: context.surfaceColor,
                           side: BorderSide(color: context.divider),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadii.md),
                           ),
                         ),
                         child: Text(
@@ -1012,7 +1012,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
             child: Card(
               margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadii.lg),
                 side: BorderSide(color: context.divider),
               ),
               child: Padding(
@@ -1099,7 +1099,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
             child: Card(
               margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadii.lg),
                 side: BorderSide(color: context.divider),
               ),
               child: Padding(
@@ -1194,7 +1194,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                 return Card(
                   margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadii.lg),
                     side: BorderSide(color: context.divider),
                   ),
                   child: Padding(
@@ -1281,7 +1281,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                                     color: context.divider.withValues(
                                       alpha: 0.05,
                                     ),
-                                    borderRadius: BorderRadius.circular(8),
+                                    borderRadius: BorderRadius.circular(AppRadii.sm),
                                   ),
                                   child: Text(
                                     '$currentGoal min',
@@ -1329,7 +1329,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
               child: Card(
                 margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadii.lg),
                   side: BorderSide(color: context.divider),
                 ),
                 child: Padding(
@@ -1342,12 +1342,12 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                           Container(
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
-                              color: Colors.green.withValues(alpha: 0.12),
+                              color: AppColors.success.withValues(alpha: 0.12),
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
                               Icons.favorite_rounded,
-                              color: Colors.green,
+                              color: AppColors.success,
                               size: 24,
                             ),
                           ),
@@ -1407,7 +1407,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                                         content: Text(
                                           'Permissões de saúde não concedidas.',
                                         ),
-                                        backgroundColor: Colors.redAccent,
+                                        backgroundColor: AppColors.primaryLight,
                                       ),
                                     );
                                   }
@@ -1480,7 +1480,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                             style: OutlinedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(AppRadii.md),
                               ),
                             ),
                           ),

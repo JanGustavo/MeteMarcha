@@ -205,8 +205,8 @@ class _AddEditMeasurementSheetState extends State<AddEditMeasurementSheet> {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.grey.withValues(alpha: 0.3),
-                  borderRadius: BorderRadius.circular(2),
+                  color: context.onSurface.withValues(alpha: 0.3),
+                  borderRadius: BorderRadius.circular(AppRadii.sm),
                 ),
               ),
             ),
@@ -234,9 +234,9 @@ class _AddEditMeasurementSheetState extends State<AddEditMeasurementSheet> {
                   Icons.calendar_today_rounded,
                   color: AppColors.primaryLight,
                 ),
-                title: const Text(
+                title: Text(
                   'Data do Registro',
-                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                  style: TextStyle(fontSize: 12, color: context.onSurface),
                 ),
                 subtitle: Text(
                   DateFormat('dd/MM/yyyy').format(_selectedDate),
@@ -461,14 +461,14 @@ class _AddEditMeasurementSheetState extends State<AddEditMeasurementSheet> {
         height: 200,
         width: double.infinity,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
+          borderRadius: BorderRadius.circular(AppRadii.md),
+          border: Border.all(color: context.onSurface.withValues(alpha: 0.3)),
         ),
         child: Stack(
           alignment: Alignment.center,
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(11),
+              borderRadius: BorderRadius.circular(AppRadii.md),
               child: _selectedImage != null
                   ? Image.file(
                       _selectedImage!,
@@ -491,10 +491,10 @@ class _AddEditMeasurementSheetState extends State<AddEditMeasurementSheet> {
               child: IconButton.filled(
                 icon: const Icon(
                   Icons.delete_outline_rounded,
-                  color: Colors.white,
+                  color: AppColors.onPrimary,
                 ),
                 onPressed: _removePhoto,
-                style: IconButton.styleFrom(backgroundColor: Colors.black54),
+                style: IconButton.styleFrom(backgroundColor: AppColors.scrim.withValues(alpha: 0.54)),
               ),
             ),
           ],
@@ -535,10 +535,10 @@ class _AddEditMeasurementSheetState extends State<AddEditMeasurementSheet> {
         width: double.infinity,
         decoration: BoxDecoration(
           border: Border.all(
-            color: Colors.grey.withValues(alpha: 0.3),
+            color: context.onSurface.withValues(alpha: 0.3),
             style: BorderStyle.solid,
           ),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadii.md),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -546,14 +546,14 @@ class _AddEditMeasurementSheetState extends State<AddEditMeasurementSheet> {
             Icon(
               Icons.add_a_photo_outlined,
               size: 32,
-              color: isDark ? Colors.white60 : Colors.black45,
+              color: isDark ? AppColors.onPrimary.withValues(alpha: 0.6) : AppColors.scrim.withValues(alpha: 0.45),
             ),
             const SizedBox(height: 8),
             Text(
               'Tirar ou escolher foto de progresso',
               style: TextStyle(
                 fontSize: 12,
-                color: isDark ? Colors.white60 : Colors.black54,
+                color: isDark ? AppColors.onPrimary.withValues(alpha: 0.6) : AppColors.scrim.withValues(alpha: 0.54),
               ),
             ),
           ],

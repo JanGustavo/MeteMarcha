@@ -108,7 +108,7 @@ class ProfileIdentificationCard extends StatelessWidget {
                       child: const Icon(
                         Icons.camera_alt_rounded,
                         size: 16,
-                        color: Colors.white,
+                        color: AppColors.onPrimary,
                       ),
                     ),
                   ),
@@ -177,7 +177,7 @@ class ProfileIdentificationCard extends StatelessWidget {
                         height: 18,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: AppColors.onPrimary,
                         ),
                       )
                     : const Text('Salvar'),

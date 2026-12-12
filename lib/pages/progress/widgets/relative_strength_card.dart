@@ -147,14 +147,14 @@ class RelativeStrengthCard extends StatelessWidget {
     String levelName = 'Iniciante';
     double nextLevelScore = 2.0;
     double prevLevelScore = 1.0;
-    Color levelColor = Colors.blueAccent;
+    Color levelColor = AppColors.info;
     bool isMaxLevel = false;
 
     if (overallScore < 2.0) {
       levelName = 'Iniciante (Nível 1)';
       nextLevelScore = 2.0;
       prevLevelScore = 1.0;
-      levelColor = Colors.blueAccent;
+      levelColor = AppColors.info;
     } else if (overallScore < 3.0) {
       levelName = 'Intermediário (Nível 2)';
       nextLevelScore = 3.0;
@@ -169,7 +169,7 @@ class RelativeStrengthCard extends StatelessWidget {
       levelName = 'Elite (Nível 4)';
       nextLevelScore = 4.0;
       prevLevelScore = 4.0;
-      levelColor = Colors.amber;
+      levelColor = AppColors.warning;
       isMaxLevel = true;
     }
 
@@ -237,7 +237,7 @@ class RelativeStrengthCard extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: levelColor.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(AppRadii.lg),
                       border: Border.all(
                         color: levelColor.withValues(alpha: 0.3),
                         width: 1,
@@ -256,11 +256,11 @@ class RelativeStrengthCard extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               ClipRRect(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(AppRadii.sm),
                 child: LinearProgressIndicator(
                   value: ratioProgress,
                   minHeight: 8,
-                  backgroundColor: Colors.white10,
+                  backgroundColor: AppColors.onPrimary.withValues(alpha: 0.10),
                   valueColor: AlwaysStoppedAnimation(levelColor),
                 ),
               ),
@@ -278,7 +278,7 @@ class RelativeStrengthCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
-                        color: Colors.amber,
+                        color: AppColors.warning,
                       ),
                     )
                   else
@@ -349,7 +349,7 @@ class RelativeStrengthCard extends StatelessWidget {
     if (oneRM > 0) {
       if (groupScore < 2.0) {
         groupLevel = 'Iniciante';
-        levelColor = Colors.blueAccent;
+        levelColor = AppColors.info;
       } else if (groupScore < 3.0) {
         groupLevel = 'Intermediário';
         levelColor = AppColors.primaryLight;
@@ -358,7 +358,7 @@ class RelativeStrengthCard extends StatelessWidget {
         levelColor = AppColors.success;
       } else {
         groupLevel = 'Elite';
-        levelColor = Colors.amber;
+        levelColor = AppColors.warning;
       }
     }
 
@@ -389,7 +389,7 @@ class RelativeStrengthCard extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: levelColor.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(4),
+                          borderRadius: BorderRadius.circular(AppRadii.sm),
                           border: Border.all(
                             color: levelColor.withValues(alpha: 0.3),
                             width: 0.5,
@@ -485,7 +485,7 @@ class RelativeStrengthCard extends StatelessWidget {
               color: isActive
                   ? color.withValues(alpha: 0.08)
                   : Colors.transparent,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadii.md),
               border: Border.all(
                 color: isActive ? color : context.divider,
                 width: isActive ? 2.0 : 1.0,
@@ -563,7 +563,7 @@ class RelativeStrengthCard extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: color.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(4),
+                          borderRadius: BorderRadius.circular(AppRadii.sm),
                           border: Border.all(
                             color: color.withValues(alpha: 0.3),
                             width: 1,
@@ -589,7 +589,7 @@ class RelativeStrengthCard extends StatelessWidget {
         return AlertDialog(
           backgroundColor: context.cardColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(AppRadii.lg),
           ),
           title: Row(
             children: [
@@ -597,7 +597,7 @@ class RelativeStrengthCard extends StatelessWidget {
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: AppColors.primary.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadii.md),
                 ),
                 child: const Icon(
                   Icons.emoji_events_rounded,
@@ -632,7 +632,7 @@ class RelativeStrengthCard extends StatelessWidget {
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: context.divider.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadii.md),
                   ),
                   child: Column(
                     children: [
@@ -666,7 +666,7 @@ class RelativeStrengthCard extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 8),
-                      const Divider(height: 1, color: Colors.white10),
+                      Divider(height: 1, color: AppColors.onPrimary.withValues(alpha: 0.10)),
                       const SizedBox(height: 8),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -675,11 +675,11 @@ class RelativeStrengthCard extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
+                                Text(
                                   'Peito',
                                   style: TextStyle(
                                     fontSize: 9,
-                                    color: Colors.white60,
+                                    color: AppColors.onPrimary.withValues(alpha: 0.6),
                                   ),
                                 ),
                                 Text(
@@ -696,11 +696,11 @@ class RelativeStrengthCard extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                const Text(
+                                Text(
                                   'Costas',
                                   style: TextStyle(
                                     fontSize: 9,
-                                    color: Colors.white60,
+                                    color: AppColors.onPrimary.withValues(alpha: 0.6),
                                   ),
                                 ),
                                 Text(
@@ -717,11 +717,11 @@ class RelativeStrengthCard extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
-                                const Text(
+                                Text(
                                   'Perna',
                                   style: TextStyle(
                                     fontSize: 9,
-                                    color: Colors.white60,
+                                    color: AppColors.onPrimary.withValues(alpha: 0.6),
                                   ),
                                 ),
                                 Text(
@@ -745,7 +745,7 @@ class RelativeStrengthCard extends StatelessWidget {
                   subtitle: 'Fase de adaptação muscular',
                   range: '< Nível 2',
                   details: 'Peito < 0.5x | Costas < 0.5x | Perna < 0.8x',
-                  color: Colors.blueAccent,
+                  color: AppColors.info,
                   isActive: overallScore < 2.0,
                   levelNum: '1',
                 ),
@@ -772,7 +772,7 @@ class RelativeStrengthCard extends StatelessWidget {
                   subtitle: 'Força digna de atletas',
                   range: '≥ Nível 4',
                   details: 'Peito ≥ 1.3x | Costas ≥ 1.2x | Perna ≥ 1.8x',
-                  color: Colors.amber,
+                  color: AppColors.warning,
                   isActive: overallScore >= 4.0,
                   levelNum: '4',
                 ),

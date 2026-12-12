@@ -21,7 +21,7 @@ class ProfileWorkoutReminderCard extends StatelessWidget {
         return Card(
           margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadii.lg),
             side: BorderSide(color: context.divider),
           ),
           child: Padding(
@@ -34,12 +34,12 @@ class ProfileWorkoutReminderCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: Colors.orange.withValues(alpha: 0.12),
+                        color: AppColors.warning.withValues(alpha: 0.12),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
                         Icons.alarm_rounded,
-                        color: Colors.orange,
+                        color: AppColors.warning,
                         size: 24,
                       ),
                     ),
@@ -154,7 +154,7 @@ class ProfileWorkoutReminderCard extends StatelessWidget {
                           alpha: 0.03,
                         ),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadii.md),
                           side: BorderSide(
                             color: context.divider.withValues(
                               alpha: 0.5,

@@ -120,7 +120,7 @@ class _ExercisesSetupTabState extends ConsumerState<_ExercisesSetupTab> {
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showAddExerciseSheet(context, ref),
         backgroundColor: AppColors.primary,
-        child: const Icon(Icons.add, color: Colors.white),
+        child: const Icon(Icons.add, color: AppColors.onPrimary),
       ),
       body: Column(
         children: [
@@ -788,7 +788,7 @@ class _RoutineExercisesListState extends ConsumerState<_RoutineExercisesList> {
       floatingActionButton: FloatingActionButton(
         onPressed: () => _addExerciseToDay(context),
         backgroundColor: AppColors.primary,
-        child: const Icon(Icons.add, color: Colors.white),
+        child: const Icon(Icons.add, color: AppColors.onPrimary),
       ),
       body: _exercises.isEmpty
           ? Center(
@@ -1061,7 +1061,7 @@ class _LinkExerciseDialogState extends ConsumerState<_LinkExerciseDialog> {
 
     return AlertDialog(
       backgroundColor: context.cardColor,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.lg)),
       title: const Text('Vincular Exercício'),
       content: SizedBox(
         width: double.maxFinite,
@@ -1217,7 +1217,7 @@ void _showAddExerciseSheet(
     isScrollControlled: true,
     backgroundColor: context.cardColor,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
     ),
     builder: (ctx) => StatefulBuilder(
       builder: (context, setModalState) => Padding(
@@ -1558,7 +1558,7 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
                             context: context,
                             label: 'Descanso 💧',
                             id: -1,
-                            color: Colors.grey.shade700,
+                            color: context.onSurface,
                           ),
                           // Workout Days
                           ...workoutDays.map((day) {
@@ -1579,7 +1579,7 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
                               horizontal: 12, vertical: 10),
                           decoration: BoxDecoration(
                             color: AppColors.primary.withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadii.md),
                             border: Border.all(
                               color: AppColors.primary.withValues(alpha: 0.25),
                               width: 1,
@@ -1687,7 +1687,7 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
                                           ? AppColors.primary
                                               .withValues(alpha: 0.15)
                                           : context.cardColor,
-                                      borderRadius: BorderRadius.circular(12),
+                                      borderRadius: BorderRadius.circular(AppRadii.md),
                                       border: Border.all(
                                         color: isHovered
                                             ? AppColors.primary
@@ -1695,7 +1695,7 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
                                                 ? AppColors.getWorkoutColor(
                                                         assignedDay.letra)
                                                     .withValues(alpha: 0.3)
-                                                : Colors.grey
+                                                : context.onSurface
                                                     .withValues(alpha: 0.2)),
                                         width: isHovered ? 2 : 1,
                                       ),
@@ -1806,9 +1806,9 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
                                                 ),
                                                 const SizedBox(width: 8),
                                                 IconButton(
-                                                  icon: const Icon(Icons.clear,
+                                                  icon: Icon(Icons.clear,
                                                       size: 18,
-                                                      color: Colors.grey),
+                                                      color: context.onSurface),
                                                   onPressed: () async {
                                                     await ref
                                                         .read(
@@ -1826,14 +1826,14 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
                                                       horizontal: 10,
                                                       vertical: 6),
                                                   decoration: BoxDecoration(
-                                                    color: Colors.grey
+                                                    color: context.onSurface
                                                         .withValues(
                                                             alpha: 0.15),
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             8),
                                                   ),
-                                                  child: const Row(
+                                                  child: Row(
                                                     mainAxisSize:
                                                         MainAxisSize.min,
                                                     children: [
@@ -1841,12 +1841,12 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
                                                           Icons
                                                               .nightlight_round,
                                                           size: 14,
-                                                          color: Colors.grey),
+                                                          color: context.onSurface),
                                                       SizedBox(width: 6),
                                                       Text(
                                                         'Descanso 💧',
                                                         style: TextStyle(
-                                                          color: Colors.grey,
+                                                          color: context.onSurface,
                                                           fontSize: 12,
                                                         ),
                                                       ),
@@ -1893,9 +1893,9 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.lg),
         border: Border.all(
-          color: isSelected ? Colors.white : Colors.transparent,
+          color: isSelected ? AppColors.onPrimary : Colors.transparent,
           width: 2,
         ),
         boxShadow: [
@@ -1916,14 +1916,14 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
             const Icon(
               Icons.check_circle_rounded,
               size: 16,
-              color: Colors.white,
+              color: AppColors.onPrimary,
             ),
             const SizedBox(width: 6),
           ] else ...[
             Icon(
               id == -1 ? Icons.nightlight_round : Icons.fitness_center_rounded,
               size: 16,
-              color: Colors.white,
+              color: AppColors.onPrimary,
             ),
             const SizedBox(width: 8),
           ],
@@ -1933,7 +1933,7 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
               style: const TextStyle(
-                color: Colors.white,
+                color: AppColors.onPrimary,
                 fontWeight: FontWeight.bold,
                 fontSize: 13,
               ),
@@ -1980,7 +1980,7 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
       context: context,
       backgroundColor: context.cardColor,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
       ),
       builder: (ctx) {
         return SafeArea(
@@ -2002,9 +2002,9 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
 
                 // Opção de Descanso
                 ListTile(
-                  leading: const CircleAvatar(
-                    backgroundColor: Colors.grey,
-                    child: Icon(Icons.nightlight_round, color: Colors.white),
+                  leading: CircleAvatar(
+                    backgroundColor: context.onSurface,
+                    child: Icon(Icons.nightlight_round, color: AppColors.onPrimary),
                   ),
                   title: Text('Descanso / Folga',
                       style: TextStyle(color: context.onBackground)),
@@ -2020,7 +2020,7 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
                     if (ctx.mounted) Navigator.pop(ctx);
                   },
                 ),
-                const Divider(color: Colors.grey),
+                Divider(color: context.onSurface),
 
                 // Lista de Treinos
                 ...workoutDays.map((day) {
@@ -2029,7 +2029,7 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
                     leading: const CircleAvatar(
                       backgroundColor: AppColors.primary,
                       child: Icon(Icons.fitness_center_rounded,
-                          color: Colors.white),
+                          color: AppColors.onPrimary),
                     ),
                     title: Text('Treino ${day.letra}',
                         style: TextStyle(

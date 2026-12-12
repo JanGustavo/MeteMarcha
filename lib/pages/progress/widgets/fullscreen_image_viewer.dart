@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_theme.dart';
 
 class FullscreenImageViewer extends StatelessWidget {
   final String imagePath;
@@ -15,13 +16,13 @@ class FullscreenImageViewer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppColors.scrim,
       appBar: AppBar(
-        backgroundColor: Colors.black,
-        iconTheme: const IconThemeData(color: Colors.white),
+        backgroundColor: AppColors.scrim,
+        iconTheme: const IconThemeData(color: AppColors.onPrimary),
         title: Text(
           'Foto de Progresso - $dateStr',
-          style: const TextStyle(color: Colors.white),
+          style: const TextStyle(color: AppColors.onPrimary),
         ),
       ),
       body: Center(
@@ -32,18 +33,18 @@ class FullscreenImageViewer extends StatelessWidget {
             File(imagePath),
             fit: BoxFit.contain,
             errorBuilder: (context, error, stackTrace) {
-              return const Column(
+              return Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
                     Icons.broken_image_rounded,
                     size: 64,
-                    color: Colors.white54,
+                    color: AppColors.onPrimary.withValues(alpha: 0.54),
                   ),
                   SizedBox(height: 16),
                   Text(
                     'Não foi possível carregar a imagem.',
-                    style: TextStyle(color: Colors.white70),
+                    style: TextStyle(color: AppColors.onPrimary.withValues(alpha: 0.7)),
                   ),
                 ],
               );

@@ -251,7 +251,7 @@ class _MonthCalendarGrid extends StatelessWidget {
               bgColor = wDay != null
                   ? AppColors.getWorkoutColor(wDay.letra)
                   : AppColors.primaryLight;
-              textColor = Colors.white;
+              textColor = AppColors.onPrimary;
               isBold = true;
               border = null;
             }
@@ -287,7 +287,7 @@ class _MonthCalendarGrid extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     color: bgColor,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(AppRadii.sm),
                     border: border,
                   ),
                   child: Center(
@@ -323,7 +323,7 @@ class _MonthCalendarGrid extends StatelessWidget {
       context: context,
       backgroundColor: context.cardColor,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
       ),
       builder: (ctx) => SafeArea(
         child: Padding(
@@ -363,7 +363,7 @@ class _MonthCalendarGrid extends StatelessWidget {
                       child: ListTile(
                         leading: CircleAvatar(
                           backgroundColor: color,
-                          foregroundColor: Colors.white,
+                          foregroundColor: AppColors.onPrimary,
                           child: Text(wDay?.letra ?? 'T'),
                         ),
                         title: Text(name),
@@ -436,7 +436,7 @@ class _MonthSessionsList extends StatelessWidget {
               ),
             );
           },
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadii.sm),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
             child: Row(
@@ -460,7 +460,7 @@ class _MonthSessionsList extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 9,
                       fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      color: AppColors.onPrimary,
                     ),
                   ),
                 ),

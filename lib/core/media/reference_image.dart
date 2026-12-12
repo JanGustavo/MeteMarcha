@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import '../../core/theme/app_theme.dart';
 
 Future<String?> pickReferenceImage() async {
   final file = await ImagePicker().pickImage(
@@ -23,7 +24,7 @@ class ReferenceImage extends StatelessWidget {
   Widget build(BuildContext context) {
     try {
       return ClipRRect(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadii.lg),
           child: Image.memory(base64Decode(encoded),
               height: height,
               width: double.infinity,

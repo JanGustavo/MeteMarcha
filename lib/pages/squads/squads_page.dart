@@ -18,6 +18,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:audioplayers/audioplayers.dart';
 import '../../core/services/account_service.dart';
 import '../../core/services/squad_service.dart';
+import '../../core/theme/app_theme.dart';
 
 class SquadsPage extends StatefulWidget {
   const SquadsPage({super.key});
@@ -97,7 +98,7 @@ class _SquadsPageState extends State<SquadsPage> {
       final parsed = int.tryParse(raw.substring(1), radix: 16);
       if (parsed != null) return Color(parsed | 0xff000000);
     }
-    return const Color(0xff7C6EF6);
+    return AppColors.primaryLight;
   }
 
   Future<void> load() async {
@@ -164,7 +165,7 @@ class _SquadsPageState extends State<SquadsPage> {
                                 child: (g['avatar'] ?? '').isEmpty
                                     ? Text(_initial(g['name']),
                                         style: const TextStyle(
-                                            color: Colors.white))
+                                            color: AppColors.onPrimary))
                                     : null),
                             title: Text(g['name']),
                             trailing: g['id'] == group?['id']
@@ -345,7 +346,7 @@ class _SquadsPageState extends State<SquadsPage> {
                                               : group!['theme'] == 'calm'
                                                   ? .08
                                                   : .16),
-                                      borderRadius: BorderRadius.circular(24)),
+                                      borderRadius: BorderRadius.circular(AppRadii.lg)),
                                   child: Column(children: [
                                     CircleAvatar(
                                         radius: 40,
@@ -773,7 +774,7 @@ class _StoryCardState extends State<_StoryCard> {
                     ? (widget.active ? null : openViewer)
                     : openReport,
                 child: ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadii.lg),
                     child: AspectRatio(
                         aspectRatio: 1,
                         child: _StoryPhoto(
@@ -1099,7 +1100,7 @@ class StoryComposerState extends State<StoryComposer> {
             const SizedBox(height: 24),
             Material(
                 color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadii.lg),
                 child: Column(children: [
                   ListTile(
                       enabled: !busy,

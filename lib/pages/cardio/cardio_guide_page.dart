@@ -10,7 +10,7 @@ class CardioGuidePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Guia de Cárdio 📖'),
+        title: const Text('Guia de cardio'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -38,12 +38,15 @@ class CardioGuidePage extends StatelessWidget {
           _buildGuideCard(
             context,
             title: '1. Emagrecimento & Queima de Gordura (LISS)',
-            subtitle: 'Low Intensity Steady State (Cárdio de Baixa Intensidade)',
-            description: 'Mantém o batimento cardíaco constante em uma faixa de queima de gordura (60-70% da FCM). Utiliza principalmente gordura como fonte de energia.',
+            subtitle:
+                'Low Intensity Steady State (Cárdio de Baixa Intensidade)',
+            description:
+                'Mantém o batimento cardíaco constante em uma faixa de queima de gordura (60-70% da FCM). Utiliza principalmente gordura como fonte de energia.',
             frequency: '3 a 5 vezes por semana',
             duration: '30 a 60 minutos',
-            types: 'Caminhada rápida na esteira com inclinação, bicicleta em ritmo moderado.',
-            gradientColors: [Colors.amber.shade700, Colors.orangeAccent.shade400],
+            types:
+                'Caminhada rápida na esteira com inclinação, bicicleta em ritmo moderado.',
+            accent: AppColors.warning,
             icon: Icons.directions_walk_rounded,
           ),
 
@@ -53,12 +56,15 @@ class CardioGuidePage extends StatelessWidget {
           _buildGuideCard(
             context,
             title: '2. Resistência & Condicionamento (HIIT)',
-            subtitle: 'High Intensity Interval Training (Treino Intervalado de Alta Intensidade)',
-            description: 'Alterna tiros de esforço máximo (90% FCM) com períodos de descanso ativo (50% FCM). Acelera o metabolismo e promove queima calórica pós-treino (EPOC).',
+            subtitle:
+                'High Intensity Interval Training (Treino Intervalado de Alta Intensidade)',
+            description:
+                'Alterna tiros de esforço máximo (90% FCM) com períodos de descanso ativo (50% FCM). Acelera o metabolismo e promove queima calórica pós-treino (EPOC).',
             frequency: '2 a 3 vezes por semana',
             duration: '15 a 25 minutos',
-            types: 'Simulador de escada, tiros rápidos na esteira ou tiros na bicicleta.',
-            gradientColors: [Colors.red.shade700, Colors.deepOrangeAccent.shade400],
+            types:
+                'Simulador de escada, tiros rápidos na esteira ou tiros na bicicleta.',
+            accent: AppColors.primaryLight,
             icon: Icons.bolt_rounded,
           ),
 
@@ -69,22 +75,24 @@ class CardioGuidePage extends StatelessWidget {
             context,
             title: '3. Hipertrofia & Saúde Cardíaca (Regenerativo)',
             subtitle: 'Cárdio de Recuperação Ativa',
-            description: 'Melhora a circulação sanguínea, auxiliando no transporte de nutrientes aos músculos e na remoção de metabólitos, sem sobrecarregar as articulações ou prejudicar os treinos de força.',
+            description:
+                'Melhora a circulação sanguínea, auxiliando no transporte de nutrientes aos músculos e na remoção de metabólitos, sem sobrecarregar as articulações ou prejudicar os treinos de força.',
             frequency: '2 a 3 vezes por semana',
             duration: '20 a 30 minutos',
-            types: 'Elíptico (baixo impacto) ou bicicleta ergométrica horizontal.',
-            gradientColors: [Colors.teal.shade700, Colors.cyanAccent.shade400],
+            types:
+                'Elíptico (baixo impacto) ou bicicleta ergométrica horizontal.',
+            accent: AppColors.success,
             icon: Icons.favorite_rounded,
           ),
-          
+
           const SizedBox(height: 24),
-          
+
           // FCM Formula Box
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: context.divider.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadii.lg),
               border: Border.all(color: context.divider.withValues(alpha: 0.1)),
             ),
             child: Column(
@@ -92,7 +100,8 @@ class CardioGuidePage extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.info_outline_rounded, color: AppColors.primaryLight, size: 20),
+                    const Icon(Icons.info_outline_rounded,
+                        color: AppColors.primaryLight, size: 20),
                     const SizedBox(width: 8),
                     Text(
                       'Como calcular sua FCM?',
@@ -129,13 +138,13 @@ class CardioGuidePage extends StatelessWidget {
     required String frequency,
     required String duration,
     required String types,
-    required List<Color> gradientColors,
+    required Color accent,
     required IconData icon,
   }) {
     return Card(
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadii.lg),
         side: BorderSide(color: context.divider),
       ),
       child: Column(
@@ -143,16 +152,10 @@ class CardioGuidePage extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: gradientColors,
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            ),
+            color: accent.withValues(alpha: 0.12),
             child: Row(
               children: [
-                Icon(icon, color: Colors.white, size: 28),
+                Icon(icon, color: accent, size: 28),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -160,18 +163,18 @@ class CardioGuidePage extends StatelessWidget {
                     children: [
                       Text(
                         title,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
+                        style: TextStyle(
+                          color: context.onBackground,
+                          fontWeight: FontWeight.w700,
                           fontSize: 15,
                         ),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         subtitle,
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 11,
+                        style: TextStyle(
+                          color: context.onSurface,
+                          fontSize: 12,
                         ),
                       ),
                     ],

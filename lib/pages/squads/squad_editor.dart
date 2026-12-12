@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import '../../core/theme/app_theme.dart';
 
 class SquadEditor extends StatefulWidget {
   const SquadEditor({super.key, this.group});
@@ -74,7 +75,7 @@ class _SquadEditorState extends State<SquadEditor> {
                               : MemoryImage(base64Decode(avatar)),
                           child: avatar.isEmpty
                               ? const Icon(Icons.add_a_photo_outlined,
-                                  size: 32, color: Colors.white)
+                                  size: 32, color: AppColors.onPrimary)
                               : null))),
               Center(
                   child: TextButton(
@@ -112,13 +113,13 @@ class _SquadEditorState extends State<SquadEditor> {
                       selected: color == c,
                       child: InkWell(
                           onTap: () => setState(() => color = c),
-                          borderRadius: BorderRadius.circular(24),
+                          borderRadius: BorderRadius.circular(AppRadii.lg),
                           child: CircleAvatar(
                               backgroundColor: Color(
                                   int.parse(c.substring(1), radix: 16) |
                                       0xff000000),
                               child: color == c
-                                  ? const Icon(Icons.check, color: Colors.white)
+                                  ? const Icon(Icons.check, color: AppColors.onPrimary)
                                   : const SizedBox(width: 48, height: 48))))
               ]),
               const SizedBox(height: 28),

@@ -65,7 +65,7 @@ class _DayCard extends ConsumerWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadii.lg),
         onTap: () async {
           // Verificar se já tem sessão em andamento para este dia
           final workoutDao = ref.read(workoutDaoProvider);
@@ -146,13 +146,13 @@ class _DayCard extends ConsumerWidget {
                 height: 48,
                 decoration: BoxDecoration(
                   color: AppColors.getWorkoutColor(day.letra),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadii.md),
                 ),
                 alignment: Alignment.center,
                 child: Text(
                   day.letra,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.onPrimary,
                     fontWeight: FontWeight.w800,
                     fontSize: 20,
                   ),

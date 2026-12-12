@@ -34,7 +34,7 @@ class _BodyMeasurementsTabState extends ConsumerState<BodyMeasurementsTab> {
         builder: (_, controller) => Container(
           decoration: BoxDecoration(
             color: Theme.of(context).scaffoldBackgroundColor,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
           ),
           child: ListView(
             controller: controller,
@@ -200,10 +200,10 @@ class _BodyMeasurementsTabState extends ConsumerState<BodyMeasurementsTab> {
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
+                  Text(
                     'Acompanhe seu peso, percentual de gordura, medidas corporais e tire fotos de progresso.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 12, color: Colors.grey),
+                    style: TextStyle(fontSize: 12, color: context.onSurface),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton.icon(

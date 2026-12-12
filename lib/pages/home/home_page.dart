@@ -56,10 +56,9 @@ class _HomePageState extends ConsumerState<HomePage> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final recoveredPhoto = StoryPhotoCaptureRecovery.takeRecoveredPhoto();
       if (recoveredPhoto != null && mounted) {
-        await Navigator.of(context).push(
-            MaterialPageRoute(
-                builder: (_) => StoryComposer(
-                    api: SquadService(), initialPhoto: recoveredPhoto)));
+        await Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => StoryComposer(
+                api: SquadService(), initialPhoto: recoveredPhoto)));
       } else {
         final recoveryError = StoryPhotoCaptureRecovery.takeRecoveryError();
         if (recoveryError != null && mounted) {
@@ -348,7 +347,7 @@ class _TreinoTab extends ConsumerWidget {
       context: context,
       backgroundColor: context.cardColor,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
       ),
       builder: (ctx) => SafeArea(
         child: Padding(
@@ -442,18 +441,18 @@ class _TreinoTab extends ConsumerWidget {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(msg),
-              backgroundColor: Colors.orangeAccent,
+              backgroundColor: AppColors.warning,
               behavior: SnackBarBehavior.floating,
               action: SnackBarAction(
                 label: 'MARCAR PAGO',
-                textColor: Colors.white,
+                textColor: AppColors.onPrimary,
                 onPressed: () {
                   ref.read(membershipSettingsProvider.notifier).markAsPaid();
                   ScaffoldMessenger.of(context).hideCurrentSnackBar();
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text('Mensalidade registrada como paga!'),
-                      backgroundColor: Colors.green,
+                      backgroundColor: AppColors.success,
                     ),
                   );
                 },
@@ -552,27 +551,17 @@ class _TreinoTab extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                   child: Container(
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Colors.amber, Colors.orangeAccent],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.amber.withValues(alpha: 0.3),
-                          blurRadius: 8,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
+                      color: context.warning.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(AppRadii.lg),
+                      border: Border.all(color: context.warning),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.all(16.0),
                       child: Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.warning_amber_rounded,
-                            color: Colors.white,
+                            color: context.warning,
                             size: 28,
                           ),
                           const SizedBox(width: 12),
@@ -582,20 +571,16 @@ class _TreinoTab extends ConsumerWidget {
                               children: [
                                 Text(
                                   isOverdue
-                                      ? 'MENSALIDADE ATRASADA ⚠️'
-                                      : 'ALERTA DE VENCIMENTO 💳',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w900,
-                                    letterSpacing: 1.2,
-                                  ),
+                                      ? 'MENSALIDADE ATRASADA'
+                                      : 'ALERTA DE VENCIMENTO',
+                                  style:
+                                      AppTextStyles.descriptor(context.warning),
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
                                   text,
-                                  style: const TextStyle(
-                                    color: Colors.white,
+                                  style: TextStyle(
+                                    color: context.onBackground,
                                     fontSize: 13,
                                     fontWeight: FontWeight.bold,
                                     height: 1.3,
@@ -617,15 +602,16 @@ class _TreinoTab extends ConsumerWidget {
                                 const SnackBar(
                                   content:
                                       Text('Mensalidade registrada como paga!'),
-                                  backgroundColor: Colors.green,
+                                  backgroundColor: AppColors.success,
                                 ),
                               );
                             },
                             style: TextButton.styleFrom(
-                              backgroundColor: Colors.white,
-                              foregroundColor: Colors.orange.shade900,
+                              backgroundColor: AppColors.onPrimary,
+                              foregroundColor: AppColors.warning,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius:
+                                    BorderRadius.circular(AppRadii.md),
                               ),
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 14, vertical: 8),
@@ -638,8 +624,10 @@ class _TreinoTab extends ConsumerWidget {
                           ),
                           const SizedBox(width: 4),
                           IconButton(
-                            icon: const Icon(Icons.close_rounded,
-                                color: Colors.white70, size: 20),
+                            icon: Icon(Icons.close_rounded,
+                                color:
+                                    AppColors.onPrimary.withValues(alpha: 0.7),
+                                size: 20),
                             onPressed: () {
                               AudioService().playClick();
                               ref
@@ -696,7 +684,7 @@ class _TreinoTab extends ConsumerWidget {
               elevation: 0,
               color: context.cardColor,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadii.lg),
                 side: BorderSide(
                   color: context.divider.withValues(alpha: 0.8),
                   width: 1.5,
@@ -789,7 +777,8 @@ class _TreinoTab extends ConsumerWidget {
                             label: const Text('GUIA DE CÁRDIO'),
                             style: OutlinedButton.styleFrom(
                               shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12)),
+                                  borderRadius:
+                                      BorderRadius.circular(AppRadii.md)),
                               padding: const EdgeInsets.symmetric(vertical: 12),
                             ),
                           ),
@@ -810,7 +799,8 @@ class _TreinoTab extends ConsumerWidget {
                             label: const Text('INICIAR'),
                             style: FilledButton.styleFrom(
                               shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12)),
+                                  borderRadius:
+                                      BorderRadius.circular(AppRadii.md)),
                               padding: const EdgeInsets.symmetric(vertical: 12),
                             ),
                           ),
@@ -1014,7 +1004,7 @@ class _ActiveSessionCard extends ConsumerWidget {
           color: AppColors.primaryDark.withValues(alpha: 0.15),
           margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadii.lg),
             side: const BorderSide(color: AppColors.primary, width: 1.2),
           ),
           child: Padding(
@@ -1143,7 +1133,7 @@ class _DayListTile extends ConsumerWidget {
             leading: day.coverImage == null
                 ? CircleAvatar(
                     backgroundColor: AppColors.getWorkoutColor(day.letra),
-                    foregroundColor: Colors.white,
+                    foregroundColor: AppColors.onPrimary,
                     child: Text(day.letra))
                 : SizedBox(
                     width: 64,
@@ -1215,7 +1205,7 @@ class _DayListTile extends ConsumerWidget {
       context: context,
       backgroundColor: context.cardColor,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.lg)),
       ),
       builder: (ctx) => SafeArea(
         child: Padding(
@@ -1489,12 +1479,12 @@ class ConsistencyCalendar extends ConsumerWidget {
                   Widget? child;
 
                   if (isTrained) {
-                    dotColor = Colors.greenAccent.withValues(alpha: 0.2);
-                    border = Border.all(color: Colors.greenAccent, width: 1.5);
+                    dotColor = AppColors.success.withValues(alpha: 0.2);
+                    border = Border.all(color: AppColors.success, width: 1.5);
                     child = const Icon(
                       Icons.check_rounded,
                       size: 11,
-                      color: Colors.greenAccent,
+                      color: AppColors.success,
                     );
                   } else if (isToday) {
                     dotColor = AppColors.primary.withValues(alpha: 0.15);
@@ -1533,7 +1523,7 @@ class ConsistencyCalendar extends ConsumerWidget {
                           boxShadow: isTrained
                               ? [
                                   BoxShadow(
-                                    color: Colors.greenAccent
+                                    color: AppColors.success
                                         .withValues(alpha: 0.2),
                                     blurRadius: 4,
                                     spreadRadius: 1,
@@ -1556,7 +1546,7 @@ class ConsistencyCalendar extends ConsumerWidget {
           elevation: 0,
           color: context.cardColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppRadii.lg),
             side: BorderSide(
               color: AppColors.primary.withValues(alpha: isDark ? 0.15 : 0.08),
               width: 1.5,
@@ -1575,12 +1565,12 @@ class ConsistencyCalendar extends ConsumerWidget {
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: Colors.orange.withValues(alpha: 0.12),
+                            color: AppColors.warning.withValues(alpha: 0.12),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
                             Icons.local_fire_department_rounded,
-                            color: Colors.orangeAccent,
+                            color: AppColors.warning,
                             size: 20,
                           ),
                         ),
@@ -1615,21 +1605,24 @@ class ConsistencyCalendar extends ConsumerWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [
-                              Colors.orangeAccent,
-                              Colors.deepOrangeAccent
-                            ],
-                          ),
-                          borderRadius: BorderRadius.circular(20),
+                          color: AppColors.primary,
+                          borderRadius: BorderRadius.circular(AppRadii.lg),
                         ),
-                        child: Text(
-                          '$streak ${streak == 1 ? 'SEMANA' : 'SEMANAS'} 🔥',
-                          style: const TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w900,
-                            color: Colors.white,
-                          ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.local_fire_department_rounded,
+                                size: 13, color: AppColors.onPrimary),
+                            const SizedBox(width: 4),
+                            Text(
+                              '$streak ${streak == 1 ? 'SEMANA' : 'SEMANAS'}',
+                              style: AppTextStyles.mono(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.onPrimary,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                   ],
