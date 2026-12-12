@@ -22,12 +22,10 @@ class MetricSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final cardBgColor = isDark
-        ? color.withValues(alpha: 0.05)
-        : color.withValues(alpha: 0.08);
-    final borderColor = isDark
-        ? color.withValues(alpha: 0.15)
-        : color.withValues(alpha: 0.25);
+    final cardBgColor =
+        isDark ? color.withValues(alpha: 0.05) : color.withValues(alpha: 0.08);
+    final borderColor =
+        isDark ? color.withValues(alpha: 0.15) : color.withValues(alpha: 0.25);
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -50,9 +48,8 @@ class MetricSummaryCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: isDark
-                        ? context.onSurface
-                        : AppColors.lightOnSurface,
+                    color:
+                        isDark ? context.onSurface : AppColors.lightOnSurface,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -66,9 +63,8 @@ class MetricSummaryCard extends StatelessWidget {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w800,
-              color: isDark
-                  ? context.onBackground
-                  : AppColors.lightOnBackground,
+              color:
+                  isDark ? context.onBackground : AppColors.lightOnBackground,
             ),
           ),
           const SizedBox(height: 4),
@@ -80,15 +76,14 @@ class MetricSummaryCard extends StatelessWidget {
                       ? Icons.arrow_upward_rounded
                       : Icons.arrow_downward_rounded,
                   size: 10,
-                  color: isPositiveChange
-                      ? AppColors.success
-                      : AppColors.primary,
+                  color:
+                      isPositiveChange ? AppColors.success : AppColors.primary,
                 ),
                 const SizedBox(width: 2),
                 Text(
                   change,
                   style: TextStyle(
-                    fontSize: 9,
+                    fontSize: 10,
                     fontWeight: FontWeight.bold,
                     color: isPositiveChange
                         ? AppColors.success
@@ -100,7 +95,7 @@ class MetricSummaryCard extends StatelessWidget {
           else
             Text(
               'Sem histórico',
-              style: TextStyle(fontSize: 9, color: context.onSurface),
+              style: TextStyle(fontSize: 10, color: context.onSurface),
             ),
         ],
       ),

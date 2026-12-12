@@ -258,18 +258,16 @@ class _MonthCalendarGrid extends StatelessWidget {
 
             return Tooltip(
               message: hasTrained
-                  ? daySess
-                        .map((s) {
-                          final wDay = daysMap[s.dayId];
-                          final name = wDay != null
-                              ? 'Dia ${wDay.letra} - ${wDay.nome}'
-                              : 'Treino';
-                          final dur = s.duracaoSegundos != null
-                              ? ' (${s.duracaoSegundos! ~/ 60} min)'
-                              : '';
-                          return '$name$dur';
-                        })
-                        .join('\n')
+                  ? daySess.map((s) {
+                      final wDay = daysMap[s.dayId];
+                      final name = wDay != null
+                          ? 'Dia ${wDay.letra} - ${wDay.nome}'
+                          : 'Treino';
+                      final dur = s.duracaoSegundos != null
+                          ? ' (${s.duracaoSegundos! ~/ 60} min)'
+                          : '';
+                      return '$name$dur';
+                    }).join('\n')
                   : 'Sem treinos',
               child: GestureDetector(
                 onTap: hasTrained
@@ -295,9 +293,8 @@ class _MonthCalendarGrid extends StatelessWidget {
                       '$dayNum',
                       style: TextStyle(
                         fontSize: 12,
-                        fontWeight: isBold
-                            ? FontWeight.bold
-                            : FontWeight.normal,
+                        fontWeight:
+                            isBold ? FontWeight.bold : FontWeight.normal,
                         color: textColor,
                       ),
                     ),
@@ -410,9 +407,8 @@ class _MonthSessionsList extends StatelessWidget {
       itemBuilder: (context, index) {
         final s = sessions[index];
         final wDay = daysMap[s.dayId];
-        final name = wDay != null
-            ? 'Dia ${wDay.letra} - ${wDay.nome}'
-            : 'Treino';
+        final name =
+            wDay != null ? 'Dia ${wDay.letra} - ${wDay.nome}' : 'Treino';
         final color = wDay != null
             ? AppColors.getWorkoutColor(wDay.letra)
             : AppColors.primaryLight;
@@ -420,9 +416,8 @@ class _MonthSessionsList extends StatelessWidget {
         final dateStr = date != null
             ? '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}'
             : '';
-        final weekdayStr = date != null
-            ? _getWeekdayAbbreviation(date.weekday)
-            : '';
+        final weekdayStr =
+            date != null ? _getWeekdayAbbreviation(date.weekday) : '';
         final durationStr = s.duracaoSegundos != null
             ? '${s.duracaoSegundos! ~/ 60} min'
             : '0 min';
@@ -458,7 +453,7 @@ class _MonthSessionsList extends StatelessWidget {
                   child: Text(
                     wDay?.letra ?? 'T',
                     style: const TextStyle(
-                      fontSize: 9,
+                      fontSize: 10,
                       fontWeight: FontWeight.bold,
                       color: AppColors.onPrimary,
                     ),

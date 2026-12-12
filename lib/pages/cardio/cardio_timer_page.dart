@@ -535,7 +535,7 @@ class _CardioTimerPageState extends ConsumerState<CardioTimerPage> {
                 Text(
                   title,
                   style: TextStyle(
-                    fontSize: 9,
+                    fontSize: 10,
                     fontWeight: FontWeight.bold,
                     color: context.onSurface.withValues(alpha: 0.5),
                     letterSpacing: 1.0,

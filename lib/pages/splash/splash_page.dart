@@ -24,18 +24,11 @@ class SplashPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Spacer(flex: 3),
-              Container(
-                width: 76,
-                height: 76,
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(AppRadii.lg),
-                ),
-                child: const Icon(
-                  Icons.local_fire_department_rounded,
-                  color: AppColors.onPrimary,
-                  size: 42,
-                ),
+              // Marca oficial CARTADA (assets/nova_logo) em branco quente.
+              Image.asset(
+                'assets/images/cartada_logo_claro.png',
+                height: 92,
+                fit: BoxFit.contain,
               ),
               const SizedBox(height: 36),
               Text.rich(

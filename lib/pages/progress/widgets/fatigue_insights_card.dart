@@ -120,7 +120,7 @@ class FatigueInsightsCard extends ConsumerWidget {
                           Text(
                             'RPE Médio',
                             style: TextStyle(
-                              fontSize: 8,
+                              fontSize: 10,
                               color: context.onSurface.withValues(alpha: 0.7),
                             ),
                           ),
@@ -192,7 +192,8 @@ class FatigueInsightsCard extends ConsumerWidget {
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.primaryLight.withValues(alpha: 0.9),
+                              color:
+                                  AppColors.primaryLight.withValues(alpha: 0.9),
                             ),
                           ),
                         ],

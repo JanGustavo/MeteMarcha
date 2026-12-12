@@ -456,7 +456,7 @@ class ProfileAchievementCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(AppRadii.lg),
                           border: Border.all(
                             color: isLocked
-                                ? Colors.white30
+                                ? AppColors.onPrimary.withValues(alpha: 0.3)
                                 : AppColors.primaryLight,
                             width: 1.5,
                           ),
@@ -520,10 +520,10 @@ class ProfileAchievementCard extends StatelessWidget {
                       const Spacer(),
 
                       // Instrução para sair / fechar
-                      const Text(
+                      Text(
                         'Toque em qualquer lugar para voltar',
                         style: TextStyle(
-                          color: Colors.white38,
+                          color: AppColors.onPrimary.withValues(alpha: 0.38),
                           fontSize: 11,
                           fontStyle: FontStyle.italic,
                         ),

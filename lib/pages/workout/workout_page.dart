@@ -1146,7 +1146,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                                         Text(
                                           isEsquerdo ? 'ESQUERDO' : 'DIREITO',
                                           style: TextStyle(
-                                            fontSize: 9,
+                                            fontSize: 10,
                                             fontWeight: FontWeight.bold,
                                             color: isEsquerdo
                                                 ? AppColors.info
@@ -1525,7 +1525,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                                             muscle.toUpperCase(),
                                             style: TextStyle(
                                               color: context.onSurface,
-                                              fontSize: 8,
+                                              fontSize: 10,
                                               fontWeight: FontWeight.bold,
                                               letterSpacing: 0.5,
                                             ),
@@ -1776,7 +1776,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                   ? '+${diff.toStringAsFixed(0)} kg (+${percent.toStringAsFixed(1)}%)'
                   : '${diff.toStringAsFixed(0)} kg (${percent.toStringAsFixed(1)}%)',
               style: TextStyle(
-                fontSize: 9,
+                fontSize: 10,
                 fontWeight: FontWeight.bold,
                 color: isOverload ? AppColors.success : AppColors.warning,
               ),

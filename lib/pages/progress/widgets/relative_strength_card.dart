@@ -264,7 +264,7 @@ class RelativeStrengthCard extends StatelessWidget {
                 children: [
                   Text(
                     'Nível ${prevLevelScore.toStringAsFixed(0)}',
-                    style: TextStyle(fontSize: 10, color: context.onSurface),
+                    style: TextStyle(fontSize: 10, color: AppColors.warmGray),
                   ),
                   if (isMaxLevel)
                     const Text(
@@ -339,7 +339,7 @@ class RelativeStrengthCard extends StatelessWidget {
     final ratio = bodyWeight > 0 ? oneRM / bodyWeight : 0.0;
 
     String groupLevel = 'Nenhum';
-    Color levelColor = Colors.white30;
+    Color levelColor = AppColors.onSurface;
     if (oneRM > 0) {
       if (groupScore < 2.0) {
         groupLevel = 'Iniciante';
@@ -393,7 +393,7 @@ class RelativeStrengthCard extends StatelessWidget {
                           groupLevel.toUpperCase(),
                           style: TextStyle(
                             color: levelColor,
-                            fontSize: 8,
+                            fontSize: 10,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -411,9 +411,9 @@ class RelativeStrengthCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   )
                 else
-                  const Text(
+                  Text(
                     'Nenhum registro',
-                    style: TextStyle(fontSize: 10, color: Colors.white30),
+                    style: TextStyle(fontSize: 10, color: AppColors.warmGray),
                   ),
               ],
             ),
@@ -439,7 +439,7 @@ class RelativeStrengthCard extends StatelessWidget {
               ],
             )
           else
-            const Text('-', style: TextStyle(color: Colors.white30)),
+            Text('-', style: TextStyle(color: AppColors.warmGray)),
         ],
       ),
     );
@@ -527,7 +527,7 @@ class RelativeStrengthCard extends StatelessWidget {
                         details,
                         style: TextStyle(
                           color: subtextColor.withValues(alpha: 0.7),
-                          fontSize: 9,
+                          fontSize: 10,
                           fontStyle: FontStyle.italic,
                         ),
                       ),
@@ -566,7 +566,7 @@ class RelativeStrengthCard extends StatelessWidget {
                           'VOCÊ ESTÁ AQUI',
                           style: TextStyle(
                             color: color,
-                            fontSize: 7,
+                            fontSize: 10,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -673,7 +673,7 @@ class RelativeStrengthCard extends StatelessWidget {
                                 Text(
                                   'Peito',
                                   style: TextStyle(
-                                    fontSize: 9,
+                                    fontSize: 10,
                                     color: AppColors.onPrimary
                                         .withValues(alpha: 0.6),
                                   ),
@@ -695,7 +695,7 @@ class RelativeStrengthCard extends StatelessWidget {
                                 Text(
                                   'Costas',
                                   style: TextStyle(
-                                    fontSize: 9,
+                                    fontSize: 10,
                                     color: AppColors.onPrimary
                                         .withValues(alpha: 0.6),
                                   ),
@@ -717,7 +717,7 @@ class RelativeStrengthCard extends StatelessWidget {
                                 Text(
                                   'Perna',
                                   style: TextStyle(
-                                    fontSize: 9,
+                                    fontSize: 10,
                                     color: AppColors.onPrimary
                                         .withValues(alpha: 0.6),
                                   ),

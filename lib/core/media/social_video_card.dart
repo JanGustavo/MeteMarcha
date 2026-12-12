@@ -59,7 +59,7 @@ class _SocialVideoCardState extends State<SocialVideoCard> {
                         'https://i.ytimg.com/vi/${video.player.pathSegments.last}/hqdefault.jpg',
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => const SizedBox.shrink()),
-                  const ColoredBox(color: Color(0x33000000)),
+                  ColoredBox(color: AppColors.scrim.withValues(alpha: 0.2)),
                   const Center(
                       child: Icon(Icons.play_circle_fill,
                           size: 64, color: AppColors.onPrimary)),
@@ -69,7 +69,8 @@ class _SocialVideoCardState extends State<SocialVideoCard> {
                       child: Text(video.provider,
                           style: TextStyle(
                               color: AppColors.onPrimary,
-                              backgroundColor: AppColors.scrim.withValues(alpha: 0.54))))
+                              backgroundColor:
+                                  AppColors.scrim.withValues(alpha: 0.54))))
                 ]),
               ),
             ),
