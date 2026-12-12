@@ -18,9 +18,11 @@ late final ProviderContainer globalProviderContainer;
 @pragma("vm:entry-point")
 void overlayMain() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const MaterialApp(
+  runApp(MaterialApp(
     debugShowCheckedModeBanner: false,
-    home: OverlayControlPanel(),
+    // Painel flutuante roda sobre outros apps: grafite CARTADA fixo.
+    theme: AppTheme.dark,
+    home: const OverlayControlPanel(),
   ));
 }
 
