@@ -993,7 +993,7 @@ class _LoadEvolutionChart extends StatelessWidget {
                   final date = sessionDates[sId]!;
                   return Text(
                     '${date.day}/${date.month}',
-                    style: TextStyle(color: context.onSurface, fontSize: 10),
+                    style: AppTextStyles.mono(fontSize: 10, color: context.onSurface),
                   );
                 },
               ),
@@ -1003,7 +1003,7 @@ class _LoadEvolutionChart extends StatelessWidget {
                 showTitles: true,
                 reservedSize: 32,
                 getTitlesWidget: (v, _) => Text(v.toStringAsFixed(0),
-                    style: TextStyle(color: context.onSurface, fontSize: 10)),
+                    style: AppTextStyles.mono(fontSize: 10, color: context.onSurface)),
               ),
             ),
           ),

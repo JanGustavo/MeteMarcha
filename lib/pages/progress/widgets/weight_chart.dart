@@ -43,7 +43,7 @@ class WeightChart extends StatelessWidget {
                 reservedSize: 40,
                 getTitlesWidget: (v, _) => Text(
                   v.toStringAsFixed(1),
-                  style: TextStyle(color: context.onSurface, fontSize: 10),
+                  style: AppTextStyles.mono(fontSize: 10, color: context.onSurface),
                 ),
               ),
             ),
@@ -61,7 +61,7 @@ class WeightChart extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 4),
                     child: Text(
                       'W${parts.length > 1 ? parts[1] : '?'}',
-                      style: TextStyle(color: context.onSurface, fontSize: 10),
+                      style: AppTextStyles.mono(fontSize: 10, color: context.onSurface),
                     ),
                   );
                 },

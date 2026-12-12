@@ -142,7 +142,7 @@ class WeeklyVolumeChart extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 4),
                     child: Text(
                       text,
-                      style: TextStyle(color: context.onSurface, fontSize: 10),
+                      style: AppTextStyles.mono(fontSize: 10, color: context.onSurface),
                     ),
                   );
                 },
@@ -156,7 +156,7 @@ class WeeklyVolumeChart extends StatelessWidget {
                   v >= 1000
                       ? '${(v / 1000).toStringAsFixed(1)}k'
                       : v.toStringAsFixed(0),
-                  style: TextStyle(color: context.onSurface, fontSize: 10),
+                  style: AppTextStyles.mono(fontSize: 10, color: context.onSurface),
                 ),
               ),
             ),

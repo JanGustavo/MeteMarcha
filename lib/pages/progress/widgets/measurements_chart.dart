@@ -70,6 +70,7 @@ class MeasurementsChart extends StatelessWidget {
                 getTitlesWidget: (v, _) => Text(
                   v.toStringAsFixed(1),
                   style: TextStyle(
+                    fontFamily: AppTextStyles.monoFamily,
                     color: Theme.of(context).brightness == Brightness.dark
                         ? context.onSurface
                         : AppColors.lightOnSurface,
@@ -97,6 +98,7 @@ class MeasurementsChart extends StatelessWidget {
                     child: Text(
                       '$day/$month',
                       style: TextStyle(
+                        fontFamily: AppTextStyles.monoFamily,
                         color: Theme.of(context).brightness == Brightness.dark
                             ? context.onSurface
                             : AppColors.lightOnSurface,
