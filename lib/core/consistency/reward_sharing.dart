@@ -14,9 +14,9 @@ String rewardCaption(EarnedReward reward) {
 Future<XFile> rewardCover(EarnedReward reward) async {
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
-  canvas.drawRect(const Rect.fromLTWH(0, 0, 720, 720),
-      Paint()..color = const Color(0xff111111));
-  const gold = Color(0xffefba58), ink = Color(0xfff5f5f5);
+  canvas.drawRect(
+      const Rect.fromLTWH(0, 0, 720, 720), Paint()..color = AppColors.graphite);
+  const gold = AppColors.medalGoldLight, ink = AppColors.warmWhite;
   void text(String value, double y, double size, Color color, {int lines = 1}) {
     final painter = TextPainter(
         text: TextSpan(
@@ -36,7 +36,7 @@ Future<XFile> rewardCover(EarnedReward reward) async {
 
   text('METE MARCHA · MINHAS CONQUISTAS', 48, 19, gold);
   canvas.drawCircle(
-      const Offset(360, 240), 114, Paint()..color = const Color(0xff302617));
+      const Offset(360, 240), 114, Paint()..color = AppColors.card);
   canvas.drawCircle(
       const Offset(360, 240),
       105,
@@ -48,7 +48,7 @@ Future<XFile> rewardCover(EarnedReward reward) async {
       text: TextSpan(
           text: reward.value,
           style: TextStyle(
-              fontFamily: AppTextStyles.uiFamily,
+              fontFamily: AppTextStyles.monoFamily,
               fontSize: reward.kind == 'weeks' ? 90 : 48,
               fontWeight: FontWeight.w800,
               color: ink)),
@@ -67,7 +67,7 @@ Future<XFile> rewardCover(EarnedReward reward) async {
       19,
       gold);
   text(reward.title, 420, 36, ink, lines: 2);
-  text(reward.detail, 520, 22, const Color(0xffbdbdbd), lines: 5);
+  text(reward.detail, 520, 22, AppColors.onSurface, lines: 5);
   final picture = recorder.endRecording();
   final image = await picture.toImage(720, 720);
   final data = await image.toByteData(format: ui.ImageByteFormat.png);

@@ -22,8 +22,8 @@ class ConsistencyMedal extends StatelessWidget {
           width: size,
           height: size,
           child: CustomPaint(
-              painter:
-                  _MedalPainter(locked ? context.onSurface : const Color(0xffefba58)),
+              painter: _MedalPainter(
+                  locked ? context.onSurface : AppColors.medalGoldLight),
               child: Center(
                   child: Padding(
                       padding: EdgeInsets.all(size * .2),
@@ -32,11 +32,12 @@ class ConsistencyMedal extends StatelessWidget {
                           child: Text(value,
                               maxLines: 1,
                               style: TextStyle(
+                                  fontFamily: AppTextStyles.monoFamily,
                                   fontSize: size * .29,
                                   fontWeight: FontWeight.w900,
                                   color: locked
                                       ? context.onSurface
-                                      : const Color(0xffefba58)))))))));
+                                      : AppColors.medalGoldLight))))))));
 }
 
 class _MedalPainter extends CustomPainter {
@@ -86,7 +87,8 @@ Future<void> showRewardCelebration(
       useSafeArea: true,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.lg))),
+          borderRadius:
+              BorderRadius.vertical(top: Radius.circular(AppRadii.lg))),
       builder: (_) => RewardCelebration(reward: reward));
 }
 
@@ -258,7 +260,7 @@ class _CelebrationParticles extends CustomPainter {
           2 + (i % 3).toDouble(),
           Paint()
             ..color =
-                (i.isEven ? const Color(0xffefba58) : const Color(0xffef5350))
+                (i.isEven ? AppColors.medalGoldLight : AppColors.primaryLight)
                     .withValues(alpha: 1 - progress));
     }
   }

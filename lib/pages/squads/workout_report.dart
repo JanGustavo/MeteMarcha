@@ -72,24 +72,25 @@ String reportDuration(num seconds) {
 Future<XFile> reportCover(Map<String, dynamic> report) async {
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
-  const ink = Color(0xfff3f4f8),
-      muted = Color(0xffa8afc0),
-      accent = Color(0xffb8acf9);
-  canvas.drawRect(const Rect.fromLTWH(0, 0, 720, 720),
-      Paint()..color = const Color(0xff101622));
+  const ink = AppColors.warmWhite,
+      muted = AppColors.onSurface,
+      accent = AppColors.primaryLight;
+  canvas.drawRect(
+      const Rect.fromLTWH(0, 0, 720, 720), Paint()..color = AppColors.graphite);
   canvas.drawRRect(
-      RRect.fromRectAndRadius(
-          const Rect.fromLTWH(48, 48, 64, 6), const Radius.circular(AppRadii.sm)),
+      RRect.fromRectAndRadius(const Rect.fromLTWH(48, 48, 64, 6),
+          const Radius.circular(AppRadii.sm)),
       Paint()..color = accent);
   void text(String value, double x, double y, double size, Color color,
-      {double width = 624, int lines = 1}) {
+      {double width = 624, int lines = 1, bool mono = false}) {
     final painter = TextPainter(
         text: TextSpan(
             text: value,
             style: TextStyle(
                 color: color,
                 fontSize: size,
-                fontFamily: AppTextStyles.uiFamily,
+                fontFamily:
+                    mono ? AppTextStyles.monoFamily : AppTextStyles.uiFamily,
                 fontWeight: FontWeight.w600,
                 height: 1.25)),
         textDirection: TextDirection.ltr,
@@ -106,7 +107,7 @@ Future<XFile> reportCover(Map<String, dynamic> report) async {
   text(report['title'], 48, 173, 42, ink, lines: 3);
   text(reportDate(report['date']), 48, 350, 21, muted);
   canvas.drawLine(const Offset(48, 410), const Offset(672, 410),
-      Paint()..color = const Color(0xff303746));
+      Paint()..color = AppColors.divider);
   final values = [
     completed.map((s) => s['exercise']).toSet().length.toString(),
     completed.length.toString(),
@@ -114,13 +115,13 @@ Future<XFile> reportCover(Map<String, dynamic> report) async {
   ];
   final labels = ['exercícios', 'execuções', 'duração'];
   for (var i = 0; i < 3; i++) {
-    text(values[i], 48 + i * 210, 442, 36, ink, width: 200);
+    text(values[i], 48 + i * 210, 442, 36, ink, width: 200, mono: true);
     text(labels[i], 48 + i * 210, 493, 18, muted, width: 200);
   }
   canvas.drawRRect(
-      RRect.fromRectAndRadius(
-          const Rect.fromLTWH(48, 587, 624, 76), const Radius.circular(AppRadii.lg)),
-      Paint()..color = const Color(0xff29263f));
+      RRect.fromRectAndRadius(const Rect.fromLTWH(48, 587, 624, 76),
+          const Radius.circular(AppRadii.lg)),
+      Paint()..color = AppColors.card);
   text('VER RELATÓRIO COMPLETO', 70, 612, 20, accent);
   final arrow = Paint()
     ..color = accent
