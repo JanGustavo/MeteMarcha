@@ -1975,7 +1975,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                             backgroundColor: AppColors.primary,
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppRadii.lg),
+                              borderRadius: BorderRadius.circular(AppRadii.md),
                             ),
                           ),
                           child: const Row(
@@ -2027,7 +2027,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                           ),
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(AppRadii.lg),
+                            borderRadius: BorderRadius.circular(AppRadii.md),
                           ),
                         ),
                         child: const Row(
@@ -2074,7 +2074,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                             backgroundColor: AppColors.success,
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppRadii.lg),
+                              borderRadius: BorderRadius.circular(AppRadii.md),
                             ),
                           ),
                           child: const Row(
@@ -2119,7 +2119,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
                           ),
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(AppRadii.lg),
+                            borderRadius: BorderRadius.circular(AppRadii.md),
                           ),
                         ),
                         child: Row(

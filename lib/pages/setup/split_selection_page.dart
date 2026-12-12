@@ -308,7 +308,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                           side: const BorderSide(
                               color: AppColors.primary, width: 1.2),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppRadii.lg)),
+                              borderRadius: BorderRadius.circular(AppRadii.md)),
                           padding: const EdgeInsets.symmetric(vertical: 16),
                         ),
                         onPressed: () => _showImportJsonDialog(context, ref),
@@ -333,7 +333,7 @@ class _SplitSelectionPageState extends ConsumerState<SplitSelectionPage> {
                           side: const BorderSide(
                               color: AppColors.primary, width: 1.2),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppRadii.lg)),
+                              borderRadius: BorderRadius.circular(AppRadii.md)),
                           padding: const EdgeInsets.symmetric(vertical: 16),
                         ),
                         onPressed: () => _importBackup(context, ref),

@@ -166,7 +166,6 @@ class _TreinoTab extends ConsumerWidget {
               ref.invalidate(activeSplitDaysProvider);
               if (ctx.mounted) Navigator.pop(ctx);
             },
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
             child: const Text('Excluir'),
           ),
         ],
@@ -1101,7 +1100,6 @@ class _ActiveSessionCard extends ConsumerWidget {
               await ref.read(workoutDaoProvider).deleteSession(session.id);
               if (ctx.mounted) Navigator.pop(ctx);
             },
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
             child: const Text('Cancelar Treino'),
           ),
         ],

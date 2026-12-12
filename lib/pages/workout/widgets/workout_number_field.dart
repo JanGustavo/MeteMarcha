@@ -152,7 +152,7 @@ class _NumberFieldState extends State<WorkoutNumberField> {
               decimal: widget.decimal,
             ),
             inputFormatters: [DecimalInputFormatter()],
-            style: TextStyle(
+            style: AppTextStyles.mono(
               fontSize: 20,
               fontWeight: FontWeight.w700,
               color: context.onBackground,

@@ -409,7 +409,6 @@ class _ExercisesSetupTabState extends ConsumerState<_ExercisesSetupTab> {
                 }
               }
             },
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
             child: const Text('Excluir'),
           ),
         ],
@@ -582,7 +581,6 @@ class _RoutineSetupTabState extends ConsumerState<_RoutineSetupTab> {
             child: const Text('Cancelar'),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
             onPressed: () async {
               final dayId = day.id;
               await ref.read(workoutDaoProvider).transaction(() async {
