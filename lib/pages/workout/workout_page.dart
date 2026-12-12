@@ -77,6 +77,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
   List<Exercise> _exercises = [];
   int _currentIndex = 0;
   bool _loading = true;
+  bool _loadError = false;
   bool _hasOtherUncompleted = false;
 
   // ── Set tracking ────────────────────────────────────────────────
@@ -405,6 +406,20 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
   // ── Data loading ────────────────────────────────────────────────
 
   Future<void> _loadExercises() async {
+    try {
+      await _loadExercisesInner();
+    } catch (e) {
+      debugPrint('Erro ao carregar exercicios da sessao: $e');
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _loadError = true;
+        });
+      }
+    }
+  }
+
+  Future<void> _loadExercisesInner() async {
     final exs =
         await ref.read(exerciseDaoProvider).getExercisesForDay(widget.dayId);
     if (!mounted) return;
@@ -2320,6 +2335,34 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
 
     if (_loading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    if (_loadError) {
+      return Scaffold(
+        appBar: AppBar(title: Text(widget.dayName)),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text('Não foi possível carregar o treino.',
+                    textAlign: TextAlign.center),
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: () {
+                    setState(() {
+                      _loading = true;
+                      _loadError = false;
+                    });
+                    _loadExercises();
+                  },
+                  child: const Text('Tentar novamente'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
     }
     if (_exercises.isEmpty) {
       return Scaffold(
