@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../consistency/consistency_provider.dart';
+import '../theme/app_theme.dart';
 import '../../pages/consistency/consistency_page.dart';
 
 enum StreakStyle { appBar, profile }
@@ -25,7 +26,7 @@ class StreakBadge extends ConsumerWidget {
                 '${value.current} semanas de consistência. Abrir conquistas.',
             button: true,
             child: InkWell(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadii.lg),
                 onTap: () => Navigator.push(context,
                     MaterialPageRoute(builder: (_) => const ConsistencyPage())),
                 child: TweenAnimationBuilder<double>(
@@ -41,8 +42,8 @@ class StreakBadge extends ConsumerWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 6, vertical: 8),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        const Icon(Icons.local_fire_department_outlined,
-                            color: Color(0xffefba58), size: 24),
+                        Icon(Icons.local_fire_department_outlined,
+                            color: context.accent, size: 24),
                         const SizedBox(width: 6),
                         if (style == StreakStyle.appBar)
                           Text('${value.current} sem',
@@ -54,10 +55,9 @@ class StreakBadge extends ConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                const Text('CONSISTÊNCIA',
-                                    style: TextStyle(
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w700)),
+                                Text('CONSISTÊNCIA',
+                                    style: AppTextStyles.descriptor(
+                                        context.onSurface)),
                                 Text(
                                     value.current == 0
                                         ? 'Começando'
