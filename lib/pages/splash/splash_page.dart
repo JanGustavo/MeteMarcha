@@ -103,7 +103,7 @@ class SplashPage extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'METE MARCHA',
+                          'METE MARCHA!',
                           style: TextStyle(
                             fontSize: 17,
                             fontWeight: FontWeight.w800,
