@@ -19,6 +19,7 @@ import 'package:audioplayers/audioplayers.dart';
 import '../../core/services/account_service.dart';
 import '../../core/services/squad_service.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/design_components.dart';
 
 class SquadsPage extends StatefulWidget {
   const SquadsPage({super.key});
@@ -165,8 +166,11 @@ class _SquadsPageState extends State<SquadsPage> {
                                     : MemoryImage(base64Decode(g['avatar'])),
                                 child: (g['avatar'] ?? '').isEmpty
                                     ? Text(_initial(g['name']),
-                                        style: const TextStyle(
-                                            color: AppColors.onPrimary))
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.w800,
+                                            color: _onGroupColor(
+                                                _groupColor(Map<String,
+                                                    dynamic>.from(g)))))
                                     : null),
                             title: Text(g['name']),
                             trailing: g['id'] == group?['id']
@@ -270,25 +274,341 @@ class _SquadsPageState extends State<SquadsPage> {
     if (posted == true) await load();
   }
 
+  // ── Ajudantes do cabeçalho/feed ────────────────────────────────────
+
+  /// Texto legível sobre a cor do squad (dado do usuário): escolhe entre
+  /// branco quente e grafite pelo contraste WCAG contra o fundo.
+  Color _onGroupColor(Color bg) {
+    double ratio(Color a, Color b) {
+      final l1 = a.computeLuminance(), l2 = b.computeLuminance();
+      final hi = l1 > l2 ? l1 : l2, lo = l1 > l2 ? l2 : l1;
+      return (hi + 0.05) / (lo + 0.05);
+    }
+
+    return ratio(bg, AppColors.warmWhite) >= ratio(bg, AppColors.graphite)
+        ? AppColors.warmWhite
+        : AppColors.graphite;
+  }
+
+  void _openAuthorStories(String authorId) {
+    Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (_) => StoryViewer(
+                api: api,
+                stories: stories
+                    .where((s) => s['author']['id'] == authorId)
+                    .toList(),
+                headers: headers,
+                onDeleted: load)));
+  }
+
+  Future<void> _showMembersSheet() => showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) => DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: .5,
+          minChildSize: .3,
+          maxChildSize: .9,
+          builder: (context, controller) => ListView(
+                  controller: controller,
+                  padding: const EdgeInsets.all(20),
+                  children: [
+                    Text('Quem treina junto',
+                        style: Theme.of(context).textTheme.headlineSmall),
+                    for (final m in members)
+                      ListTile(
+                          onTap: () => showMemberShowcase(
+                              context, api, m['user_id'], m['display_name']),
+                          leading: CircleAvatar(
+                              child: Text(_initial(m['display_name']))),
+                          title: Text(m['display_name']),
+                          subtitle: Text(m['role'] == 'owner'
+                              ? 'Administrador'
+                              : 'Membro'))
+                  ])));
+
+  Future<void> _editSquad() async {
+    final style = await Navigator.push<Map<String, dynamic>>(
+        context, MaterialPageRoute(builder: (_) => SquadEditor(group: group)));
+    if (style != null)
+      await action(() async {
+        await api.request('PATCH', '/v1/groups/me', style);
+        await load();
+      });
+  }
+
+  Future<void> _leaveSquad() async {
+    final leave = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+                title: const Text('Sair do squad?'),
+                content: const Text(
+                    'Você perderá o acesso às publicações deste squad.'),
+                actions: [
+                  TextButton(
+                      onPressed: () => Navigator.pop(context, false),
+                      child: const Text('Cancelar')),
+                  TextButton(
+                      onPressed: () => Navigator.pop(context, true),
+                      child: const Text('Sair'))
+                ]));
+    if (leave == true)
+      await action(() async {
+        await api.request('POST', '/v1/groups/me/leave');
+        await load();
+      });
+  }
+
+  /// Cabeçalho compacto: avatar com anel na cor do squad, nome, metadado em
+  /// mono e ações (trocar, menu com personalizar/convidar/membros/sair).
+  Widget _buildSquadHeader(BuildContext context) {
+    final squadColor = _groupColor(group);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
+      child: Row(children: [
+        Container(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: squadColor, width: 2.5),
+          ),
+          child: CircleAvatar(
+              radius: 24,
+              backgroundColor: squadColor,
+              backgroundImage: (group!['avatar'] ?? '').isEmpty
+                  ? null
+                  : MemoryImage(base64Decode(group!['avatar'])),
+              child: (group!['avatar'] ?? '').isEmpty
+                  ? Text(_initial(group!['name']),
+                      style: TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.w800,
+                          color: _onGroupColor(squadColor)))
+                  : null),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: InkWell(
+            borderRadius: BorderRadius.circular(AppRadii.sm),
+            onTap: busy ? null : _showMembersSheet,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(group!['name'],
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 17, fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 2),
+                  Text(
+                      '${members.length} DE ${group!['max_members'] ?? 10} MEMBROS',
+                      style: AppTextStyles.descriptor(context.onSurface)),
+                ],
+              ),
+            ),
+          ),
+        ),
+        IconButton(
+            onPressed: busy ? null : showSquadSwitcher,
+            tooltip: 'Trocar ou adicionar squad',
+            icon: const Icon(Icons.swap_horiz)),
+        PopupMenuButton<String>(
+          tooltip: 'Opções do squad',
+          icon: const Icon(Icons.more_vert),
+          onSelected: (value) {
+            switch (value) {
+              case 'edit':
+                _editSquad();
+              case 'invite':
+                invite();
+              case 'members':
+                _showMembersSheet();
+              case 'leave':
+                _leaveSquad();
+            }
+          },
+          itemBuilder: (context) => [
+            if (canEdit)
+              const PopupMenuItem(
+                  value: 'edit',
+                  child: ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: Icon(Icons.edit_outlined),
+                      title: Text('Personalizar squad'))),
+            const PopupMenuItem(
+                value: 'invite',
+                child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(Icons.person_add_outlined),
+                    title: Text('Convidar pessoas'))),
+            const PopupMenuItem(
+                value: 'members',
+                child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(Icons.people_outline),
+                    title: Text('Ver membros'))),
+            PopupMenuItem(
+                value: 'leave',
+                child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(Icons.logout, color: context.error),
+                    title: Text('Sair do squad',
+                        style: TextStyle(color: context.error)))),
+          ],
+        ),
+      ]),
+    );
+  }
+
+  /// Trilho de stories: "Seu story" primeiro, depois quem postou em 24h.
+  /// Sem flag de visto no backend hoje: anel de acento para os demais e
+  /// neutro para os próprios stories (lacuna registrada).
+  Widget _buildStoriesRail(BuildContext context) {
+    final authorIds = stories.map((s) => s['author']['id']).toSet().toList();
+    Widget railItem({
+      required String label,
+      required Widget avatar,
+      required VoidCallback? onTap,
+    }) =>
+        SizedBox(
+          width: 72,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(AppRadii.md),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Column(children: [
+                avatar,
+                const SizedBox(height: 6),
+                Text(label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: context.onBackground)),
+              ]),
+            ),
+          ),
+        );
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+        child: Text('STORIES · 24H',
+            style: AppTextStyles.descriptor(context.onSurface)),
+      ),
+      SizedBox(
+        height: 104,
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          children: [
+            railItem(
+              label: 'Seu story',
+              onTap: busy ? null : compose,
+              avatar: Stack(clipBehavior: Clip.none, children: [
+                CircleAvatar(
+                    radius: 28,
+                    backgroundColor: context.surfaceColor,
+                    child: Icon(Icons.photo_camera_outlined,
+                        color: context.accent, size: 24)),
+                Positioned(
+                  right: -2,
+                  bottom: -2,
+                  child: Container(
+                    width: 22,
+                    height: 22,
+                    decoration: const BoxDecoration(
+                        color: AppColors.primary, shape: BoxShape.circle),
+                    child: const Icon(Icons.add,
+                        size: 14, color: AppColors.onPrimary),
+                  ),
+                ),
+              ]),
+            ),
+            for (final id in authorIds)
+              Builder(builder: (context) {
+                final first =
+                    stories.firstWhere((s) => s['author']['id'] == id);
+                final mine = stories
+                    .where((s) => s['author']['id'] == id)
+                    .every((s) => s['mine'] == true);
+                final name = first['author']['display_name'] as String;
+                return railItem(
+                  label: mine ? 'Você' : name.split(' ').first,
+                  onTap: () => _openAuthorStories(id),
+                  avatar: Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                          color: mine ? context.divider : context.accent,
+                          width: 2.5),
+                    ),
+                    child: CircleAvatar(
+                        radius: 26,
+                        backgroundColor: context.surfaceColor,
+                        child: Text(_initial(name),
+                            style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800,
+                                color: context.onBackground))),
+                  ),
+                );
+              }),
+          ],
+        ),
+      ),
+      if (stories.isEmpty)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+          child: Text(
+              'Nenhum story nas últimas 24 horas. Poste o primeiro treino.',
+              style: TextStyle(fontSize: 12, color: context.onSurface)),
+        ),
+    ]);
+  }
+
+  Widget _buildFeedEmpty(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Icon(Icons.fitness_center_rounded,
+                  size: 32, color: context.onSurface),
+              const SizedBox(height: 12),
+              const Text('Nenhum treino compartilhado ainda',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 6),
+              Text('Compartilhe seu treino para o squad acompanhar.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 13, color: context.onSurface)),
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                  onPressed: busy ? null : compose,
+                  icon: const Icon(Icons.add_a_photo_outlined, size: 20),
+                  label: const Text('Compartilhar treino')),
+            ]),
+          ),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('Squads'), actions: [
-          if (group != null && !loading)
-            IconButton(
-                onPressed: busy ? null : showSquadSwitcher,
-                tooltip: 'Trocar ou adicionar squad',
-                icon: const Icon(Icons.swap_horiz)),
           IconButton(
               onPressed: loading ? null : load,
               tooltip: 'Atualizar',
               icon: const Icon(Icons.refresh))
         ]),
-        floatingActionButton: group == null || loading
-            ? null
-            : FloatingActionButton.extended(
-                onPressed: busy ? null : compose,
-                icon: const Icon(Icons.add_a_photo),
-                label: const Text('Story')),
         body: loading
             ? const Center(child: CircularProgressIndicator())
             : error != null
@@ -318,11 +638,20 @@ class _SquadsPageState extends State<SquadsPage> {
                             child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
+                                  const CartadaBrandMark(height: 44),
+                                  const SizedBox(height: 16),
                                   const Text('Seu treino, em boa companhia.',
-                                      style: TextStyle(fontSize: 24)),
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                          fontSize: 22,
+                                          fontWeight: FontWeight.w800)),
                                   const SizedBox(height: 12),
-                                  const Text(
-                                      'Crie um squad de até dez pessoas ou entre com um convite.'),
+                                  Text(
+                                      'Crie um squad de até dez pessoas ou entre com um convite.',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                          fontSize: 14,
+                                          color: context.onSurface)),
                                   const SizedBox(height: 24),
                                   FilledButton(
                                       onPressed:
@@ -336,228 +665,29 @@ class _SquadsPageState extends State<SquadsPage> {
                     : RefreshIndicator(
                         onRefresh: load,
                         child: ListView(
-                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
+                            padding: const EdgeInsets.fromLTRB(0, 0, 0, 32),
                             children: [
-                              Container(
-                                  padding: const EdgeInsets.all(20),
-                                  decoration: BoxDecoration(
-                                      color: _groupColor(group).withValues(
-                                          alpha: group!['theme'] == 'energy'
-                                              ? .32
-                                              : group!['theme'] == 'calm'
-                                                  ? .08
-                                                  : .16),
-                                      borderRadius:
-                                          BorderRadius.circular(AppRadii.lg)),
-                                  child: Column(children: [
-                                    CircleAvatar(
-                                        radius: 40,
-                                        backgroundImage: (group!['avatar'] ??
-                                                    '')
-                                                .isEmpty
-                                            ? null
-                                            : MemoryImage(
-                                                base64Decode(group!['avatar'])),
-                                        child: (group!['avatar'] ?? '').isEmpty
-                                            ? Text(_initial(group!['name']),
-                                                style: const TextStyle(
-                                                    fontSize: 32))
-                                            : null),
-                                    const SizedBox(height: 12),
-                                    Text(group!['name'],
-                                        textAlign: TextAlign.center,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .headlineMedium),
-                                    TextButton.icon(
-                                        icon: const Icon(Icons.people_outline),
-                                        label: Text(
-                                            '${members.length} de ${group!['max_members'] ?? 10} membros · ver todos'),
-                                        onPressed: () => showModalBottomSheet<
-                                                void>(
-                                            context: context,
-                                            isScrollControlled: true,
-                                            showDragHandle: true,
-                                            builder: (context) =>
-                                                DraggableScrollableSheet(
-                                                    expand: false,
-                                                    initialChildSize: .5,
-                                                    minChildSize: .3,
-                                                    maxChildSize: .9,
-                                                    builder: (context,
-                                                            controller) =>
-                                                        ListView(
-                                                            controller:
-                                                                controller,
-                                                            padding:
-                                                                const EdgeInsets
-                                                                    .all(20),
-                                                            children: [
-                                                              Text(
-                                                                  'Quem treina junto',
-                                                                  style: Theme.of(
-                                                                          context)
-                                                                      .textTheme
-                                                                      .headlineSmall),
-                                                              for (final m
-                                                                  in members)
-                                                                ListTile(
-                                                                    onTap: () => showMemberShowcase(
-                                                                        context,
-                                                                        api,
-                                                                        m[
-                                                                            'user_id'],
-                                                                        m[
-                                                                            'display_name']),
-                                                                    leading: CircleAvatar(
-                                                                        child: Text(_initial(m[
-                                                                            'display_name']))),
-                                                                    title: Text(m[
-                                                                        'display_name']),
-                                                                    subtitle: Text(m['role'] ==
-                                                                            'owner'
-                                                                        ? 'Administrador'
-                                                                        : 'Membro'))
-                                                            ])))),
-                                    if (canEdit)
-                                      TextButton.icon(
-                                          icon: const Icon(Icons.edit_outlined),
-                                          label:
-                                              const Text('Personalizar squad'),
-                                          onPressed: busy
-                                              ? null
-                                              : () async {
-                                                  final style =
-                                                      await Navigator.push<
-                                                              Map<String,
-                                                                  dynamic>>(
-                                                          context,
-                                                          MaterialPageRoute(
-                                                              builder: (_) =>
-                                                                  SquadEditor(
-                                                                      group:
-                                                                          group)));
-                                                  if (style != null)
-                                                    await action(() async {
-                                                      await api.request(
-                                                          'PATCH',
-                                                          '/v1/groups/me',
-                                                          style);
-                                                      await load();
-                                                    });
-                                                }),
-                                  ])),
-                              Wrap(spacing: 8, children: [
-                                TextButton(
-                                    onPressed: busy ? null : invite,
-                                    child: const Text('Convidar')),
-                                TextButton(
-                                    onPressed: busy
-                                        ? null
-                                        : () async {
-                                            final leave = await showDialog<
-                                                    bool>(
-                                                context: context,
-                                                builder: (context) =>
-                                                    AlertDialog(
-                                                        title: const Text(
-                                                            'Sair do squad?'),
-                                                        content: const Text(
-                                                            'Você perderá o acesso às publicações deste squad.'),
-                                                        actions: [
-                                                          TextButton(
-                                                              onPressed: () =>
-                                                                  Navigator.pop(
-                                                                      context,
-                                                                      false),
-                                                              child: const Text(
-                                                                  'Cancelar')),
-                                                          TextButton(
-                                                              onPressed: () =>
-                                                                  Navigator.pop(
-                                                                      context,
-                                                                      true),
-                                                              child: const Text(
-                                                                  'Sair'))
-                                                        ]));
-                                            if (leave == true)
-                                              await action(() async {
-                                                await api.request('POST',
-                                                    '/v1/groups/me/leave');
-                                                await load();
-                                              });
-                                          },
-                                    child: const Text('Sair'))
-                              ]),
-                              const Text('Stories · disponíveis por 24 horas'),
-                              const SizedBox(height: 16),
-                              if (stories.isNotEmpty)
-                                SizedBox(
-                                    height: 116,
-                                    child: ListView(
-                                        scrollDirection: Axis.horizontal,
-                                        children: [
-                                          for (final id in stories
-                                              .map((s) => s['author']['id'])
-                                              .toSet())
-                                            Padding(
-                                                padding: const EdgeInsets.only(
-                                                    right: 16),
-                                                child: InkWell(
-                                                    onTap: () => Navigator.push(
-                                                        context,
-                                                        MaterialPageRoute(
-                                                            builder: (_) => StoryViewer(
-                                                                api: api,
-                                                                stories: stories
-                                                                    .where((s) =>
-                                                                        s['author']
-                                                                            [
-                                                                            'id'] ==
-                                                                        id)
-                                                                    .toList(),
-                                                                headers:
-                                                                    headers,
-                                                                onDeleted:
-                                                                    load))),
-                                                    child: Column(children: [
-                                                      CircleAvatar(
-                                                          radius: 28,
-                                                          backgroundImage: NetworkImage(
-                                                              api
-                                                                  .url(stories.firstWhere((s) =>
-                                                                      s['author']
-                                                                          [
-                                                                          'id'] ==
-                                                                      id)['photo_url'])
-                                                                  .toString(),
-                                                              headers: headers)),
-                                                      Text(stories.firstWhere(
-                                                              (s) =>
-                                                                  s['author']
-                                                                      ['id'] ==
-                                                                  id)['author']
-                                                          ['display_name']),
-                                                      Text(
-                                                          '${stories.where((s) => s['author']['id'] == id).length} publicações',
-                                                          style:
-                                                              Theme.of(context)
-                                                                  .textTheme
-                                                                  .labelSmall)
-                                                    ])))
-                                        ])),
-                              if (stories.isEmpty)
-                                const Padding(
-                                    padding: EdgeInsets.symmetric(vertical: 48),
-                                    child: Text(
-                                        'Nenhum story por enquanto. Compartilhe seu primeiro treino.')),
+                              _buildSquadHeader(context),
+                              _buildStoriesRail(context),
+                              Padding(
+                                padding:
+                                    const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                                child: Text('FEED DO SQUAD',
+                                    style: AppTextStyles.descriptor(
+                                        context.onSurface)),
+                              ),
+                              if (stories.isEmpty) _buildFeedEmpty(context),
                               for (final story in stories)
-                                _StoryCard(
-                                    key: ValueKey(story['id']),
-                                    api: api,
-                                    story: story,
-                                    headers: headers,
-                                    onDeleted: load),
+                                Padding(
+                                  padding:
+                                      const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                                  child: _StoryCard(
+                                      key: ValueKey(story['id']),
+                                      api: api,
+                                      story: story,
+                                      headers: headers,
+                                      onDeleted: load),
+                                ),
                               if (cursor != null)
                                 TextButton(
                                     onPressed: busy
@@ -577,6 +707,21 @@ class _SquadsPageState extends State<SquadsPage> {
                                     child: const Text('Carregar mais')),
                             ])),
       );
+}
+
+/// Tempo relativo de um story a partir de created_at (fallback: expirado -24h).
+String _storyRelativeTime(dynamic story) {
+  DateTime? at;
+  final created = story['created_at'];
+  if (created is String) at = DateTime.tryParse(created);
+  at ??= DateTime.tryParse(story['visible_until']?.toString() ?? '')
+      ?.subtract(const Duration(hours: 24));
+  if (at == null) return '';
+  final diff = DateTime.now().difference(at.toLocal());
+  if (diff.isNegative || diff.inMinutes < 1) return 'agora';
+  if (diff.inMinutes < 60) return 'há ${diff.inMinutes}min';
+  if (diff.inHours < 24) return 'há ${diff.inHours}h';
+  return 'há ${diff.inDays}d';
 }
 
 class _StoryPhoto extends StatefulWidget {
@@ -750,20 +895,70 @@ class _StoryCardState extends State<_StoryCard> {
   @override
   Widget build(BuildContext context) {
     final s = widget.story;
-    return Padding(
-        padding: const EdgeInsets.only(bottom: 24),
+    final report = s['workout_report'] as Map<String, dynamic>?;
+    String? summary;
+    if (report != null && report['sets'] is List) {
+      final sets = (report['sets'] as List).cast<dynamic>();
+      final done = sets.where((e) => e['completed'] == true).toList();
+      final exercises = done.map((e) => e['exercise']).toSet().length;
+      summary =
+          '$exercises exercícios · ${done.length} execuções · ${reportDuration(report['duration_seconds'] ?? 0)}';
+    }
+    final authorName = s['author']['display_name'] as String;
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(s['author']['display_name']),
-              subtitle: Text(
-                  'Até ${DateTime.parse(s['visible_until']).toLocal().toString().substring(0, 16)}'),
-              trailing: s['mine'] == true
-                  ? IconButton(
-                      tooltip: 'Apagar story',
-                      onPressed: busy ? null : confirmDelete,
-                      icon: const Icon(Icons.delete_outline))
-                  : null),
+          Row(children: [
+            CircleAvatar(
+                radius: 20,
+                backgroundColor: context.surfaceColor,
+                child: Text(
+                    authorName.isEmpty
+                        ? '?'
+                        : String.fromCharCode(authorName.runes.first)
+                            .toUpperCase(),
+                    style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: context.onBackground))),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(authorName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w700)),
+                    Text(_storyRelativeTime(s),
+                        style: AppTextStyles.mono(
+                            fontSize: 11, color: context.onSurface)),
+                  ]),
+            ),
+            if (s['mine'] == true)
+              IconButton(
+                  tooltip: 'Apagar story',
+                  onPressed: busy ? null : confirmDelete,
+                  icon: const Icon(Icons.delete_outline))
+          ]),
+          if (report != null) ...[
+            const SizedBox(height: 10),
+            if (report['title'] is String &&
+                (report['title'] as String).isNotEmpty)
+              Text(report['title'] as String,
+                  style: const TextStyle(
+                      fontSize: 15, fontWeight: FontWeight.w700)),
+            if (summary != null) ...[
+              const SizedBox(height: 4),
+              Text(summary.toUpperCase(),
+                  style: AppTextStyles.descriptor(context.onSurface)),
+            ],
+          ],
+          const SizedBox(height: 10),
           if (s['video_url'] != null && s['video_url'] != '')
             SocialVideoCard(
                 url: s['video_url'],
@@ -771,7 +966,7 @@ class _StoryCardState extends State<_StoryCard> {
                 beforePlay: () => audio?.stop() ?? Future.value())
           else
             InkWell(
-                onTap: s['workout_report'] == null
+                onTap: report == null
                     ? (widget.active ? null : openViewer)
                     : openReport,
                 child: ClipRRect(
@@ -782,7 +977,7 @@ class _StoryCardState extends State<_StoryCard> {
                             api: widget.api,
                             path: s['photo_url'],
                             headers: widget.headers)))),
-          if (s['workout_report'] != null)
+          if (report != null)
             TextButton.icon(
                 onPressed: openReport,
                 icon: const Icon(Icons.description_outlined),
@@ -833,22 +1028,23 @@ class _StoryCardState extends State<_StoryCard> {
                             onChanged: audio!.setVolume),
                       if (audio?.error != null) Text(audio!.error!)
                     ])),
-          Wrap(children: [
+          const SizedBox(height: 4),
+          Wrap(spacing: 8, runSpacing: 8, children: [
             for (final entry in {
               'fire': '🔥',
               'muscle': '💪',
               'clap': '👏',
               'heart': '❤️'
             }.entries)
-              Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: FilterChip(
-                      selected: s['reactions']['mine'] == entry.key,
-                      onSelected: busy ? null : (_) => react(entry.key),
-                      label: Text(
-                          '${entry.value} ${s['reactions']['counts'][entry.key] ?? 0}')))
+              FilterChip(
+                  selected: s['reactions']['mine'] == entry.key,
+                  onSelected: busy ? null : (_) => react(entry.key),
+                  label: Text(
+                      '${entry.value} ${s['reactions']['counts'][entry.key] ?? 0}'))
           ]),
-        ]));
+        ]),
+      ),
+    );
   }
 }
 
