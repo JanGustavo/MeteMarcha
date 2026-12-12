@@ -51,6 +51,12 @@ extensions.configure<com.android.build.api.dsl.ApplicationExtension>("android") 
 
     buildTypes {
         release {
+            // Otimizacao maxima de release: R8 + shrink de recursos.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt")
+            )
             val keystorePropertiesFile = rootProject.file("key.properties")
             signingConfig = if (keystorePropertiesFile.exists()) {
                 signingConfigs.getByName("release")
