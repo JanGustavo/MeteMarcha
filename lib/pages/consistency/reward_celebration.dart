@@ -16,28 +16,36 @@ class ConsistencyMedal extends StatelessWidget {
   final double size;
   final bool locked;
   @override
-  Widget build(BuildContext context) => Semantics(
-      label: locked ? 'Marco ainda não alcançado' : 'Medalha: $value',
-      child: SizedBox(
-          width: size,
-          height: size,
-          child: CustomPaint(
-              painter: _MedalPainter(
-                  locked ? context.onSurface : AppColors.medalGoldLight),
-              child: Center(
-                  child: Padding(
-                      padding: EdgeInsets.all(size * .2),
-                      child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(value,
-                              maxLines: 1,
-                              style: TextStyle(
-                                  fontFamily: AppTextStyles.monoFamily,
-                                  fontSize: size * .29,
-                                  fontWeight: FontWeight.w900,
-                                  color: locked
-                                      ? context.onSurface
-                                      : AppColors.medalGoldLight))))))));
+  Widget build(BuildContext context) {
+    // Mesmo sistema hexagonal das conquistas, por faixa de semanas.
+    final weeks = int.tryParse(value) ?? 0;
+    final tierColor = locked
+        ? context.onSurface
+        : weeks >= 20
+            ? AppColors.medalGoldLight
+            : weeks >= 6
+                ? AppColors.medalSilverLight
+                : AppColors.medalBronzeLight;
+    return Semantics(
+        label: locked ? 'Marco ainda não alcançado' : 'Medalha: $value',
+        child: SizedBox(
+            width: size,
+            height: size,
+            child: CustomPaint(
+                painter: _MedalPainter(tierColor),
+                child: Center(
+                    child: Padding(
+                        padding: EdgeInsets.all(size * .2),
+                        child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(value,
+                                maxLines: 1,
+                                style: TextStyle(
+                                    fontFamily: AppTextStyles.monoFamily,
+                                    fontSize: size * .29,
+                                    fontWeight: FontWeight.w900,
+                                    color: tierColor))))))));
+  }
 }
 
 class _MedalPainter extends CustomPainter {
@@ -45,17 +53,27 @@ class _MedalPainter extends CustomPainter {
   final Color color;
   @override
   void paint(Canvas canvas, Size size) {
+    // Hexagono de ponta vertical, mesmo desenho das conquistas.
     final c = Offset(size.width / 2, size.height / 2);
-    final r = size.width * .34;
-    canvas.drawCircle(c, r, Paint()..color = color.withValues(alpha: .09));
-    canvas.drawCircle(
-        c,
-        r,
+    final r = size.width * .42;
+    final path = Path();
+    for (var i = 0; i < 6; i++) {
+      final angle = (-90 + i * 60) * math.pi / 180;
+      final point = c + Offset(r * math.cos(angle), r * math.sin(angle));
+      if (i == 0) {
+        path.moveTo(point.dx, point.dy);
+      } else {
+        path.lineTo(point.dx, point.dy);
+      }
+    }
+    path.close();
+    canvas.drawPath(path, Paint()..color = color.withValues(alpha: .14));
+    canvas.drawPath(
+        path,
         Paint()
           ..color = color
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2);
-    // Anel duplo contido (sem raios de sol).
   }
 
   @override

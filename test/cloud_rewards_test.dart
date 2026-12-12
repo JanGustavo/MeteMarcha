@@ -40,7 +40,7 @@ void main() {
                     child: CloudRewardsCard(api: api))))));
     await tester.pumpAndSettle();
     expect(api.bodies, isEmpty);
-    final button = find.text('Enviar cópia para a nuvem');
+    final button = find.text('Enviar para a nuvem');
     await tester.ensureVisible(button);
     await tester.tap(button);
     await tester.pumpAndSettle();

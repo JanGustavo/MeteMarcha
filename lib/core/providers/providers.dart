@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../database/app_database.dart';
 import '../utils/week_utils.dart';
+import '../utils/session_resume.dart';
 import '../services/foreground_service.dart';
 import '../services/widget_sync_service.dart';
 import 'progress_extended_provider.dart';
@@ -325,9 +326,13 @@ final foregroundSessionControllerProvider = Provider<void>((ref) {
     } else {
       final daysMap = daysMapAsync.value;
       final dayName = daysMap?[session.dayId]?.nome ?? 'Treino';
+      final startedAt = DateTime.tryParse(session.data);
+      final activeSecs = startedAt == null
+          ? 0
+          : resumedSessionSeconds(startedAt, DateTime.now());
       ForegroundTaskService.start(
-        ' Mete Marcha',
-        'Treino ativo: $dayName',
+        'Mete Marcha',
+        'Treino ativo: $dayName · ${WeekUtils.formatDuration(activeSecs)}',
       );
     }
   });

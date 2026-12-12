@@ -50,7 +50,7 @@ class PlateauWarningCard extends StatelessWidget {
                           'Alerta de Platô & Deload ',
                           style:
                               Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    color: AppColors.warning,
+                                    color: context.onBackground,
                                     fontWeight: FontWeight.bold,
                                     letterSpacing: 0.2,
                                   ),

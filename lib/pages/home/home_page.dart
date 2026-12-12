@@ -128,8 +128,23 @@ class _HomePageState extends ConsumerState<HomePage> {
           ),
         );
       },
-      loading: () => const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
+      loading: () => Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const CartadaBrandMark(height: 56),
+              const SizedBox(height: 16),
+              Text('CARREGANDO TREINOS',
+                  style: AppTextStyles.descriptor(context.onSurface)),
+              const SizedBox(height: 16),
+              const SizedBox(
+                width: 160,
+                child: LinearProgressIndicator(),
+              ),
+            ],
+          ),
+        ),
       ),
       error: (e, _) => Scaffold(
         body: Center(child: Text('Erro ao carregar treinos: $e')),

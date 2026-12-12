@@ -1,5 +1,6 @@
 import 'core/services/squad_invite_service.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'core/theme/app_theme.dart';
@@ -36,6 +37,12 @@ void main() async {
   // Inicializa o serviço de notificações, o foreground service e os links de widgets
   await NotificationService().init();
   ForegroundTaskService.init();
+  // Acoes rapidas da notificacao de treino ativo -> acoes na tela de treino.
+  FlutterForegroundTask.addTaskDataCallback((data) {
+    if (data is Map && data['type'] == 'fg_action') {
+      foregroundActionController.add(data['action'].toString());
+    }
+  });
   DeepLinkService.init();
   await SquadInviteService.init();
 

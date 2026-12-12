@@ -41,7 +41,7 @@ class _CloudRewardsCardState extends ConsumerState<CloudRewardsCard> {
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 8),
                   const Text(
-                      'Envie uma cópia das conquistas e do destaque. Fotos e histórico de treinos não são enviados. É preciso estar conectado à sua conta.'),
+                      'Cópia das conquistas nesta conta. Fotos e treinos não saem do aparelho.'),
                   CheckboxListTile(
                       contentPadding: EdgeInsets.zero,
                       value: visible,
@@ -72,8 +72,8 @@ class _CloudRewardsCardState extends ConsumerState<CloudRewardsCard> {
                                       'Cópia enviada. Para atualizar depois de novas conquistas, envie novamente.');
                               }),
                       icon: const Icon(Icons.cloud_upload_outlined),
-                      label: const Text('Enviar cópia para a nuvem')),
-                  TextButton.icon(
+                      label: const Text('Enviar para a nuvem')),
+                  OutlinedButton.icon(
                       onPressed: busy
                           ? null
                           : () => run(() async {

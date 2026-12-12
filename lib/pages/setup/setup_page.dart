@@ -299,8 +299,8 @@ class _ExercisesSetupTabState extends ConsumerState<_ExercisesSetupTab> {
                                   children: [
                                     Text(
                                       '${ex.equipamento}${ex.volume != null && ex.volume!.isNotEmpty ? ' \u00b7 ${ex.volume}' : ''} \u00b7 ${ex.tempoDescansoSegundos}s descanso${ex.isUnilateral ? ' \u00b7 Unilateral' : ''}',
-                                      style: TextStyle(
-                                          fontSize: 12,
+                                      style: AppTextStyles.mono(
+                                          fontSize: 11,
                                           color: context.onSurface),
                                     ),
                                     if (ex.link != null &&
@@ -313,19 +313,16 @@ class _ExercisesSetupTabState extends ConsumerState<_ExercisesSetupTab> {
                                         child: Row(
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
-                                            const Icon(Icons.link_rounded,
-                                                size: 12,
-                                                color: AppColors.primaryLight),
+                                            Icon(Icons.play_circle_outline,
+                                                size: 16,
+                                                color: context.accent),
                                             const SizedBox(width: 4),
-                                            Flexible(
-                                              child: Text(
-                                                ex.link!,
-                                                style: const TextStyle(
-                                                  fontSize: 11,
-                                                  color: AppColors.primaryLight,
-                                                  decoration:
-                                                      TextDecoration.underline,
-                                                ),
+                                            Text(
+                                              'Ver execução',
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w600,
+                                                color: context.accent,
                                               ),
                                             ),
                                           ],
@@ -334,26 +331,36 @@ class _ExercisesSetupTabState extends ConsumerState<_ExercisesSetupTab> {
                                     ],
                                   ],
                                 ),
-                                trailing: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    IconButton(
-                                      icon: const Icon(Icons.edit_rounded,
-                                          color: AppColors.primaryLight,
-                                          size: 20),
-                                      onPressed: () => _showAddExerciseSheet(
-                                          context, ref,
-                                          exercise: ex),
-                                      tooltip: 'Editar',
+                                trailing: PopupMenuButton<String>(
+                                  tooltip: 'Opções do exercício',
+                                  onSelected: (value) {
+                                    if (value == 'edit') {
+                                      _showAddExerciseSheet(context, ref,
+                                          exercise: ex);
+                                    } else if (value == 'delete') {
+                                      _confirmDelete(context, ref, ex);
+                                    }
+                                  },
+                                  itemBuilder: (_) => [
+                                    const PopupMenuItem(
+                                      value: 'edit',
+                                      child: ListTile(
+                                        contentPadding: EdgeInsets.zero,
+                                        leading: Icon(Icons.edit_outlined),
+                                        title: Text('Editar'),
+                                      ),
                                     ),
-                                    IconButton(
-                                      icon: const Icon(
-                                          Icons.delete_outline_rounded,
-                                          color: AppColors.primaryLight,
-                                          size: 20),
-                                      onPressed: () =>
-                                          _confirmDelete(context, ref, ex),
-                                      tooltip: 'Excluir',
+                                    PopupMenuItem(
+                                      value: 'delete',
+                                      child: ListTile(
+                                        contentPadding: EdgeInsets.zero,
+                                        leading: Icon(
+                                            Icons.delete_outline_rounded,
+                                            color: context.error),
+                                        title: Text('Excluir',
+                                            style: TextStyle(
+                                                color: context.error)),
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -713,7 +720,7 @@ class _RoutineSetupTabState extends ConsumerState<_RoutineSetupTab> {
                                 value: d,
                                 child: Text(
                                   'Dia ${d.letra} - ${d.nome}',
-                                  overflow: TextOverflow.ellipsis,
+                                  softWrap: true,
                                 ),
                               ))
                           .toList(),
@@ -828,8 +835,8 @@ class _RoutineExercisesListState extends ConsumerState<_RoutineExercisesList> {
                             children: [
                               Text(
                                 '${ex.grupoMuscular} \u00b7 ${ex.equipamento}${ex.volume != null && ex.volume!.isNotEmpty ? ' \u00b7 ${ex.volume}' : ''} \u00b7 ${ex.tempoDescansoSegundos}s descanso${ex.isUnilateral ? ' \u00b7 Unilateral' : ''}',
-                                style: TextStyle(
-                                    fontSize: 12, color: context.onSurface),
+                                style: AppTextStyles.mono(
+                                    fontSize: 11, color: context.onSurface),
                               ),
                               if (ex.link != null && ex.link!.isNotEmpty) ...[
                                 const SizedBox(height: 4),
@@ -840,19 +847,15 @@ class _RoutineExercisesListState extends ConsumerState<_RoutineExercisesList> {
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      const Icon(Icons.link_rounded,
-                                          size: 12,
-                                          color: AppColors.primaryLight),
+                                      Icon(Icons.play_circle_outline,
+                                          size: 16, color: context.accent),
                                       const SizedBox(width: 4),
-                                      Flexible(
-                                        child: Text(
-                                          ex.link!,
-                                          style: const TextStyle(
-                                            fontSize: 11,
-                                            color: AppColors.primaryLight,
-                                            decoration:
-                                                TextDecoration.underline,
-                                          ),
+                                      Text(
+                                        'Ver execução',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                          color: context.accent,
                                         ),
                                       ),
                                     ],
@@ -861,25 +864,56 @@ class _RoutineExercisesListState extends ConsumerState<_RoutineExercisesList> {
                               ],
                             ],
                           ),
-                          trailing: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              IconButton(
-                                icon: const Icon(Icons.edit_rounded,
-                                    color: AppColors.primaryLight, size: 20),
-                                onPressed: () => _showAddExerciseSheet(
+                          trailing: PopupMenuButton<String>(
+                            tooltip: 'Opções do exercício',
+                            onSelected: (value) async {
+                              if (value == 'edit') {
+                                _showAddExerciseSheet(
                                   context,
                                   ref,
                                   exercise: ex,
                                   onSaved: (_) => _load(),
+                                );
+                              } else if (value == 'unlink') {
+                                final confirmed = await showDialog<bool>(
+                                  context: context,
+                                  builder: (ctx) => AlertDialog(
+                                    title: const Text('Desvincular exercício?'),
+                                    content: Text(
+                                        '"${ex.nome}" sai deste dia. O exercício continua no catálogo.'),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () =>
+                                            Navigator.pop(ctx, false),
+                                        child: const Text('Cancelar'),
+                                      ),
+                                      FilledButton(
+                                        onPressed: () =>
+                                            Navigator.pop(ctx, true),
+                                        child: const Text('Desvincular'),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                                if (confirmed == true) await _unlink(ex);
+                              }
+                            },
+                            itemBuilder: (_) => [
+                              const PopupMenuItem(
+                                value: 'edit',
+                                child: ListTile(
+                                  contentPadding: EdgeInsets.zero,
+                                  leading: Icon(Icons.edit_outlined),
+                                  title: Text('Editar'),
                                 ),
-                                tooltip: 'Editar',
                               ),
-                              IconButton(
-                                icon: const Icon(Icons.link_off_rounded,
-                                    color: AppColors.primaryLight, size: 20),
-                                onPressed: () => _unlink(ex),
-                                tooltip: 'Desvincular',
+                              const PopupMenuItem(
+                                value: 'unlink',
+                                child: ListTile(
+                                  contentPadding: EdgeInsets.zero,
+                                  leading: Icon(Icons.link_off_rounded),
+                                  title: Text('Desvincular do dia'),
+                                ),
                               ),
                             ],
                           ),
@@ -1205,6 +1239,7 @@ void _showAddExerciseSheet(
   String equipment = exercise?.equipamento ?? 'Livre';
   bool unilateral = exercise?.isUnilateral ?? false;
   String trainingMode = exercise?.trainingMode ?? 'musculacao';
+  String? nameError;
   String measurementType = exercise?.measurementType ?? 'reps';
 
   showModalBottomSheet(
@@ -1222,220 +1257,242 @@ void _showAddExerciseSheet(
           20,
           MediaQuery.of(context).viewInsets.bottom + 20,
         ),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                exercise == null
-                    ? 'Novo Exerc\u00edcio'
-                    : 'Editar Exerc\u00edcio',
-                style:
-                    const TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: nameCtrl,
-                autofocus: exercise == null,
-                decoration:
-                    const InputDecoration(labelText: 'Nome do Exerc\u00edcio'),
-              ),
-              const SizedBox(height: 12),
-              DropdownButtonFormField<String>(
-                  initialValue: trainingMode,
-                  decoration: const InputDecoration(
-                      labelText: 'Como registrar este exercício'),
-                  items: const [
-                    DropdownMenuItem(
-                        value: 'musculacao',
-                        child: Text('Musculação · carga e repetições')),
-                    DropdownMenuItem(
-                        value: 'calistenia',
-                        child:
-                            Text('Calistenia · repetições, tempo ou distância'))
-                  ],
-                  onChanged: (value) =>
-                      setModalState(() => trainingMode = value!)),
-              if (trainingMode == 'calistenia') ...[
-                const SizedBox(height: 12),
-                DropdownButtonFormField<String>(
-                    initialValue: measurementType,
-                    decoration:
-                        const InputDecoration(labelText: 'Métrica padrão'),
-                    items: const [
-                      DropdownMenuItem(
-                          value: 'reps', child: Text('Repetições')),
-                      DropdownMenuItem(
-                          value: 'seconds', child: Text('Segundos')),
-                      DropdownMenuItem(value: 'meters', child: Text('Metros'))
-                    ],
-                    onChanged: (value) =>
-                        setModalState(() => measurementType = value!)),
-              ],
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: DropdownButtonFormField<String>(
-                      isExpanded: true,
-                      initialValue: group,
-                      decoration:
-                          const InputDecoration(labelText: 'Grupo Muscular'),
-                      dropdownColor: context.cardColor,
-                      items: {
-                        group,
-                        'Peito',
-                        'Costas',
-                        'Ombro',
-                        'Tríceps',
-                        'Bíceps',
-                        'Quadríceps',
-                        'Posterior',
-                        'Panturrilha',
-                        'Core',
-                        'Glúteo'
-                      }
-                          .map(
-                              (g) => DropdownMenuItem(value: g, child: Text(g)))
-                          .toList(),
-                      onChanged: (v) => setModalState(() => group = v!),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Flexible(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      exercise == null
+                          ? 'Novo Exerc\u00edcio'
+                          : 'Editar Exerc\u00edcio',
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w800, fontSize: 18),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: DropdownButtonFormField<String>(
-                      isExpanded: true,
-                      initialValue: equipment,
-                      decoration:
-                          const InputDecoration(labelText: 'Equipamento'),
-                      dropdownColor: context.cardColor,
-                      items: {
-                        equipment,
-                        ...equipmentOptions,
-                      }
-                          .map(
-                            (option) => DropdownMenuItem(
-                              value: option,
-                              child: Text(option),
-                            ),
-                          )
-                          .toList(),
-                      onChanged: (v) => setModalState(() => equipment = v!),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: linkCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Link de Execu\u00e7\u00e3o (YouTube/etc)',
-                  hintText: 'https://youtube.com/...',
-                ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: volumeCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Volume Alvo (ex: 3x12)',
-                  hintText: '3x12',
-                ),
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: restCtrl,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                          labelText: 'Descanso (segundos)'),
-                      inputFormatters: [DecimalInputFormatter()],
-                    ),
-                  ),
-                  const SizedBox(width: 20),
-                  const Text('Unilateral:',
-                      style: TextStyle(fontWeight: FontWeight.w500)),
-                  Switch(
-                    value: unilateral,
-                    activeThumbColor: AppColors.primary,
-                    onChanged: (v) {
-                      setModalState(() {
-                        unilateral = v;
-                        if (v && restCtrl.text == '90') {
-                          restCtrl.text = '45';
-                        } else if (!v && restCtrl.text == '45') {
-                          restCtrl.text = '90';
+                    const SizedBox(height: 16),
+                    TextField(
+                      controller: nameCtrl,
+                      autofocus: exercise == null,
+                      decoration: InputDecoration(
+                        labelText: 'Nome do exercício',
+                        errorText: nameError,
+                      ),
+                      onChanged: (_) {
+                        if (nameError != null) {
+                          setModalState(() => nameError = null);
                         }
-                      });
-                    },
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () async {
-                    final name = nameCtrl.text.trim();
-                    final rest = int.tryParse(restCtrl.text) ?? 90;
-                    final link = linkCtrl.text.trim();
-                    final linkVal = link.isEmpty ? null : link;
-                    final volume = volumeCtrl.text.trim();
-                    final volumeVal = volume.isEmpty ? null : volume;
-                    if (name.isEmpty) return;
-
-                    int savedId;
-                    if (exercise == null) {
-                      savedId =
-                          await ref.read(exerciseDaoProvider).insertExercise(
-                                ExercisesCompanion.insert(
-                                  nome: name,
-                                  trainingMode: Value(trainingMode),
-                                  measurementType: Value(measurementType),
-                                  grupoMuscular: group,
-                                  equipamento: Value(equipment),
-                                  isUnilateral: Value(unilateral),
-                                  tempoDescansoSegundos: Value(rest),
-                                  link: Value(linkVal),
-                                  volume: Value(volumeVal),
-                                  vezesFeito: const Value(0),
-                                ),
-                              );
-                    } else {
-                      await ref.read(exerciseDaoProvider).updateExercise(
-                            exercise.copyWith(
-                              trainingMode: trainingMode,
-                              measurementType: measurementType,
-                              nome: name,
-                              grupoMuscular: group,
-                              equipamento: equipment,
-                              isUnilateral: unilateral,
-                              tempoDescansoSegundos: rest,
-                              link: Value(linkVal),
-                              volume: Value(volumeVal),
-                              vezesFeito: exercise.vezesFeito,
-                            ),
-                          );
-                      savedId = exercise.id;
-                    }
-
-                    ref.invalidate(allExercisesProvider);
-                    if (onSaved != null) {
-                      onSaved(savedId);
-                    }
-
-                    // ignore: use_build_context_synchronously
-                    if (ctx.mounted) Navigator.pop(ctx);
-                  },
-                  child: Text(exercise == null
-                      ? 'SALVAR EXERC\u00cdCIO'
-                      : 'SALVAR ALTERA\u00c7\u00d5ES'),
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    DropdownButtonFormField<String>(
+                        initialValue: trainingMode,
+                        decoration: const InputDecoration(
+                            labelText: 'Como registrar este exercício'),
+                        items: const [
+                          DropdownMenuItem(
+                              value: 'musculacao',
+                              child: Text('Musculação · carga e repetições')),
+                          DropdownMenuItem(
+                              value: 'calistenia',
+                              child: Text(
+                                  'Calistenia · repetições, tempo ou distância'))
+                        ],
+                        onChanged: (value) =>
+                            setModalState(() => trainingMode = value!)),
+                    if (trainingMode == 'calistenia') ...[
+                      const SizedBox(height: 12),
+                      DropdownButtonFormField<String>(
+                          initialValue: measurementType,
+                          decoration: const InputDecoration(
+                              labelText: 'Métrica padrão'),
+                          items: const [
+                            DropdownMenuItem(
+                                value: 'reps', child: Text('Repetições')),
+                            DropdownMenuItem(
+                                value: 'seconds', child: Text('Segundos')),
+                            DropdownMenuItem(
+                                value: 'meters', child: Text('Metros'))
+                          ],
+                          onChanged: (value) =>
+                              setModalState(() => measurementType = value!)),
+                    ],
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: DropdownButtonFormField<String>(
+                            isExpanded: true,
+                            initialValue: group,
+                            decoration: const InputDecoration(
+                                labelText: 'Grupo Muscular'),
+                            dropdownColor: context.cardColor,
+                            items: {
+                              group,
+                              'Peito',
+                              'Costas',
+                              'Ombro',
+                              'Tríceps',
+                              'Bíceps',
+                              'Quadríceps',
+                              'Posterior',
+                              'Panturrilha',
+                              'Core',
+                              'Glúteo'
+                            }
+                                .map((g) =>
+                                    DropdownMenuItem(value: g, child: Text(g)))
+                                .toList(),
+                            onChanged: (v) => setModalState(() => group = v!),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: DropdownButtonFormField<String>(
+                            isExpanded: true,
+                            initialValue: equipment,
+                            decoration:
+                                const InputDecoration(labelText: 'Equipamento'),
+                            dropdownColor: context.cardColor,
+                            items: {
+                              equipment,
+                              ...equipmentOptions,
+                            }
+                                .map(
+                                  (option) => DropdownMenuItem(
+                                    value: option,
+                                    child: Text(option),
+                                  ),
+                                )
+                                .toList(),
+                            onChanged: (v) =>
+                                setModalState(() => equipment = v!),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: linkCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Link de Execu\u00e7\u00e3o (YouTube/etc)',
+                        hintText: 'https://youtube.com/...',
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: volumeCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Volume alvo',
+                        hintText: 'Ex.: 3x12',
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: restCtrl,
+                            keyboardType: TextInputType.number,
+                            decoration: InputDecoration(
+                                labelText: 'Descanso',
+                                suffixText: 's',
+                                suffixStyle: AppTextStyles.mono(
+                                    fontSize: 12, color: context.onSurface)),
+                            inputFormatters: [DecimalInputFormatter()],
+                          ),
+                        ),
+                        const SizedBox(width: 20),
+                        const Text('Unilateral:',
+                            style: TextStyle(fontWeight: FontWeight.w500)),
+                        Switch(
+                          value: unilateral,
+                          onChanged: (v) {
+                            setModalState(() {
+                              unilateral = v;
+                              if (v && restCtrl.text == '90') {
+                                restCtrl.text = '45';
+                              } else if (!v && restCtrl.text == '45') {
+                                restCtrl.text = '90';
+                              }
+                            });
+                          },
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: () async {
+                  final name = nameCtrl.text.trim();
+                  final rest = int.tryParse(restCtrl.text) ?? 90;
+                  final link = linkCtrl.text.trim();
+                  final linkVal = link.isEmpty ? null : link;
+                  final volume = volumeCtrl.text.trim();
+                  final volumeVal = volume.isEmpty ? null : volume;
+                  if (name.isEmpty) {
+                    setModalState(
+                        () => nameError = 'Informe o nome do exercício');
+                    return;
+                  }
+
+                  int savedId;
+                  if (exercise == null) {
+                    savedId =
+                        await ref.read(exerciseDaoProvider).insertExercise(
+                              ExercisesCompanion.insert(
+                                nome: name,
+                                trainingMode: Value(trainingMode),
+                                measurementType: Value(measurementType),
+                                grupoMuscular: group,
+                                equipamento: Value(equipment),
+                                isUnilateral: Value(unilateral),
+                                tempoDescansoSegundos: Value(rest),
+                                link: Value(linkVal),
+                                volume: Value(volumeVal),
+                                vezesFeito: const Value(0),
+                              ),
+                            );
+                  } else {
+                    await ref.read(exerciseDaoProvider).updateExercise(
+                          exercise.copyWith(
+                            trainingMode: trainingMode,
+                            measurementType: measurementType,
+                            nome: name,
+                            grupoMuscular: group,
+                            equipamento: equipment,
+                            isUnilateral: unilateral,
+                            tempoDescansoSegundos: rest,
+                            link: Value(linkVal),
+                            volume: Value(volumeVal),
+                            vezesFeito: exercise.vezesFeito,
+                          ),
+                        );
+                    savedId = exercise.id;
+                  }
+
+                  ref.invalidate(allExercisesProvider);
+                  if (onSaved != null) {
+                    onSaved(savedId);
+                  }
+
+                  // ignore: use_build_context_synchronously
+                  if (ctx.mounted) Navigator.pop(ctx);
+                },
+                child: Text(exercise == null
+                    ? 'SALVAR EXERC\u00cdCIO'
+                    : 'SALVAR ALTERA\u00c7\u00d5ES'),
+              ),
+            ),
+          ],
         ),
       ),
     ),
@@ -1890,48 +1947,39 @@ class _WeeklyScheduleTabState extends ConsumerState<_WeeklyScheduleTab> {
       ),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: color,
+        // Terroso tingido sobre a superficie: nunca fundo saturado de tela.
+        color: color.withValues(alpha: isSelected ? 0.22 : 0.12),
         borderRadius: BorderRadius.circular(AppRadii.lg),
         border: Border.all(
-          color: isSelected ? AppColors.onPrimary : Colors.transparent,
-          width: 2,
+          color: color,
+          width: isSelected ? 2 : 1.25,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: isSelected
-                ? color.withValues(alpha: 0.6)
-                : color.withValues(alpha: 0.3),
-            blurRadius: isSelected ? 10 : 6,
-            spreadRadius: isSelected ? 1 : 0,
-            offset: const Offset(0, 3),
-          ),
-        ],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (isSelected) ...[
-            const Icon(
+            Icon(
               Icons.check_circle_rounded,
               size: 16,
-              color: AppColors.onPrimary,
+              color: color,
             ),
             const SizedBox(width: 6),
           ] else ...[
             Icon(
               id == -1 ? Icons.nightlight_round : Icons.fitness_center_rounded,
               size: 16,
-              color: AppColors.onPrimary,
+              color: color,
             ),
             const SizedBox(width: 8),
           ],
           Flexible(
             child: Text(
               label,
-              maxLines: 1,
-              style: const TextStyle(
-                color: AppColors.onPrimary,
-                fontWeight: FontWeight.bold,
+              maxLines: 2,
+              style: TextStyle(
+                color: context.onBackground,
+                fontWeight: FontWeight.w700,
                 fontSize: 13,
               ),
             ),

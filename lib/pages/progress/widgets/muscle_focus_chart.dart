@@ -91,13 +91,23 @@ class MuscleFocusChart extends StatelessWidget {
     final sortedEntries = muscleVolumes.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
 
-    final pieSections = sortedEntries.map((entry) {
-      final percentage = totalVol > 0 ? (entry.value / totalVol) * 100 : 0.0;
-      final color = _getMuscleColor(entry.key);
+    // Fonte unica de percentuais: fatias e legenda leem a mesma lista,
+    // entao os numeros nunca divergem entre grafico e legenda.
+    final slices = [
+      for (final entry in sortedEntries)
+        (
+          name: entry.key,
+          value: entry.value,
+          pct: totalVol > 0 ? (entry.value / totalVol) * 100 : 0.0,
+          color: _getMuscleColor(entry.key),
+        ),
+    ];
+
+    final pieSections = slices.map((s) {
       return PieChartSectionData(
-        color: color,
-        value: entry.value,
-        title: percentage >= 5 ? '${percentage.toStringAsFixed(0)}%' : '',
+        color: s.color,
+        value: s.value,
+        title: s.pct >= 5 ? '${s.pct.toStringAsFixed(0)}%' : '',
         radius: 35,
         titleStyle: AppTextStyles.mono(
           fontSize: 10,
@@ -136,10 +146,10 @@ class MuscleFocusChart extends StatelessWidget {
                   flex: 6,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: sortedEntries.map((entry) {
-                      final percentage =
-                          totalVol > 0 ? (entry.value / totalVol) * 100 : 0.0;
-                      final color = _getMuscleColor(entry.key);
+                    children: slices.map((slice) {
+                      final entry = (key: slice.name, value: slice.value);
+                      final percentage = slice.pct;
+                      final color = slice.color;
                       return Padding(
                         padding: const EdgeInsets.symmetric(vertical: 2.0),
                         child: Row(

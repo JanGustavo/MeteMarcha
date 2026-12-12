@@ -53,6 +53,7 @@ import 'package:gym_tracker/pages/workout/widgets/workout_info_chip.dart';
 import 'package:gym_tracker/pages/workout/widgets/workout_badge_tag.dart';
 import 'package:gym_tracker/pages/workout/widgets/workout_reference_panel.dart';
 import 'package:gym_tracker/core/utils/session_resume.dart';
+import 'package:gym_tracker/core/services/foreground_service.dart';
 
 class WorkoutPage extends ConsumerStatefulWidget {
   final int dayId;
@@ -103,6 +104,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
   int _sessionSecs = 0;
   Timer? _sessionTimer;
   StreamSubscription? _overlaySubscription;
+  StreamSubscription<String>? _fgActionSubscription;
   Stream<dynamic>? _globalOverlayStream;
   ReceivePort? _workoutMainPort;
   double _sessionVolume = 0.0;
@@ -159,6 +161,15 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
           (_) {},
         ); // Dummy listener to keep underlying subscription alive
       }
+      _fgActionSubscription =
+          foregroundActionController.stream.listen((action) {
+        if (!mounted) return;
+        if (action == 'pause_rest') {
+          ref.read(restTimerProvider.notifier).cancelRest();
+        } else if (action == 'finish') {
+          _confirmarFinalizarTreino();
+        }
+      });
       _overlaySubscription = _globalOverlayStream!.listen((event) async {
         if (event == null) return;
         debugPrint(
@@ -270,6 +281,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _overlaySubscription?.cancel();
+    _fgActionSubscription?.cancel();
     if (!kIsWeb && Platform.isAndroid) {
       ui.IsolateNameServer.removePortNameMapping('workout_main_port');
       _workoutMainPort?.close();
@@ -670,7 +682,14 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage>
 
   void _startSessionTimer() {
     _sessionTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted) setState(() => _sessionSecs++);
+      if (!mounted) return;
+      setState(() => _sessionSecs++);
+      if (_sessionSecs % 60 == 0) {
+        ForegroundTaskService.update(
+          'Mete Marcha',
+          'Treino ativo: ${widget.dayName} · ${WeekUtils.formatDuration(_sessionSecs)}',
+        );
+      }
     });
   }
 
