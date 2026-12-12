@@ -24,6 +24,7 @@ import '../../core/providers/providers.dart';
 import '../../core/providers/progress_extended_provider.dart';
 import '../../core/providers/alerts_provider.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/design_components.dart';
 import '../../core/utils/week_utils.dart';
 import '../../core/utils/premium_page_route.dart';
 import '../../core/services/audio_service.dart';
@@ -1447,9 +1448,9 @@ class ConsistencyCalendar extends ConsumerWidget {
             child: Row(
               children: [
                 SizedBox(
-                  width: 32,
+                  width: 44,
                   child: Text(
-                    isCurrentWeek ? 'Atu' : 'S-$weekOffset',
+                    isCurrentWeek ? 'Atual' : 'S-$weekOffset',
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
@@ -1477,34 +1478,34 @@ class ConsistencyCalendar extends ConsumerWidget {
                   Widget? child;
 
                   if (isTrained) {
-                    dotColor = AppColors.success.withValues(alpha: 0.2);
-                    border = Border.all(color: AppColors.success, width: 1.5);
-                    child = const Icon(
+                    dotColor = context.success.withValues(alpha: 0.18);
+                    border = Border.all(color: context.success, width: 1.5);
+                    child = Icon(
                       Icons.check_rounded,
                       size: 11,
-                      color: AppColors.success,
+                      color: context.success,
                     );
                   } else if (isToday) {
-                    dotColor = AppColors.primary.withValues(alpha: 0.15);
-                    border = Border.all(color: AppColors.primary, width: 1.5);
+                    dotColor = context.accent.withValues(alpha: 0.15);
+                    border = Border.all(color: context.accent, width: 1.5);
                     child = Container(
                       width: 6,
                       height: 6,
-                      decoration: const BoxDecoration(
-                        color: AppColors.primary,
+                      decoration: BoxDecoration(
+                        color: context.accent,
                         shape: BoxShape.circle,
                       ),
                     );
                   } else if (isFuture) {
                     dotColor = Colors.transparent;
                     border = Border.all(
-                      color: context.onSurface.withValues(alpha: 0.05),
+                      color: context.divider,
                       width: 1,
                     );
                   } else {
-                    dotColor = context.onSurface.withValues(alpha: 0.05);
+                    dotColor = context.surfaceColor;
                     border = Border.all(
-                      color: context.onSurface.withValues(alpha: 0.1),
+                      color: context.divider,
                       width: 1,
                     );
                   }
@@ -1566,11 +1567,7 @@ class ConsistencyCalendar extends ConsumerWidget {
                             color: AppColors.warning.withValues(alpha: 0.12),
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(
-                            Icons.local_fire_department_rounded,
-                            color: AppColors.warning,
-                            size: 20,
-                          ),
+                          child: const CartadaBrandMark(height: 20),
                         ),
                         const SizedBox(width: 10),
                         Column(
@@ -1609,8 +1606,7 @@ class ConsistencyCalendar extends ConsumerWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.local_fire_department_rounded,
-                                size: 13, color: AppColors.onPrimary),
+                            const CartadaBrandMark(height: 13, onPrimary: true),
                             const SizedBox(width: 4),
                             Text(
                               '$streak ${streak == 1 ? 'SEMANA' : 'SEMANAS'}',
@@ -1628,7 +1624,7 @@ class ConsistencyCalendar extends ConsumerWidget {
                 const SizedBox(height: 20),
                 Row(
                   children: [
-                    const SizedBox(width: 32),
+                    const SizedBox(width: 44),
                     ...[
                       'S',
                       'T',

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../consistency/consistency_provider.dart';
 import '../theme/app_theme.dart';
+import 'design_components.dart';
 import '../../pages/consistency/consistency_page.dart';
 
 enum StreakStyle { appBar, profile }
@@ -42,8 +43,7 @@ class StreakBadge extends ConsumerWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 6, vertical: 8),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        Icon(Icons.local_fire_department_outlined,
-                            color: context.accent, size: 24),
+                        const CartadaBrandMark(height: 24),
                         const SizedBox(width: 6),
                         if (style == StreakStyle.appBar)
                           Text('${value.current} sem',
@@ -62,10 +62,10 @@ class StreakBadge extends ConsumerWidget {
                                     value.current == 0
                                         ? 'Começando'
                                         : '${value.current} ${value.current == 1 ? 'semana' : 'semanas'}',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                    // Nunca truncar a palavra de estado:
+                                    // 17px e quebra livre em vez de reticencias.
                                     style: const TextStyle(
-                                        fontSize: 20,
+                                        fontSize: 17,
                                         fontWeight: FontWeight.w800)),
                               ])),
                       ])),

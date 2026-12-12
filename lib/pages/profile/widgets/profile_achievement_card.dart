@@ -17,22 +17,6 @@ class ProfileAchievementCard extends StatelessWidget {
     final ach = status.achievement;
     final levelIdx = status.unlockedLevelIndex;
     final isLocked = levelIdx == -1;
-    final String? levelNameTemp = isLocked ? null : ach.levels[levelIdx].name;
-
-    if (AchievementImage.isSupported(
-      ach.id,
-      levelNameTemp,
-      isLocked: isLocked,
-    )) {
-      return AchievementImage(
-        achievementId: ach.id,
-        levelName: levelNameTemp,
-        fallbackIcon:
-            isLocked ? Icons.lock_rounded : Icons.emoji_events_rounded,
-        size: size * 1.15,
-        isLocked: isLocked,
-      );
-    }
 
     // Medalha contida CARTADA: cor solida dessaturada por nivel, sem brilho.
     final Color bgColor;
@@ -75,12 +59,10 @@ class ProfileAchievementCard extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(color: bgColor),
             child: Center(
-              child: AchievementImage(
-                achievementId: ach.id,
-                levelName: isLocked ? null : levelName,
-                fallbackIcon: badgeIcon,
-                size: size * 0.7,
-                isLocked: isLocked,
+              child: Icon(
+                badgeIcon,
+                size: size * 0.42,
+                color: isLocked ? context.onSurface : AppColors.onPrimary,
               ),
             ),
           ),

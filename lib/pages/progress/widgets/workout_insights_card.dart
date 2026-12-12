@@ -59,19 +59,19 @@ class WorkoutInsightsCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.lightbulb_outline_rounded,
-                color: AppColors.primaryLight,
+                color: context.accent,
                 size: 16,
               ),
               const SizedBox(width: 6),
               Text(
                 'INSIGHTS DA SEMANA',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  letterSpacing: 1.5,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primaryLight,
-                ),
+                      letterSpacing: 1.5,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.primaryLight,
+                    ),
               ),
             ],
           ),
@@ -83,21 +83,25 @@ class WorkoutInsightsCard extends ConsumerWidget {
               itemCount: insights.length,
               itemBuilder: (context, index) {
                 final insight = insights[index];
+                final isWarning = insight.type == 'warning';
+                final tint = isWarning ? context.warning : insight.color;
                 return Container(
                   width: 280,
                   margin: const EdgeInsets.only(right: 8),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: insight.color.withValues(alpha: 0.06),
+                    color: tint.withValues(alpha: isWarning ? 0.12 : 0.06),
                     borderRadius: BorderRadius.circular(AppRadii.md),
                     border: Border.all(
-                      color: insight.color.withValues(alpha: 0.25),
+                      color: tint.withValues(alpha: isWarning ? 0.45 : 0.25),
                       width: 1.0,
                     ),
                   ),
                   child: Row(
                     children: [
-                      Icon(insight.icon, color: insight.color, size: 28),
+                      Icon(insight.icon,
+                          color: isWarning ? context.warning : insight.color,
+                          size: 28),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(

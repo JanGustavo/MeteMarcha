@@ -18,6 +18,32 @@ Color _toneColor(BuildContext context, CartadaTagTone tone) => switch (tone) {
       CartadaTagTone.neutral => context.onSurface,
     };
 
+/// Marca oficial CARTADA (losango, assets/nova_logo) rasterizada.
+/// `height` é a altura da marca; sem altura, usa 24. A variante segue o tema:
+/// vermelho vivo no escuro, vermelho profundo no claro; `onPrimary` força a
+/// versão branco quente (para fundos vermelhos).
+class CartadaBrandMark extends StatelessWidget {
+  const CartadaBrandMark({super.key, this.height = 24, this.onPrimary = false});
+
+  final double height;
+  final bool onPrimary;
+
+  @override
+  Widget build(BuildContext context) {
+    final asset = onPrimary
+        ? 'assets/images/cartada_logo_claro.png'
+        : context.isDark
+            ? 'assets/images/cartada_logo_vivo.png'
+            : 'assets/images/cartada_logo.png';
+    return Image.asset(
+      asset,
+      height: height,
+      fit: BoxFit.contain,
+      gaplessPlayback: true,
+    );
+  }
+}
+
 /// O botão primário CARTADA: fundo vermelho profundo #A3231F com texto
 /// branco quente (contraste 6.78). Estilo vem do tema, sem override local.
 class CartadaPrimaryButton extends StatelessWidget {

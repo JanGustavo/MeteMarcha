@@ -11,27 +11,34 @@ class FatigueInsightsCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final fatigue = ref.watch(fatigueInsightProvider);
 
+    // Cor grafica do status (anel/chip) e cor de texto semantica aware de tema.
     Color statusColor;
+    Color statusTextColor;
     IconData statusIcon;
     switch (fatigue.status) {
       case 'Crítico':
         statusColor = AppColors.primaryLight;
+        statusTextColor = context.error;
         statusIcon = Icons.warning_amber_rounded;
         break;
       case 'Atenção':
         statusColor = AppColors.warning;
+        statusTextColor = context.warning;
         statusIcon = Icons.info_outline;
         break;
       case 'Ideal':
         statusColor = AppColors.success;
+        statusTextColor = context.success;
         statusIcon = Icons.check_circle_outline;
         break;
       case 'Estímulo Leve':
         statusColor = AppColors.info;
+        statusTextColor = context.info;
         statusIcon = Icons.trending_up_rounded;
         break;
       default:
         statusColor = context.onSurface;
+        statusTextColor = context.onSurface;
         statusIcon = Icons.help_outline_rounded;
     }
 
@@ -62,14 +69,14 @@ class FatigueInsightsCard extends ConsumerWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(statusIcon, size: 14, color: statusColor),
+                      Icon(statusIcon, size: 14, color: statusTextColor),
                       const SizedBox(width: 4),
                       Text(
                         fatigue.status.toUpperCase(),
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
-                          color: statusColor,
+                          color: statusTextColor,
                         ),
                       ),
                     ],
@@ -170,10 +177,10 @@ class FatigueInsightsCard extends ConsumerWidget {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: AppColors.primaryLight.withValues(alpha: 0.05),
+                    color: context.warning.withValues(alpha: 0.10),
                     borderRadius: BorderRadius.circular(AppRadii.sm),
                     border: Border.all(
-                      color: AppColors.primaryLight.withValues(alpha: 0.15),
+                      color: context.warning.withValues(alpha: 0.45),
                     ),
                   ),
                   child: Column(
@@ -181,10 +188,10 @@ class FatigueInsightsCard extends ConsumerWidget {
                     children: [
                       Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.warning_amber_rounded,
                             size: 16,
-                            color: AppColors.primaryLight,
+                            color: context.warning,
                           ),
                           const SizedBox(width: 6),
                           Text(
@@ -192,8 +199,7 @@ class FatigueInsightsCard extends ConsumerWidget {
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
-                              color:
-                                  AppColors.primaryLight.withValues(alpha: 0.9),
+                              color: context.warning,
                             ),
                           ),
                         ],
@@ -208,9 +214,7 @@ class FatigueInsightsCard extends ConsumerWidget {
                               Text(
                                 '• ',
                                 style: TextStyle(
-                                  color: AppColors.primaryLight.withValues(
-                                    alpha: 0.9,
-                                  ),
+                                  color: context.warning,
                                   fontSize: 13,
                                 ),
                               ),
